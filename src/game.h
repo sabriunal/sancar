@@ -100,6 +100,8 @@ void atomix_game_save (AtomixGame * game);
 
 gboolean atomix_game_can_hint (AtomixGame * game);
 
+guint atomix_game_get_moves_before_hint (AtomixGame * game);
+
 void atomix_game_hint (AtomixGame * game);
 
 void atomix_game_cancel_hint (AtomixGame * game);

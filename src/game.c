@@ -599,6 +599,23 @@ void atomix_game_finish_level (AtomixGame *self)
 
 -------------------------------------------------------------- */
 
+/* the player tries a little alone before a hint is given */
+#define MOVES_BEFORE_HINT 5
+
+/* how many moves the player still has to make before a hint is given */
+guint atomix_game_get_moves_before_hint (AtomixGame *self)
+{
+  g_autoptr (GVariant) moves = NULL;
+  gsize n_moves;
+
+  g_return_val_if_fail (ATOMIX_IS_GAME (self), 0);
+
+  moves = g_variant_ref_sink (atomix_board_save_moves (self->board));
+  n_moves = g_variant_n_children (moves);
+
+  return n_moves < MOVES_BEFORE_HINT ? MOVES_BEFORE_HINT - n_moves : 0;
+}
+
 /* hints are for practice: a scored game is played without them */
 gboolean atomix_game_can_hint (AtomixGame *self)
 {
@@ -734,7 +751,8 @@ void atomix_game_hint (AtomixGame *self)
 
   g_return_if_fail (ATOMIX_IS_GAME (self));
 
-  if (!atomix_game_can_hint (self) || atomix_board_get_scenario (self->board) == NULL)
+  if (!atomix_game_can_hint (self) || atomix_board_get_scenario (self->board) == NULL ||
+      atomix_game_get_moves_before_hint (self) > 0)
     return;
 
   if (next_path_move (self, &next))

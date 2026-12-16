@@ -51,9 +51,9 @@ separately from the upstream repository.
   panel shown with a button, the molecule stays beside or below the
   board, and the move buttons go to a bar at the bottom. An atom can be
   pushed with a swipe, on a touch screen or with the mouse
-- A hint shows the next move in practice games (Ctrl+H); it is searched
-  in the background, the next hints follow the way found at once, and it
-  may not be found for the hardest positions
+- A hint shows the next move in practice games (Ctrl+H), after the first
+  five moves; it is searched in the background, the next hints follow the
+  way found at once, and it may not be found for the hardest positions
 - Follows the system setting to reduce animations
 - The window opens with the size it had when it was closed
 

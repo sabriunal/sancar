@@ -158,8 +158,21 @@ static void game_redo_cb (GSimpleAction *action, GVariant *parameter, gpointer d
 static void game_hint_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
 {
   AtomixWindow *self = data;
+  guint moves = atomix_game_get_moves_before_hint (self->game);
 
-  atomix_game_hint (self->game);
+  if (moves > 0)
+    {
+      g_autofree gchar *title =
+        /* Translators: shown when a hint is asked for too early */
+        g_strdup_printf (ngettext ("Try a little alone first: a hint is given after %u more move",
+                                   "Try a little alone first: a hint is given after %u more moves",
+                                   moves), moves);
+
+      adw_toast_overlay_add_toast (self->toast_overlay, adw_toast_new (title));
+    }
+  else
+    atomix_game_hint (self->game);
+
   focus_board (self);
 }
 
