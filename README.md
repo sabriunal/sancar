@@ -32,6 +32,8 @@ separately from the upstream repository.
   practice games earn no points. The list marks the levels finished at
   least once, with the best time of each
 - Keyboard and mouse controls, undo and redo, pause and a scores dialog
+- A hint shows the next move in practice games (Ctrl+H); it is searched
+  in the background, and may not be found for the hardest positions
 - Follows the system setting to reduce animations
 - The window opens with the size it had when it was closed
 
@@ -49,6 +51,7 @@ right to finish the level.
 | Ctrl+L | Select a level |
 | Ctrl+Z | Undo a move |
 | Ctrl+Shift+Z, Ctrl+Y | Redo an undone move |
+| Ctrl+H | Show a hint, in a practice game |
 | F11 | Toggle fullscreen |
 | Tab, Shift+Tab | Go to the next or the previous atom |
 | Escape | Release the selected atom |
@@ -94,6 +97,7 @@ of those of Atomix with the same name.
 | `src/game.c` | `AtomixGame`: the game state, scoring and the saved game |
 | `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
 | `src/tile-picture.c` | Widgets that show theme images |
+| `src/solver.c` | Searching the next move for a hint |
 | `src/undo.c`, `src/goal-view.c`, `src/clock.c` | Move history, the molecule preview and the level clock |
 | `src/level*.c`, `src/theme*.c`, `src/playfield.c`, `src/tile.c` | Loading levels and themes, and the board model |
 

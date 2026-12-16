@@ -614,6 +614,14 @@ gboolean atomix_board_restore_moves (AtomixBoard *board, GVariant *moves)
   return all_made;
 }
 
+/* the atoms and the walls of the level being played, or NULL */
+PlayField *atomix_board_get_scenario (AtomixBoard *board)
+{
+  g_return_val_if_fail (ATOMIX_IS_BOARD (board), NULL);
+
+  return board->sce;
+}
+
 void atomix_board_show_logo (AtomixBoard *board, gboolean visible)
 {
   g_return_if_fail (ATOMIX_IS_BOARD (board));

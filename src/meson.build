@@ -29,6 +29,7 @@ library_sources = [
     'level.c','level.h','level-private.h',
     'level-manager.c','level-manager.h',
     'tile-picture.c', 'tile-picture.h',
+    'solver.c', 'solver.h',
     'playfield.c','playfield.h',
 ]
 

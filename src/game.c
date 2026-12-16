@@ -25,6 +25,7 @@
 #include "goal.h"
 #include "goal-view.h"
 #include "level.h"
+#include "solver.h"
 
 struct _AtomixGame
 {
@@ -44,6 +45,7 @@ struct _AtomixGame
   gboolean practice;		/* a game started from a chosen level: not scored */
   gboolean celebrating;		/* the molecule is built, the level ends soon */
   guint last_score;		/* score of the last scored game */
+  GCancellable *hint_search;	/* non-NULL while a hint is searched */
   gboolean has_last_score;
 };
 
@@ -56,6 +58,7 @@ enum
   ALL_LEVELS_FINISHED,
   GAME_ENDED,
   TIME_UP,
+  HINT,
   N_SIGNALS
 };
 
@@ -162,6 +165,8 @@ static void setup_level (AtomixGame *self)
 
 static void level_cleanup_view (AtomixGame *self)
 {
+  atomix_game_cancel_hint (self);
+
   atomix_board_clear (self->board);
   goal_view_clear (self->goal_view);
 
@@ -585,6 +590,89 @@ void atomix_game_finish_level (AtomixGame *self)
 
 /* ===============================================================
 
+             Hints
+
+-------------------------------------------------------------- */
+
+/* hints are for practice: a scored game is played without them */
+gboolean atomix_game_can_hint (AtomixGame *self)
+{
+  g_return_val_if_fail (ATOMIX_IS_GAME (self), FALSE);
+
+  return self->practice && !self->celebrating && self->hint_search == NULL &&
+         (self->state == GAME_STATE_RUNNING || self->state == GAME_STATE_RUNNING_UNMOVED);
+}
+
+static void find_hint (GTask *task, gpointer source, gpointer task_data,
+                       GCancellable *cancellable)
+{
+  SolverMove *move = g_new (SolverMove, 1);
+
+  if (solver_problem_find_move (task_data, cancellable, move))
+    g_task_return_pointer (task, move, g_free);
+  else
+    {
+      g_free (move);
+      g_task_return_pointer (task, NULL, NULL);
+    }
+}
+
+static void hint_found (GObject *source, GAsyncResult *result, gpointer data)
+{
+  AtomixGame *self = ATOMIX_GAME (source);
+  GCancellable *cancellable = g_task_get_cancellable (G_TASK (result));
+  g_autofree SolverMove *move = g_task_propagate_pointer (G_TASK (result), NULL);
+
+  /* the search was given up, as the position changed */
+  if (g_cancellable_is_cancelled (cancellable))
+    return;
+
+  g_clear_object (&self->hint_search);
+
+  if (move != NULL)
+    atomix_board_show_hint (self->board, move->row, move->col, move->direction);
+
+  g_signal_emit (self, signals[HINT], 0, move != NULL);
+  changed (self);
+}
+
+/* searches the next move towards the molecule, in another thread, and
+ * shows it on the board */
+void atomix_game_hint (AtomixGame *self)
+{
+  g_autoptr (GTask) task = NULL;
+  g_autoptr (PlayField) goal = NULL;
+  SolverProblem *problem;
+
+  g_return_if_fail (ATOMIX_IS_GAME (self));
+
+  if (!atomix_game_can_hint (self) || atomix_board_get_scenario (self->board) == NULL)
+    return;
+
+  goal = goal_get_playfield (self->goal);
+  problem = solver_problem_new (atomix_board_get_scenario (self->board), goal);
+
+  self->hint_search = g_cancellable_new ();
+  task = g_task_new (self, self->hint_search, hint_found, NULL);
+  g_task_set_task_data (task, problem, (GDestroyNotify) solver_problem_free);
+  g_task_run_in_thread (task, find_hint);
+
+  changed (self);
+}
+
+void atomix_game_cancel_hint (AtomixGame *self)
+{
+  g_return_if_fail (ATOMIX_IS_GAME (self));
+
+  if (self->hint_search == NULL)
+    return;
+
+  g_cancellable_cancel (self->hint_search);
+  g_clear_object (&self->hint_search);
+}
+
+/* ===============================================================
+
              Board and clock events
 
 -------------------------------------------------------------- */
@@ -607,6 +695,9 @@ static void on_level_finished (AtomixBoard *board, AtomixGame *self)
 /* a move was made, undone or made again */
 static void on_moves_changed (AtomixBoard *board, AtomixGame *self)
 {
+  /* a hint searched for the position before is of no use */
+  atomix_game_cancel_hint (self);
+
   if (self->state != GAME_STATE_RUNNING && self->state != GAME_STATE_RUNNING_UNMOVED)
     return;
 
@@ -723,6 +814,8 @@ static void atomix_game_dispose (GObject *object)
 {
   AtomixGame *self = ATOMIX_GAME (object);
 
+  atomix_game_cancel_hint (self);
+
   if (self->clock != NULL)
     {
       clock_stop (self->clock);
@@ -801,6 +894,16 @@ static void atomix_game_class_init (AtomixGameClass *klass)
   signals[TIME_UP] =
     g_signal_new ("time-up", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
                   0, NULL, NULL, NULL, G_TYPE_NONE, 0);
+
+  /**
+   * AtomixGame::hint:
+   * @found: whether a move was found and shown
+   *
+   * Emitted when the search for a hint ends.
+   */
+  signals[HINT] =
+    g_signal_new ("hint", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
+                  0, NULL, NULL, NULL, G_TYPE_NONE, 1, G_TYPE_BOOLEAN);
 }
 
 static void atomix_game_init (AtomixGame *self)

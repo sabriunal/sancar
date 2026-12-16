@@ -412,9 +412,58 @@ void board_selector_unselect (AtomixBoard *board)
   board_selector_arrows_hide (board);
 }
 
+static void remove_hint (gpointer widget, gpointer data)
+{
+  gtk_widget_remove_css_class (GTK_WIDGET (widget), "hint");
+}
+
 void board_selector_arrows_hide (AtomixBoard *board)
 {
   g_slist_foreach (board->selector.arrows, board_hide_widget, NULL);
+  g_slist_foreach (board->selector.arrows, remove_hint, NULL);
+}
+
+/* Shows a hint: the atom at the row and column is chosen, and the arrow
+ * of the direction to push it in stands out. The direction is one of
+ * UP, DOWN, LEFT and RIGHT. */
+void atomix_board_show_hint (AtomixBoard *board, guint row, guint col, gint direction)
+{
+  SelectorData *selector;
+  GtkWidget *item, *arrow;
+
+  g_return_if_fail (ATOMIX_IS_BOARD (board));
+
+  if (atomix_board_is_busy (board) || board->sce == NULL)
+    return;
+
+  item = board_get_item_at (board, row, col);
+  if (item == NULL)
+    return;
+
+  selector = &board->selector;
+  selector->mouse_steering = FALSE;
+  if (selector->selected)
+    board_selector_unselect (board);
+  board_selector_move_to (board, row, col);
+  board_selector_select (board, item);
+
+  switch (direction)
+    {
+    case UP:
+      arrow = selector->arrow_top;
+      break;
+    case DOWN:
+      arrow = selector->arrow_bottom;
+      break;
+    case LEFT:
+      arrow = selector->arrow_left;
+      break;
+    case RIGHT:
+    default:
+      arrow = selector->arrow_right;
+      break;
+    }
+  gtk_widget_add_css_class (arrow, "hint");
 }
 
 void board_selector_hide (AtomixBoard *board)

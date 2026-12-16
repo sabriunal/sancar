@@ -141,6 +141,14 @@ static void game_redo_cb (GSimpleAction *action, GVariant *parameter, gpointer d
   focus_board (self);
 }
 
+static void game_hint_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
+{
+  AtomixWindow *self = data;
+
+  atomix_game_hint (self->game);
+  focus_board (self);
+}
+
 static void game_scores_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
 {
   AtomixWindow *self = data;
@@ -297,6 +305,7 @@ static const GActionEntry win_entries[] =
     { "LevelReset", level_reset_cb, NULL, NULL, NULL },
     { "GameUndo", game_undo_cb, NULL, NULL, NULL },
     { "GameRedo", game_redo_cb, NULL, NULL, NULL },
+    { "GameHint", game_hint_cb, NULL, NULL, NULL },
     { "GamePause", game_pause_cb, NULL, NULL, NULL },
     { "GameScores", game_scores_cb, NULL, NULL, NULL },
     { "Fullscreen", NULL, NULL, "false", fullscreen_cb },
@@ -323,6 +332,7 @@ static void update_actions (AtomixWindow *self)
   enable_action (self, "LevelReset", state == GAME_STATE_RUNNING && !celebrating);
   enable_action (self, "GameUndo", atomix_game_can_undo (self->game));
   enable_action (self, "GameRedo", atomix_game_can_redo (self->game));
+  enable_action (self, "GameHint", atomix_game_can_hint (self->game));
   enable_action (self, "GamePause", (playing && !celebrating) || state == GAME_STATE_PAUSED);
   enable_action (self, "GameResume", can_resume);
 
@@ -476,6 +486,13 @@ static void on_game_ended (AtomixGame *game, guint score, AtomixWindow *self)
     atomix_application_add_score (app, score);
 }
 
+static void on_hint (AtomixGame *game, gboolean found, AtomixWindow *self)
+{
+  if (!found)
+    adw_toast_overlay_add_toast (self->toast_overlay,
+                                 adw_toast_new (_("No hint found for this position")));
+}
+
 static void on_time_up (AtomixGame *game, AtomixWindow *self)
 {
   adw_toast_overlay_add_toast (self->toast_overlay,
@@ -571,7 +588,8 @@ static gboolean atomix_window_close_request (GtkWindow *window)
   /* a scored game is not ended: it can be continued next time */
   atomix_game_save (self->game);
 
-  /* the game ends with the window */
+  /* the game ends with the window, and so does a search for a hint */
+  atomix_game_cancel_hint (self->game);
   g_clear_object (&self->game);
 
   return GTK_WINDOW_CLASS (atomix_window_parent_class)->close_request (window);
@@ -673,6 +691,7 @@ static void setup_game (AtomixWindow *self, AtomixApplication *app)
   g_signal_connect (self->game, "all-levels-finished", G_CALLBACK (on_all_levels_finished), self);
   g_signal_connect (self->game, "game-ended", G_CALLBACK (on_game_ended), self);
   g_signal_connect (self->game, "time-up", G_CALLBACK (on_time_up), self);
+  g_signal_connect (self->game, "hint", G_CALLBACK (on_hint), self);
 
   update_actions (self);
   update_statistics (self);

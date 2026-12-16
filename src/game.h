@@ -98,6 +98,12 @@ void atomix_game_finish_level (AtomixGame * game);
 
 void atomix_game_save (AtomixGame * game);
 
+gboolean atomix_game_can_hint (AtomixGame * game);
+
+void atomix_game_hint (AtomixGame * game);
+
+void atomix_game_cancel_hint (AtomixGame * game);
+
 G_END_DECLS
 
 #endif /* _ATOMIX_GAME_H_ */

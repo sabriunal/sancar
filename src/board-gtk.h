@@ -63,6 +63,10 @@ gboolean atomix_board_handle_key (AtomixBoard * board, guint keyval);
 
 gboolean atomix_board_is_busy (AtomixBoard * board);
 
+PlayField *atomix_board_get_scenario (AtomixBoard * board);
+
+void atomix_board_show_hint (AtomixBoard * board, guint row, guint col, gint direction);
+
 GVariant *atomix_board_save_moves (AtomixBoard * board);
 
 gboolean atomix_board_restore_moves (AtomixBoard * board, GVariant * moves);
