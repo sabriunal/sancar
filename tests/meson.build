@@ -33,6 +33,8 @@ foreach name, extra_sources : tests
     depends: test_schemas,
     env: [
       'G_DEBUG=fatal-warnings',
+      # the tests need no virtual file systems, only local files
+      'GIO_USE_VFS=local',
       'GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
       'GSETTINGS_BACKEND=memory',
     ],

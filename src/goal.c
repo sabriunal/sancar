@@ -82,6 +82,7 @@ static void goal_finalize (GObject *object)
         g_free (pos_it->data);
 
       g_slist_free (td->position);
+      g_free (td);
     }
   g_slist_free (goal->index);
 
@@ -177,7 +178,7 @@ gboolean goal_reached (Goal *goal, PlayField *pf,
   GSList *result;
   GSList *it;
   gboolean comp_res = FALSE;
-  Tile *tile;
+  g_autoptr (Tile) tile = NULL;
   TileData *td;
   TileData pattern;
   PositionOffset *po;

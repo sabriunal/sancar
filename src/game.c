@@ -265,7 +265,7 @@ static void save_progress (AtomixGame *self)
 
   g_settings_set_int (self->settings, "saved-level", index);
   g_settings_set_uint (self->settings, "saved-score", self->score);
-  moves = g_variant_ref_sink (atomix_game_view_save_moves (self->view));
+  moves = g_variant_take_ref (atomix_game_view_save_moves (self->view));
   g_settings_set_value (self->settings, "saved-moves", moves);
   g_settings_set_int (self->settings, "saved-time", atomix_game_view_get_elapsed (self->view));
 }

@@ -20,7 +20,8 @@
 static void test_undo_redo (void)
 {
   g_autoptr (UndoHistory) history = undo_history_new ();
-  UndoMove *move;
+  g_autofree UndoMove *undone = NULL;
+  g_autofree UndoMove *redone = NULL;
   int a, b;
 
   g_assert_false (undo_history_can_undo (history));
@@ -33,15 +34,15 @@ static void test_undo_redo (void)
   g_assert_false (undo_history_can_redo (history));
 
   /* the last move is undone first */
-  move = undo_history_undo (history);
-  g_assert_nonnull (move);
-  g_assert_true (move->item == &b);
-  g_assert_cmpint (move->dest_row, ==, 6);
+  undone = undo_history_undo (history);
+  g_assert_nonnull (undone);
+  g_assert_true (undone->item == &b);
+  g_assert_cmpint (undone->dest_row, ==, 6);
   g_assert_true (undo_history_can_redo (history));
 
-  move = undo_history_redo (history);
-  g_assert_nonnull (move);
-  g_assert_true (move->item == &b);
+  redone = undo_history_redo (history);
+  g_assert_nonnull (redone);
+  g_assert_true (redone->item == &b);
   g_assert_false (undo_history_can_redo (history));
 }
 
@@ -51,7 +52,7 @@ static void test_push_clears_redo (void)
   int a;
 
   undo_history_push (history, &a, 1, 1, 1, 5);
-  undo_history_undo (history);
+  g_free (undo_history_undo (history));
   g_assert_true (undo_history_can_redo (history));
 
   /* a new move makes the undone ones impossible to make again */
@@ -68,7 +69,7 @@ static void test_moves_in_order (void)
   undo_history_push (history, &a, 0, 0, 0, 1);
   undo_history_push (history, &a, 0, 1, 2, 1);
   undo_history_push (history, &a, 2, 1, 2, 3);
-  undo_history_undo (history);
+  g_free (undo_history_undo (history));
 
   /* the moves made, the first one first, without the undone one */
   moves = undo_history_get_moves (history);

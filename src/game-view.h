@@ -53,6 +53,9 @@ struct _AtomixGameViewInterface
   gboolean (*can_redo) (AtomixGameView *view);
   void (*undo) (AtomixGameView *view);
   void (*redo) (AtomixGameView *view);
+  /* the moves made on the level, as an array of (source row, source
+   * column, destination row, destination column); a new reference,
+   * which may be floating */
   GVariant *(*save_moves) (AtomixGameView *view);
   gboolean (*restore_moves) (AtomixGameView *view, GVariant *moves);
 };

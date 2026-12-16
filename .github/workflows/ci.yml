@@ -21,3 +21,24 @@ jobs:
           bundle: sancar.flatpak
           cache-key: flatpak-builder-${{ github.sha }}
           run-tests: true
+
+  # the tests again, with the address and undefined behaviour sanitizers,
+  # in the SDK the Flatpak is built with
+  sanitizers:
+    name: Tests with sanitizers
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the SDK
+        run: |
+          flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install -y --noninteractive flathub org.gnome.Sdk//51
+      - name: Build and test
+        run: |
+          # --devel lets the leak sanitizer trace the tests; the tests use
+          # local files only, without the GVfs daemon
+          flatpak run --devel --env=GIO_USE_VFS=local --filesystem="$PWD" --command=sh org.gnome.Sdk//51 -c \
+            "meson setup _build -Db_sanitize=address,undefined -Db_lundef=false && meson test -C _build --print-errorlogs"

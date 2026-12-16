@@ -168,8 +168,10 @@ void playfield_set_matrix_size (PlayField *pf, guint n_rows, guint n_cols)
     }
 
   new_matrix = g_malloc0 (n_rows * n_cols * sizeof (Tile *));
-  memcpy (new_matrix, pf->matrix,
-      old_n_rows * old_n_cols * sizeof (Tile *));
+  /* a new play field has no matrix yet */
+  if (pf->matrix != NULL)
+    memcpy (new_matrix, pf->matrix,
+        old_n_rows * old_n_cols * sizeof (Tile *));
 
   g_free (pf->matrix);
   pf->matrix = new_matrix;
@@ -845,6 +847,8 @@ playfield_parser_end_element (GMarkupParseContext  *context,
   {
     tile_data = g_markup_parse_context_pop (context);
     playfield_set_tile (playfield, tile_data->row, tile_data->col, tile_data->tile);
+    /* the play field keeps a reference of its own */
+    g_clear_object (&tile_data->tile);
     g_slice_free (TileData, tile_data);
   } else
   {
