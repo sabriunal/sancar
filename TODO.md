@@ -1,8 +1,3 @@
-## Hatalar
-
-- ESC ile full screenden çıkma.
-- Fullscreen'e girdiğinde Continue düğmesi görünmez oluyor.
-
 ## Mobil
 
 - Mobil arayüz ve gesture desteği
