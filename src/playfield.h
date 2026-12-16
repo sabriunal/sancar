@@ -64,27 +64,6 @@ PlayField *playfield_generate_environment (PlayField * pf, Theme * theme);
 
 PlayField *playfield_generate_shadow (PlayField * pf);
 
-void
-playfield_parser_start_element (GMarkupParseContext  *context,
-                                const gchar          *element_name,
-                                const gchar         **attribute_names,
-                                const gchar         **attribute_values,
-                                gpointer              user_data,
-                                GError              **error);
-
-void
-playfield_parser_text (GMarkupParseContext  *context,
-                       const gchar          *text,
-                       gsize                text_len,
-                       gpointer              user_data,
-                       GError              **error);
-
-void
-playfield_parser_end_element (GMarkupParseContext  *context,
-                              const gchar          *element_name,
-                              gpointer              user_data,
-                              GError              **error);
-
 G_END_DECLS
 
 #endif /* _ATOMIX_PLAY_FIELD_H */

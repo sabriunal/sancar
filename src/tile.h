@@ -69,20 +69,6 @@ gboolean tile_is_equal (Tile * tile, Tile * comp);
 
 TileType tile_type_from_string (const gchar *str);
 
-void
-tile_parser_start_element (GMarkupParseContext  *context,
-                           const gchar          *element_name,
-                           const gchar         **attribute_names,
-                           const gchar         **attribute_values,
-                           gpointer              user_data,
-                           GError              **error);
-
-void
-tile_parser_end_element (GMarkupParseContext  *context,
-                         const gchar          *element_name,
-                         gpointer              user_data,
-                         GError              **error);
-
 G_END_DECLS
 
 #endif /* _TILE_H */

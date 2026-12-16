@@ -35,11 +35,3 @@ const gchar* get_attribute_value (const gchar *attribute,
 
   return NULL;
 }
-
-void xml_parser_log_error (GMarkupParseContext *context,
-                           GError *error,
-                           gpointer user_data)
-{
-  g_warning ("Error while parsing XML: %s, with user data of type %s",
-             error->message, G_OBJECT_TYPE_NAME (user_data));
-}

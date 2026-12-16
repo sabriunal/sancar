@@ -134,7 +134,7 @@ static GMarkupParser theme_parser =
   NULL,
   NULL,
   NULL,
-  xml_parser_log_error
+  NULL
 };
 
 G_DEFINE_FINAL_TYPE (ThemeManager, theme_manager, G_TYPE_OBJECT)
@@ -290,8 +290,20 @@ static Theme *load_theme (const gchar *theme_dir)
                                               G_MARKUP_TREAT_CDATA_AS_TEXT,
                                               theme,
                                               NULL);
-  g_markup_parse_context_parse (parse_context, theme_contents, theme_length, NULL);
+  if (!g_markup_parse_context_parse (parse_context, theme_contents, theme_length, &error) ||
+      !g_markup_parse_context_end_parse (parse_context, &error))
+    {
+      g_warning ("The theme in %s is left out: %s", theme_dir, error->message);
+      g_clear_object (&theme);
+    }
   g_markup_parse_context_unref (parse_context);
+
+  /* a theme needs a name, and its first image gives the size of the tiles */
+  if (theme != NULL && (theme_get_name (theme) == NULL || theme->tile_width == 0 || theme->tile_height == 0))
+    {
+      g_warning ("The theme in %s is left out: it has no name or no images", theme_dir);
+      g_clear_object (&theme);
+    }
 
   return theme;
 }

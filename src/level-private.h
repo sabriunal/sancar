@@ -35,5 +35,8 @@ struct _Level
 
 Level *level_new (void);
 
+/* the level read from the contents of its file, or NULL with the error */
+Level *level_new_from_data (const gchar *data, gsize length, GError **error);
+
 
 #endif /* _ATOMIX_LEVEL_PRIVATE_H_ */

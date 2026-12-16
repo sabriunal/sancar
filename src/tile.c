@@ -20,7 +20,6 @@
 #include <string.h>
 
 #include "tile.h"
-#include "xml-util.h"
 
 static void tile_finalize (GObject *object);
 
@@ -186,14 +185,12 @@ gboolean tile_is_equal (Tile *tile, Tile *comp)
 TileType tile_type_from_string (const gchar *str)
 {
   TileType tile_type = TILE_TYPE_UNKNOWN;
-  static int prefix_len = 0;
 
-  if (!prefix_len)
-    prefix_len = strlen ("TILE_TYPE_");
+  /* the files name the types as TILE_TYPE_ATOM and so on */
+  if (str == NULL || !g_str_has_prefix (str, "TILE_TYPE_"))
+    return TILE_TYPE_UNKNOWN;
 
-  g_return_val_if_fail (str != NULL, tile_type);
-
-  str += prefix_len;
+  str += strlen ("TILE_TYPE_");
 
   if (!g_ascii_strcasecmp (str, "FLOOR"))
     tile_type = TILE_TYPE_FLOOR;
@@ -208,76 +205,4 @@ TileType tile_type_from_string (const gchar *str)
     tile_type = TILE_TYPE_UNKNOWN;
 
   return tile_type;
-}
-
-typedef struct
-{
-  gchar* text;
-} TextData;
-
-static void
-single_tag_parser_text (GMarkupParseContext  *context,
-                        const gchar          *text,
-                        gsize                 text_len,
-                        gpointer              user_data,
-                        GError              **error)
-{
-  TextData *text_data = user_data;
-  text_data->text = g_strdup(text);
-}
-
-static GMarkupParser text_parser =
-{
-  NULL,
-  NULL,
-  single_tag_parser_text,
-  NULL,
-  xml_parser_log_error
-};
-
-void
-tile_parser_start_element (GMarkupParseContext  *context,
-                           const gchar          *element_name,
-                           const gchar         **attribute_names,
-                           const gchar         **attribute_values,
-                           gpointer              user_data,
-                           GError              **error)
-{
-  TextData *text_data = NULL;
-
-  if (!g_strcmp0 (element_name, "underlay") ||
-      !g_strcmp0 (element_name, "overlay"))
-    {
-      text_data = g_slice_new (TextData);
-      g_markup_parse_context_push(context, &text_parser, text_data);
-    }
-  else
-    g_debug ("tile: unexpected starting %s", element_name);
-}
-
-void
-tile_parser_end_element (GMarkupParseContext  *context,
-                         const gchar          *element_name,
-                         gpointer              user_data,
-                         GError              **error)
-{
-  TextData *text_data;
-  GQuark sub_id;
-  Tile *tile = user_data;
-
-  if (!g_strcmp0 (element_name, "underlay") ||
-      !g_strcmp0 (element_name, "overlay"))
-    {
-      text_data = g_markup_parse_context_pop (context);
-      sub_id = g_quark_from_string (text_data->text);
-      g_free (text_data->text);
-      g_slice_free (TextData, text_data);
-
-      if (!g_strcmp0 (element_name, "underlay"))
-        tile_add_sub_id (tile, sub_id, TILE_SUB_UNDERLAY);
-      else
-        tile_add_sub_id (tile, sub_id, TILE_SUB_OVERLAY);
-    }
-  else
-    g_debug ("tile: unexpected ending %s", element_name);
 }

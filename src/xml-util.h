@@ -27,8 +27,4 @@ const gchar* get_attribute_value (const gchar *attribute,
                                   const gchar **attribute_names,
                                   const gchar **attribute_values);
 
-void xml_parser_log_error (GMarkupParseContext *context,
-                           GError *error,
-                           gpointer user_data);
-
 #endif //_ATOMIX_XML_UTIL_H_

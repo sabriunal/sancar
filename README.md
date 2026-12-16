@@ -72,7 +72,8 @@ meson compile -C _build sancar-pot sancar-update-po
 Levels and themes in
 `~/.var/app/io.github.sabriunal.Sancar/data/sancar/level` and
 `~/.var/app/io.github.sabriunal.Sancar/data/sancar/themes` take the place
-of the ones of Sancar with the same name.
+of the ones of Sancar with the same name. A file that cannot be read is
+left out, with a warning that tells what is wrong in it.
 
 ### Releases
 

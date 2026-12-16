@@ -114,7 +114,7 @@ static GMarkupParser sequence_parser =
   NULL,
   NULL,
   NULL,
-  xml_parser_log_error
+  NULL
 };
 
 static void create_level_sequence (LevelManager *lm, GFile *file)
@@ -136,7 +136,9 @@ static void create_level_sequence (LevelManager *lm, GFile *file)
                                               G_MARKUP_TREAT_CDATA_AS_TEXT,
                                               lm,
                                               NULL);
-  g_markup_parse_context_parse (parse_context, sequence_contents, sequence_length, NULL);
+  if (!g_markup_parse_context_parse (parse_context, sequence_contents, sequence_length, &error) ||
+      !g_markup_parse_context_end_parse (parse_context, &error))
+    g_warning ("Couldn’t read the level sequence: %s", error->message);
   g_markup_parse_context_unref (parse_context);
 }
 
@@ -320,15 +322,6 @@ gint level_manager_get_level_index (LevelManager *lm, Level *level)
 
   ---------------------------------------------------------------*/
 
-static GMarkupParser level_parser =
-{
-  level_parser_start_element,
-  level_parser_end_element,
-  NULL,
-  NULL,
-  xml_parser_log_error
-};
-
 static gchar *lookup_level_name (const gchar *uri)
 {
   gchar *name = NULL;
@@ -352,7 +345,6 @@ static Level *load_level (const gchar *uri)
   g_autofree gchar *level_contents = NULL;
   g_autoptr (GError) error = NULL;
   gsize level_length;
-  GMarkupParseContext *parse_context;
   Level *level;
 
   g_return_val_if_fail (uri != NULL, NULL);
@@ -364,13 +356,9 @@ static Level *load_level (const gchar *uri)
       return NULL;
     }
 
-  level = level_new ();
-  parse_context = g_markup_parse_context_new (&level_parser,
-                                              G_MARKUP_TREAT_CDATA_AS_TEXT,
-                                              level,
-                                              NULL);
-  g_markup_parse_context_parse (parse_context, level_contents, level_length, NULL);
-  g_markup_parse_context_unref (parse_context);
+  level = level_new_from_data (level_contents, level_length, &error);
+  if (level == NULL)
+    g_warning ("The level %s is left out: %s", uri, error->message);
 
   return level;
 }

@@ -17,7 +17,6 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 #include "playfield.h"
-#include "xml-util.h"
 
 #include <string.h>
 
@@ -25,18 +24,6 @@ Tile *get_tile (PlayField *pf, gint row, gint col);
 void set_tile (PlayField *pf, guint row, guint col, Tile *tile);
 
 static void playfield_finalize (GObject *object);
-static void
-position_parser_start_element (GMarkupParseContext  *context,
-                               const gchar          *element_name,
-                               const gchar         **attribute_names,
-                               const gchar         **attribute_values,
-                               gpointer              user_data,
-                               GError              **error);
-static void
-position_parser_end_element (GMarkupParseContext  *context,
-                             const gchar          *element_name,
-                             gpointer              user_data,
-                             GError              **error);
 
 struct _PlayField
 {
@@ -46,13 +33,6 @@ struct _PlayField
   guint n_cols;
   Tile **matrix;
 };
-
-typedef struct
-{
-  guint row;
-  guint col;
-  Tile *tile;
-} TileData;
 
 G_DEFINE_FINAL_TYPE (PlayField, playfield, G_TYPE_OBJECT)
 
@@ -646,137 +626,4 @@ PlayField *playfield_generate_shadow (PlayField *pf)
     }
 
   return env_pf;
-}
-
-/*=================================================================
-
-  Functions and structures for parsing playfields from files.
-
- -----------------------------------------------------------------*/
-
-static GMarkupParser tile_parser =
-{
-  tile_parser_start_element,
-  tile_parser_end_element,
-  NULL,
-  NULL,
-  xml_parser_log_error
-};
-
-static GMarkupParser position_parser =
-{
-  position_parser_start_element,
-  position_parser_end_element,
-  NULL,
-  NULL,
-  xml_parser_log_error
-};
-
-static void
-position_parser_start_element (GMarkupParseContext  *context,
-                               const gchar          *element_name,
-                               const gchar         **attribute_names,
-                               const gchar         **attribute_values,
-                               gpointer              user_data,
-                               GError              **error)
-{
-  Tile *tile = NULL;
-  TileType type = TILE_TYPE_UNKNOWN;
-  gint base_id = 0;
-
-  if (!g_strcmp0 (element_name, "tile"))
-    {
-      type  = tile_type_from_string (get_attribute_value ("type", attribute_names, attribute_values));
-      tile = tile_new (type);
-      base_id = g_quark_from_string (get_attribute_value ("base", attribute_names, attribute_values));
-      tile_set_base_id (tile, base_id);
-      g_markup_parse_context_push (context, &tile_parser, tile);
-    }
-  else
-    {
-      g_debug ("position: unexpected starting %s", element_name);
-    }
-}
-
-static void
-position_parser_end_element (GMarkupParseContext  *context,
-                             const gchar          *element_name,
-                             gpointer              user_data,
-                             GError              **error)
-{
-  TileData *tile_data = user_data;
-
-  if (!g_strcmp0 (element_name, "tile"))
-    {
-      tile_data->tile = g_markup_parse_context_pop (context);
-    }
-  else
-    {
-      g_debug ("position: unexpected ending %s", element_name);
-    }
-}
-
-void
-playfield_parser_start_element (GMarkupParseContext  *context,
-                                const gchar          *element_name,
-                                const gchar         **attribute_names,
-                                const gchar         **attribute_values,
-                                gpointer              user_data,
-                                GError              **error)
-{
-  TileData *tile_data = NULL;
-  const gchar *current = NULL;
-  gint number = 0;
-
-  if (!g_strcmp0 (element_name, "position"))
-    {
-      tile_data = g_slice_new (TileData);
-
-      current = get_attribute_value ("row", attribute_names, attribute_values);
-      number = atoi (current);
-      tile_data->row = (guint) number;
-
-      current = get_attribute_value ("col", attribute_names, attribute_values);
-      number = atoi (current);
-
-      tile_data->col = (guint) number;
-      tile_data->tile = NULL;
-      g_markup_parse_context_push (context, &position_parser, tile_data);
-    }
-  else
-    {
-      g_debug ("playfield: unexpected starting %s", element_name);
-    }
-}
-
-void
-playfield_parser_text (GMarkupParseContext  *context,
-                       const gchar          *text,
-                       gsize                 text_len,
-                       gpointer              user_data,
-                       GError              **error)
-{
-}
-
-void
-playfield_parser_end_element (GMarkupParseContext  *context,
-                              const gchar          *element_name,
-                              gpointer              user_data,
-                              GError              **error)
-{
-  PlayField *playfield = user_data;
-  TileData *tile_data = NULL;
-
-  if (!g_strcmp0 (element_name, "position"))
-    {
-      tile_data = g_markup_parse_context_pop (context);
-      playfield_set_tile (playfield, tile_data->row, tile_data->col, tile_data->tile);
-      /* the play field keeps a reference of its own */
-      g_clear_object (&tile_data->tile);
-      g_slice_free (TileData, tile_data);
-    }
-  else
-    {
-      g_debug ("playfield: unexpected ending %s", element_name);
-    }
 }

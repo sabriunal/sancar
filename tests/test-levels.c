@@ -15,8 +15,11 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
+#include <string.h>
+
 #include "goal.h"
 #include "level-manager.h"
+#include "level-private.h"
 #include "playfield.h"
 
 #define N_LEVELS 19
@@ -204,6 +207,124 @@ static void test_replay (gconstpointer data)
       }
 }
 
+/* a small level, which the tests below break in one place each */
+static const gchar valid_level[] =
+  "<level _name=\"Test\" formula=\"H\">"
+  "<environment n_rows=\"2\" n_columns=\"3\">"
+  "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_WALL\" base=\"wall\"/></position>"
+  "</environment>"
+  "<scenario n_rows=\"2\" n_columns=\"3\">"
+  "<position row=\"1\" col=\"2\"><tile type=\"TILE_TYPE_ATOM\" base=\"atom-h\">"
+  "<underlay>bond-left</underlay></tile></position>"
+  "</scenario>"
+  "<goal n_rows=\"1\" n_columns=\"1\">"
+  "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_ATOM\" base=\"atom-h\"/></position>"
+  "</goal>"
+  "</level>";
+
+static void test_parse_valid (void)
+{
+  g_autoptr (GError) error = NULL;
+  g_autoptr (Level) level = level_new_from_data (valid_level, strlen (valid_level), &error);
+  g_autoptr (PlayField) sce = NULL;
+  g_autoptr (Tile) atom = NULL;
+  GSList *underlays;
+
+  g_assert_no_error (error);
+  g_assert_nonnull (level);
+  g_assert_cmpstr (level_get_name (level), ==, "Test");
+
+  sce = level_get_scenario (level);
+  atom = playfield_get_tile (sce, 1, 2);
+  g_assert_cmpint (tile_get_tile_type (atom), ==, TILE_TYPE_ATOM);
+  g_assert_cmpuint (tile_get_base_id (atom), ==, g_quark_from_string ("atom-h"));
+  underlays = tile_get_sub_ids (atom, TILE_SUB_UNDERLAY);
+  g_assert_cmpuint (g_slist_length (underlays), ==, 1);
+  g_assert_cmpuint (GPOINTER_TO_UINT (underlays->data), ==, g_quark_from_string ("bond-left"));
+}
+
+typedef struct
+{
+  const gchar *name;
+  const gchar *find;            /* the first of it in the valid level */
+  const gchar *replace;         /* is replaced by this */
+} Breakage;
+
+static const Breakage breakages[] = {
+  { "no-row", "row=\"1\" ", "" },
+  { "row-outside", "row=\"1\" col=\"2\"", "row=\"2\" col=\"2\"" },
+  { "col-outside", "row=\"1\" col=\"2\"", "row=\"1\" col=\"3\"" },
+  { "rows-not-number", "n_rows=\"2\"", "n_rows=\"two\"" },
+  { "rows-negative", "n_rows=\"2\"", "n_rows=\"-2\"" },
+  { "rows-zero", "n_rows=\"2\"", "n_rows=\"0\"" },
+  { "rows-huge", "n_rows=\"2\"", "n_rows=\"4294967297\"" },
+  { "no-type", "type=\"TILE_TYPE_WALL\" ", "" },
+  { "short-type", "TILE_TYPE_WALL", "WALL" },
+  { "unknown-type", "TILE_TYPE_WALL", "TILE_TYPE_SHADOW" },
+  { "no-name", "_name=\"Test\" ", "" },
+  { "no-goal", "<goal n_rows=\"1\" n_columns=\"1\">"
+               "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_ATOM\" base=\"atom-h\"/></position>"
+               "</goal>", "" },
+  { "two-environments", "</environment>", "</environment><environment n_rows=\"2\" n_columns=\"3\"/>" },
+  { "scenario-larger", "<scenario n_rows=\"2\"", "<scenario n_rows=\"3\"" },
+  { "tile-outside-position", "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_WALL\" base=\"wall\"/></position>",
+                             "<tile type=\"TILE_TYPE_WALL\" base=\"wall\"/>" },
+  { "position-outside-field", "<environment", "<position row=\"0\" col=\"0\"/><environment" },
+  { "not-closed", "</level>", "" },
+  { "cut-in-underlay", "-left</underlay></tile></position></scenario>", "" },
+};
+
+/* a broken level is not read, and nothing of it is lost */
+static void test_parse_broken (gconstpointer data)
+{
+  const Breakage *breakage = data;
+  g_autoptr (GString) contents = g_string_new (valid_level);
+  g_autoptr (GError) error = NULL;
+  g_autoptr (Level) level = NULL;
+  const gchar *found = strstr (contents->str, breakage->find);
+  gsize at;
+
+  g_assert_nonnull (found);
+  at = found - contents->str;
+  g_string_replace (contents, breakage->find, breakage->replace, 1);
+  /* the file ends there */
+  if (g_str_equal (breakage->name, "cut-in-underlay"))
+    g_string_truncate (contents, at);
+
+  level = level_new_from_data (contents->str, contents->len, &error);
+  g_assert_null (level);
+  g_assert_error (error, G_MARKUP_ERROR, error->code);
+  g_test_message ("%s", error->message);
+}
+
+/* a broken level of the user is left out, and the level of Sancar with its
+ * name is played */
+static void test_broken_user_level (void)
+{
+  g_autoptr (GBytes) water = g_resources_lookup_data ("/io/github/sabriunal/Sancar/level/water.atomix.xml",
+                                                      G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
+  g_autoptr (GString) broken = g_string_new_len (g_bytes_get_data (water, NULL), g_bytes_get_size (water));
+  g_autofree gchar *dir = g_build_filename (g_get_user_data_dir (), "sancar", "level", NULL);
+  g_autofree gchar *path = g_build_filename (dir, "water.atomix.xml", NULL);
+  g_autoptr (LevelManager) user_lm = level_manager_new ();
+  g_autoptr (Level) level = NULL;
+  g_autoptr (PlayField) env = NULL;
+
+  g_assert_cmpuint (g_string_replace (broken, "row=\"1\" ", "", 1), ==, 1);
+  g_assert_cmpint (g_mkdir_with_parents (dir, 0700), ==, 0);
+  g_assert_true (g_file_set_contents (path, broken->str, broken->len, NULL));
+
+  g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "The level * is left out: line *: <position> has no row");
+  level_manager_init_levels (user_lm);
+  g_test_assert_expected_messages ();
+
+  level = level_manager_get_level (user_lm, 0);
+  g_assert_nonnull (level);
+  g_assert_cmpstr (level_get_name (level), ==, "Water");
+  env = level_get_environment (level);
+  g_assert_cmpuint (playfield_get_n_rows (env), >, 0);
+}
+
 int main (int argc, char *argv[])
 {
   guint i;
@@ -216,6 +337,14 @@ int main (int argc, char *argv[])
   level_manager_init_levels (lm);
 
   g_test_add_func ("/levels/sequence", test_sequence);
+  g_test_add_func ("/levels/parse/valid", test_parse_valid);
+  for (i = 0; i < G_N_ELEMENTS (breakages); i++)
+    {
+      g_autofree gchar *path = g_strdup_printf ("/levels/parse/%s", breakages[i].name);
+
+      g_test_add_data_func (path, &breakages[i], test_parse_broken);
+    }
+  g_test_add_func ("/levels/broken-user-level", test_broken_user_level);
   for (i = 0; i < N_LEVELS; i++)
     {
       g_autofree gchar *contents = g_strdup_printf ("/levels/%02u/contents", i + 1);
