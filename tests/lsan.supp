@@ -1,0 +1,6 @@
+# Leaks the leak sanitizer finds in the libraries the board test uses,
+# which are not Sancar's: caches of fontconfig, filled when librsvg
+# measures text, and the frames the Broadway backend of GTK keeps.
+leak:libfontconfig.so
+leak:gsk_broadway_renderer_render
+leak:gdk_broadway_cairo_context_end_frame

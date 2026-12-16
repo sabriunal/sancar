@@ -40,3 +40,29 @@ foreach name, extra_sources : tests
     ],
   )
 endforeach
+
+# the board needs a display: the test runs on one of its own, without a
+# screen, when the Broadway backend of GTK is there
+broadwayd = find_program('gtk4-broadwayd', required: false)
+if broadwayd.found()
+  board_test = executable('test-board', ['test-board.c'] + app_resources,
+    dependencies: app_dependencies,
+    link_with: [atomix_ui_lib, atomix_lib],
+    include_directories: [config_h_inc, include_directories('../src')],
+    c_args: test_c_args,
+    install: false,
+  )
+  test('board', find_program('broadway-run.sh'),
+    args: [board_test, '--tap'],
+    protocol: 'tap',
+    depends: test_schemas,
+    env: [
+      'G_DEBUG=fatal-warnings',
+      # with the sanitizers, the leaks of the libraries are not Sancar's
+      'LSAN_OPTIONS=suppressions=' + meson.current_source_dir() / 'lsan.supp',
+      'GIO_USE_VFS=local',
+      'GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
+      'GSETTINGS_BACKEND=memory',
+    ],
+  )
+endif

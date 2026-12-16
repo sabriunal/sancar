@@ -1,6 +1,6 @@
-app_sources = [
+# the application: its window, dialogs, board and widgets
+ui_sources = [
     'atomix-application.c', 'atomix-application.h',
-    'main.c',
     'about.c', 'about.h',
     'atomix-window.c', 'atomix-window.h',
     'level-dialog.c', 'level-dialog.h',
@@ -11,6 +11,12 @@ app_sources = [
     'clock.c', 'clock.h',
     'scale-bin.c', 'scale-bin.h',
     'scaled-paintable.c', 'scaled-paintable.h',
+]
+
+# the resources register themselves when the program starts, so they are
+# built into each program rather than into a library, where the linker
+# would leave them out
+app_resources = [
     resources,
     theme_resources,
     level_resources,
@@ -54,9 +60,17 @@ atomix_lib = static_library('atomix', library_sources,
     c_args: app_c_flags,
 )
 
-executable(meson.project_name(), app_sources,
+atomix_ui_lib = static_library('atomix-ui', ui_sources,
+    install: false,
     dependencies: app_dependencies,
     link_with: atomix_lib,
+    include_directories: config_h_inc,
+    c_args: app_c_flags,
+)
+
+executable(meson.project_name(), ['main.c'] + app_resources,
+    dependencies: app_dependencies,
+    link_with: [atomix_ui_lib, atomix_lib],
     include_directories: config_h_inc,
     c_args: app_c_flags,
     install: true,
