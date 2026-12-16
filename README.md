@@ -1,6 +1,6 @@
 # Sancar
 
-> This is 100% (Claude Code) port of GNOME Atomix.
+> Unofficial GTK 4 and libadwaita port of GNOME Atomix
 
 ![Sancar with the light style](Screenshots/desktop-light.png)
 
