@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 00:22+0300\n"
+"POT-Creation-Date: 2026-12-17 00:55+0300\n"
 "PO-Revision-Date: 2019-03-11 23:03+0100\n"
 "Last-Translator: Nicolae Antonio <anto.nicolae@gmail.com>\n"
 "Language-Team: Romanian\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/io.github.sabriunal.Sancar.desktop.in:2
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:78
-#: src/atomix-application.c:310 src/main.c:34
+#: src/about.c:84 src/main.c:34
 msgid "Sancar"
 msgstr "Sancar"
 
@@ -29,7 +29,7 @@ msgstr "Sancar"
 msgid "Molecule puzzle game"
 msgstr "Joc puzzle cu molecule"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:301
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/about.c:75
 msgid "A puzzle game about atoms and molecules"
 msgstr "Un joc de puzzle despre atomi și molecule"
 
@@ -161,26 +161,6 @@ msgstr ""
 msgid "The time a level takes counts for the score on every level"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:101
-msgid "Overview of changes in atomix 44.0"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:103
-msgid "Stable release version bump"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:109
-msgid "Overview of changes in atomix 44.rc"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:112
-msgid "Fixed build issues"
-msgstr ""
-
 #: data/level/aceticacid.atomix.xml.in:2
 msgid "Acetic Acid"
 msgstr "Acid acetic"
@@ -256,6 +236,10 @@ msgstr "Trans butilen"
 #: data/level/water.atomix.xml.in:2
 msgid "Water"
 msgstr "Apă"
+
+#: data/ui/level-dialog.ui:5
+msgid "Select Level"
+msgstr ""
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
 #: data/ui/shortcuts-dialog.ui:8
@@ -415,7 +399,7 @@ msgstr ""
 msgid "About Sancar"
 msgstr "Despre Sancar"
 
-#: data/ui/window.ui:90 src/atomix-window.c:357
+#: data/ui/window.ui:90 src/atomix-window.c:246
 msgid "New Game"
 msgstr "Joc nou"
 
@@ -471,55 +455,55 @@ msgstr ""
 msgid "Formula:"
 msgstr "Formulă:"
 
-#: src/atomix-application.c:287
+#: src/about.c:61
 msgid "Made with the Claude Opus 5.5 model"
 msgstr ""
 
-#: src/atomix-application.c:288
+#: src/about.c:62
 msgid "Port to GTK 4 and libadwaita"
 msgstr ""
 
-#: src/atomix-application.c:289
+#: src/about.c:63
 msgid "A layout for phones, with atoms pushed by a swipe"
 msgstr ""
 
-#: src/atomix-application.c:290
+#: src/about.c:64
 msgid "Light, dark and high contrast styles"
 msgstr ""
 
-#: src/atomix-application.c:291
+#: src/about.c:65
 msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr ""
 
-#: src/atomix-application.c:292
+#: src/about.c:66
 msgid "Practice of any level"
 msgstr ""
 
-#: src/atomix-application.c:293
+#: src/about.c:67
 msgid "Saved games that can be continued"
 msgstr ""
 
-#: src/atomix-application.c:294
+#: src/about.c:68
 msgid "Statistics in a side panel"
 msgstr ""
 
-#: src/atomix-application.c:295
+#: src/about.c:69
 msgid "A new icon and logo"
 msgstr ""
 
-#: src/atomix-application.c:302
+#: src/about.c:76
 msgid ""
 "Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
 "an official GNOME application."
 msgstr ""
 
-#: src/atomix-application.c:303
+#: src/about.c:77
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
 msgstr ""
 
-#: src/atomix-application.c:323
+#: src/about.c:97
 msgid "translator-credits"
 msgstr ""
 "Contribuții Launchpad:\n"
@@ -532,68 +516,33 @@ msgstr ""
 "  Nicolae Antonio <anto_nicolae@yahoo.com>"
 
 #. where the game comes from
-#: src/atomix-application.c:326 src/atomix-application.c:336
+#: src/about.c:100 src/about.c:110
 msgid "GNOME Atomix"
 msgstr ""
 
-#: src/atomix-application.c:328
+#: src/about.c:102
 msgid "GNOME Atomix by"
 msgstr ""
 
-#: src/atomix-application.c:330
+#: src/about.c:104
 msgid "Ported to GTK 4 by"
 msgstr ""
 
-#: src/atomix-application.c:333
+#: src/about.c:107
 msgid "Improvements with Claude Code"
 msgstr ""
 
 #. Translators: shown with the score of a new best score
-#: src/atomix-application.c:444
+#: src/atomix-application.c:357
 msgid "Best scores"
 msgstr ""
 
-#: src/atomix-window.c:216
-msgid "Select Level"
-msgstr ""
-
-#: src/atomix-window.c:258
-msgid "Best time"
-msgstr ""
-
-#: src/atomix-window.c:264
-msgid "Finished"
-msgstr ""
-
-#: src/atomix-window.c:270
-msgid "Being played"
-msgstr ""
-
-#. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:282
-#, c-format
-msgid "%u of %u level finished."
-msgid_plural "%u of %u levels finished."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-#: src/atomix-window.c:287
-msgid ""
-"A level chosen here is played for practice and earns no points. The current "
-"game ends, and its score is kept."
-msgstr ""
-
-#: src/atomix-window.c:291
-msgid "A level chosen here is played for practice and earns no points."
-msgstr ""
-
-#: src/atomix-window.c:357
+#: src/atomix-window.c:246
 msgid "End Game"
 msgstr "Termină jocul"
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:392
+#: src/atomix-window.c:281
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
@@ -602,26 +551,26 @@ msgstr[1] ""
 msgstr[2] ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:398
+#: src/atomix-window.c:287
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:454
+#: src/atomix-window.c:343
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:493
+#: src/atomix-window.c:382
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:497
+#: src/atomix-window.c:386
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -631,28 +580,59 @@ msgstr[2] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:505
+#: src/atomix-window.c:394
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:521
+#: src/atomix-window.c:410
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Felicitări! Ați terminat toate nivelurile Sancar."
 
-#: src/atomix-window.c:522
+#: src/atomix-window.c:411
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:524
+#: src/atomix-window.c:413
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:540
+#: src/atomix-window.c:429
 msgid "Time is up: this level earns no points"
 msgstr ""
 
 #: src/game.c:158
 msgid "Finish the level within five minutes to earn points"
+msgstr ""
+
+#: src/level-dialog.c:99
+msgid "Best time"
+msgstr ""
+
+#: src/level-dialog.c:104
+msgid "Finished"
+msgstr ""
+
+#: src/level-dialog.c:107
+msgid "Being played"
+msgstr ""
+
+#. Translators: in the Select Level dialog; %u are numbers of levels
+#: src/level-dialog.c:176
+#, c-format
+msgid "%u of %u level finished."
+msgid_plural "%u of %u levels finished."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/level-dialog.c:181
+msgid ""
+"A level chosen here is played for practice and earns no points. The current "
+"game ends, and its score is kept."
+msgstr ""
+
+#: src/level-dialog.c:185
+msgid "A level chosen here is played for practice and earns no points."
 msgstr ""

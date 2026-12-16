@@ -1,8 +1,9 @@
-49.0 - December 16, 2026
-========================
+1.0.0 - December 17, 2026
+=========================
 
-Unofficial GTK 4 port, renamed Sancar, with a new application ID
-(io.github.sabriunal.Sancar).
+First release of Sancar, an unofficial GTK 4 port of GNOME Atomix 44.0.
+It has a new application ID (io.github.sabriunal.Sancar) and version
+numbers of its own, starting from 1.0.0.
 
 Playing
 - Port to GTK 4 and libadwaita (header bar with New Game/End Game, undo,
@@ -37,6 +38,10 @@ Under the hood
   classes; the board is split into drawing, animation and selector parts
 - gdk-pixbuf is no longer used: theme images are drawn with cairo
 - Memory leaks in level loading and object finalization are fixed
+
+
+GNOME Atomix releases, before Sancar
+====================================
 
 2023-03-17: Release version 44.0
 

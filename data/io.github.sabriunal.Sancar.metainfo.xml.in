@@ -75,7 +75,7 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
-    <release version="49.0" date="2026-12-16" type="stable">
+    <release version="1.0.0" date="2026-12-17" type="stable">
       <description>
         <p>Port to GTK 4 and libadwaita:</p>
         <ul>
@@ -96,34 +96,6 @@
         </ul>
       </description>
     </release>
-    <release version="44.0" date="2023-03-17" type="stable">
-      <description>
-      <p>Overview of changes in atomix 44.0</p>
-      <ul>
-        <li>Stable release version bump</li>
-      </ul>
-      </description>
-    </release>
-    <release version="44~rc" date="2023-03-05" type="development">
-      <description>
-      <p>Overview of changes in atomix 44.rc</p>
-      <ul>
-        <li>Updated translations</li>
-        <li>Fixed build issues</li>
-      </ul>
-      </description>
-    </release>
-    <release version="3.34" date="2019-09-09" />
-    <release version="3.32" date="2019-03-11" />
-    <release version="3.30" date="2018-09-03" />
-    <release version="3.22" date="2016-09-19" />
-    <release version="3.20" date="2016-03-22" />
-    <release version="3.18" date="2015-09-21" />
-    <release version="3.16" date="2015-03-23" />
-    <release version="2.14" date="2006-03-11" />
-    <release version="1.2.4" date="2005-11-14" />
-    <release version="1.0" date="2003-12-03" />
-    <release version="0.9.0" date="2001-11-27" />
   </releases>
 </component>
 
