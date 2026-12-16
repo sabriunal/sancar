@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
 "POT-Creation-Date: 2026-12-17 00:22+0300\n"
-"PO-Revision-Date: 2026-09-20 01:33+0300\n"
+"PO-Revision-Date: 2026-12-17 12:00+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -111,7 +111,7 @@ msgstr "Telefonda, yüksek karşıtlıkla oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:80
 msgid "Port to GTK 4 and libadwaita:"
-msgstr ""
+msgstr "GTK 4 ve libadwaita'ya geçiş:"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:82
 msgid "The game is now called Sancar, in honor of Aziz Sancar"
@@ -124,23 +124,23 @@ msgstr "Telefon ekranına sığar ve atomlar kaydırılarak itilebilir"
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:84
 msgid ""
 "New header bar, About, Shortcuts and alert dialogs built with libadwaita"
-msgstr ""
+msgstr "libadwaita ile yapılmış yeni başlık çubuğu, Hakkında, Kısayollar ve uyarı pencereleri"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:85
 msgid "Scores dialog from libgnome-games-support 3"
-msgstr ""
+msgstr "libgnome-games-support 3 ile gelen skor penceresi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:86
 msgid "A “Paused” label covers the playfield while the game is paused"
-msgstr ""
+msgstr "Oyun duraklatıldığında oyun alanını “Duraklatıldı” etiketi kaplar"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
 msgid "New application icon"
-msgstr ""
+msgstr "Yeni uygulama simgesi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:88
 msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
-msgstr ""
+msgstr "SVG olarak çizilen keskin karolar ve pencereyle büyüyen bir oyun alanı"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
 msgid ""
@@ -152,47 +152,47 @@ msgstr ""
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
 msgid "Fullscreen mode, with a header bar that shows at the top edge"
-msgstr ""
+msgstr "Başlık çubuğunun üst kenarda göründüğü tam ekran kipi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:91
 msgid "Smoother atom moves"
-msgstr ""
+msgstr "Daha akıcı atom hareketleri"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:92
 msgid "Any level can be chosen and played for practice"
-msgstr ""
+msgstr "Herhangi bir seviye seçilip alıştırma olarak oynanabilir"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:93
 msgid "The game in progress is saved and can be continued later"
-msgstr ""
+msgstr "Süren oyun kaydedilir ve daha sonra sürdürülebilir"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:94
 msgid "A notification tells how long a level took and the points earned"
-msgstr ""
+msgstr "Bir bildirim, seviyenin ne kadar sürdüğünü ve kazanılan puanı söyler"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:95
 msgid "The time a level takes counts for the score on every level"
-msgstr ""
+msgstr "Her seviyede, seviyenin ne kadar sürdüğü puana yansır"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:101
 msgid "Overview of changes in atomix 44.0"
-msgstr ""
+msgstr "atomix 44.0 sürümündeki değişikliklere genel bakış"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:103
 msgid "Stable release version bump"
-msgstr ""
+msgstr "Kararlı sürüm için sürüm numarası artırıldı"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:109
 msgid "Overview of changes in atomix 44.rc"
-msgstr ""
+msgstr "atomix 44.rc sürümündeki değişikliklere genel bakış"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:111
 msgid "Updated translations"
-msgstr ""
+msgstr "Çeviriler güncellendi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:112
 msgid "Fixed build issues"
-msgstr ""
+msgstr "Derleme sorunları düzeltildi"
 
 #: data/level/aceticacid.atomix.xml.in:2
 msgid "Acetic Acid"
@@ -274,103 +274,103 @@ msgstr "Su"
 #: data/ui/shortcuts-dialog.ui:8
 msgctxt "shortcut window"
 msgid "Game"
-msgstr ""
+msgstr "Oyun"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
 #: data/ui/shortcuts-dialog.ui:12
 msgctxt "shortcut window"
 msgid "New game"
-msgstr ""
+msgstr "Yeni oyun"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
 #: data/ui/shortcuts-dialog.ui:19
 msgctxt "shortcut window"
 msgid "Pause or continue the game"
-msgstr ""
+msgstr "Oyunu duraklat ya da sürdür"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
 #: data/ui/shortcuts-dialog.ui:26
 msgctxt "shortcut window"
 msgid "Select level"
-msgstr ""
+msgstr "Seviye seç"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
 #: data/ui/shortcuts-dialog.ui:33
 msgctxt "shortcut window"
 msgid "Undo move"
-msgstr ""
+msgstr "Hareketi geri al"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
 #: data/ui/shortcuts-dialog.ui:40
 msgctxt "shortcut window"
 msgid "Redo move"
-msgstr ""
+msgstr "Hareketi yinele"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
 #: data/ui/shortcuts-dialog.ui:49
 msgctxt "shortcut window"
 msgid "Play with keyboard"
-msgstr ""
+msgstr "Klavyeyle oyna"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
 #: data/ui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move the cursor or the selected atom"
-msgstr ""
+msgstr "İmleci ya da seçili atomu taşı"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
 #: data/ui/shortcuts-dialog.ui:60
 msgctxt "shortcut window"
 msgid "Go to the next or the previous atom"
-msgstr ""
+msgstr "Sonraki ya da önceki atoma git"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
 #: data/ui/shortcuts-dialog.ui:67
 msgctxt "shortcut window"
 msgid "Select or release an atom"
-msgstr ""
+msgstr "Bir atomu seç ya da bırak"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
 #: data/ui/shortcuts-dialog.ui:74
 msgctxt "shortcut window"
 msgid "Release the selected atom"
-msgstr ""
+msgstr "Seçili atomu bırak"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
 #: data/ui/shortcuts-dialog.ui:83
 msgctxt "shortcut window"
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
 #: data/ui/shortcuts-dialog.ui:87
 msgctxt "shortcut window"
 msgid "Toggle main menu"
-msgstr ""
+msgstr "Ana menüyü aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
 #: data/ui/shortcuts-dialog.ui:94
 msgctxt "shortcut window"
 msgid "Toggle fullscreen"
-msgstr ""
+msgstr "Tam ekranı aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
 #: data/ui/shortcuts-dialog.ui:101
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Klavye kısayolları"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
 #: data/ui/shortcuts-dialog.ui:108
 msgctxt "shortcut window"
 msgid "About"
-msgstr ""
+msgstr "Hakkında"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
 #: data/ui/shortcuts-dialog.ui:115
 msgctxt "shortcut window"
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 # src/interface.c:35
 #: data/ui/window.ui:8 data/ui/window.ui:121 data/ui/window.ui:168
@@ -379,7 +379,7 @@ msgstr "Oyunu Duraklat/Devam Ettir"
 
 #: data/ui/window.ui:14
 msgid "Select Level…"
-msgstr ""
+msgstr "Seviye Seç…"
 
 # editor/interface.c:68
 #: data/ui/window.ui:18
@@ -392,7 +392,7 @@ msgstr "Hareketi Geri Al"
 
 #: data/ui/window.ui:26 data/ui/window.ui:114 data/ui/window.ui:175
 msgid "Redo Move"
-msgstr ""
+msgstr "Hareketi Yinele"
 
 #: data/ui/window.ui:32
 msgid "_Appearance"
@@ -416,15 +416,15 @@ msgstr "Yüksek _Karşıtlık"
 
 #: data/ui/window.ui:58
 msgid "_Fullscreen"
-msgstr ""
+msgstr "_Tam Ekran"
 
 #: data/ui/window.ui:64
 msgid "_Scores"
-msgstr ""
+msgstr "_Skorlar"
 
 #: data/ui/window.ui:68
 msgid "_Keyboard Shortcuts"
-msgstr ""
+msgstr "_Klavye Kısayolları"
 
 # editor/interface.c:225
 #: data/ui/window.ui:72
@@ -438,7 +438,7 @@ msgstr "Yeni Oyun"
 
 #: data/ui/window.ui:134
 msgid "Main Menu"
-msgstr ""
+msgstr "Ana Menü"
 
 # src/interface.c:259
 #: data/ui/window.ui:151 data/ui/window.ui:396
@@ -447,7 +447,7 @@ msgstr "İstatistikler"
 
 #: data/ui/window.ui:214
 msgid "Paused"
-msgstr ""
+msgstr "Duraklatıldı"
 
 #: data/ui/window.ui:247
 msgid ""
@@ -485,7 +485,7 @@ msgstr "Zaman:"
 
 #: data/ui/window.ui:367
 msgid "Continue"
-msgstr ""
+msgstr "Devam Et"
 
 #: data/ui/window.ui:436
 msgid "Formula:"
@@ -573,36 +573,36 @@ msgstr "En iyi puanlar"
 
 #: src/atomix-window.c:216
 msgid "Select Level"
-msgstr ""
+msgstr "Seviye Seç"
 
 #: src/atomix-window.c:258
 msgid "Best time"
-msgstr ""
+msgstr "En iyi süre"
 
 #: src/atomix-window.c:264
 msgid "Finished"
-msgstr ""
+msgstr "Bitirildi"
 
 #: src/atomix-window.c:270
 msgid "Being played"
-msgstr ""
+msgstr "Oynanıyor"
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
 #: src/atomix-window.c:282
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
-msgstr[0] ""
+msgstr[0] "%u / %u seviye bitirildi."
 
 #: src/atomix-window.c:287
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
-msgstr ""
+msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren oyun sona erer ve skoru saklanır."
 
 #: src/atomix-window.c:291
 msgid "A level chosen here is played for practice and earns no points."
-msgstr ""
+msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
 #: src/atomix-window.c:357
 msgid "End Game"
@@ -613,25 +613,25 @@ msgstr "Oyunu Bitir"
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
-msgstr[0] ""
+msgstr[0] "Son oyun %u puanla bitti."
 
 #. Translators: shown while no game is played
 #: src/atomix-window.c:398
 msgid "Start a new game, or choose a level to practice."
-msgstr ""
+msgstr "Yeni bir oyun başlatın ya da alıştırma için bir seviye seçin."
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
 #: src/atomix-window.c:454
 msgid "Practice"
-msgstr ""
+msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
 #: src/atomix-window.c:493
 #, c-format
 msgid "%s built in %s"
-msgstr ""
+msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
@@ -639,14 +639,14 @@ msgstr ""
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
-msgstr[0] ""
+msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
 #: src/atomix-window.c:505
 #, c-format
 msgid "%s, a new best time"
-msgstr ""
+msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
 #: src/atomix-window.c:521
@@ -656,16 +656,16 @@ msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 #: src/atomix-window.c:522
 #, c-format
 msgid "Your score is %u."
-msgstr ""
+msgstr "Skorunuz: %u."
 
 #: src/atomix-window.c:524
 msgid "_Close"
-msgstr ""
+msgstr "_Kapat"
 
 #: src/atomix-window.c:540
 msgid "Time is up: this level earns no points"
-msgstr ""
+msgstr "Süre doldu: bu seviye puan kazandırmaz"
 
 #: src/game.c:158
 msgid "Finish the level within five minutes to earn points"
-msgstr ""
+msgstr "Puan kazanmak için seviyeyi beş dakika içinde bitirin"
