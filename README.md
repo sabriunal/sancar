@@ -4,7 +4,11 @@
 
 > This is 100% (Claude Code) port of GNOME Atomix. Not intended to be published on any software store. 
 
-![Screenshot](https://raw.githubusercontent.com/sabriunal/Sancar/0e5a23df02ca56a273e3eeaa00f6a73680e7565d/data/screenshot.png)
+![Sancar with the light style](Screenshots/desktop-light.png)
+
+![Sancar with the dark style](Screenshots/desktop-dark.png)
+
+<img src="Screenshots/mobile-light.png" alt="Sancar on a phone" width="300">
 
 ---
 

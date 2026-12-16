@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:41+0300\n"
+"POT-Creation-Date: 2026-12-16 22:44+0300\n"
 "PO-Revision-Date: 2026-09-20 01:33+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -27,7 +27,7 @@ msgstr ""
 # editor/interface.c:225
 #: data/io.github.sabriunal.Sancar.desktop.in:2
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:82
-#: src/atomix-application.c:273 src/main.c:34
+#: src/atomix-application.c:309 src/main.c:34
 msgid "Sancar"
 msgstr "Sancar"
 
@@ -36,7 +36,7 @@ msgstr "Sancar"
 msgid "Molecule puzzle game"
 msgstr "Molekül yapboz oyunu"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:270
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:300
 msgid "A puzzle game about atoms and molecules"
 msgstr "Atomlar ve moleküller hakkında bir yapboz oyunu"
 
@@ -87,42 +87,62 @@ msgstr "Bu, GNOME Atomix'in resmî olmayan GTK 4 ve libadwaita uyarlamasıdır."
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:33
 msgid "Building a molecule of methanol"
-msgstr ""
+msgstr "Metanol molekülü oluşturuluyor"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:60
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:37
+msgid "The game with the dark style"
+msgstr "Koyu görünümle oyun"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:41
+msgid "The game with high contrast"
+msgstr "Yüksek karşıtlıkla oyun"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:45
+msgid "The game on a phone"
+msgstr "Telefonda oyun"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:49
+msgid "The game on a phone, with the dark style"
+msgstr "Telefonda, koyu görünümle oyun"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:53
+msgid "The game on a phone, with high contrast"
+msgstr "Telefonda, yüksek karşıtlıkla oyun"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:80
 msgid "Port to GTK 4 and libadwaita:"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:62
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:82
 msgid "The game is now called Sancar, in honor of Aziz Sancar"
 msgstr "Oyunun adı artık Aziz Sancar'ın onuruna Sancar"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:63
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:83
 msgid "Fits the screen of a phone, and atoms can be pushed with a swipe"
 msgstr "Telefon ekranına sığar ve atomlar kaydırılarak itilebilir"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:64
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:84
 msgid ""
 "New header bar, About, Shortcuts and alert dialogs built with libadwaita"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:65
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:85
 msgid "Scores dialog from libgnome-games-support 3"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:66
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:86
 msgid "A “Paused” label covers the playfield while the game is paused"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:67
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
 msgid "New application icon"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:68
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:88
 msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
 msgid ""
 "Light, dark and high contrast themes, which follow the system style or are "
 "chosen in the menu"
@@ -130,47 +150,47 @@ msgstr ""
 "Sistem biçemini izleyen ya da menüden seçilen açık, koyu ve yüksek "
 "karşıtlıklı temalar"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
 msgid "Fullscreen mode, with a header bar that shows at the top edge"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:71
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:91
 msgid "Smoother atom moves"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:72
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:92
 msgid "Any level can be chosen and played for practice"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:73
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:93
 msgid "The game in progress is saved and can be continued later"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:74
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:94
 msgid "A notification tells how long a level took and the points earned"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:75
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:95
 msgid "The time a level takes counts for the score on every level"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:81
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:101
 msgid "Overview of changes in atomix 44.0"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:83
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:103
 msgid "Stable release version bump"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:109
 msgid "Overview of changes in atomix 44.rc"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:91
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:111
 msgid "Updated translations"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:92
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:112
 msgid "Fixed build issues"
 msgstr ""
 
@@ -481,7 +501,45 @@ msgstr ""
 msgid "Formula:"
 msgstr "Formül:"
 
-#: src/atomix-application.c:271
+#: src/atomix-application.c:287
+msgid "Port to GTK 4 and libadwaita"
+msgstr "GTK 4 ve libadwaita'ya geçiş"
+
+#: src/atomix-application.c:288
+msgid "A layout for phones, with atoms pushed by a swipe"
+msgstr "Telefonlar için, atomların kaydırarak itildiği bir yerleşim"
+
+#: src/atomix-application.c:289
+msgid "Light, dark and high contrast styles"
+msgstr "Açık, koyu ve yüksek karşıtlık görünümleri"
+
+#: src/atomix-application.c:290
+msgid "Sharp SVG tiles, and a board that grows with the window"
+msgstr "Keskin SVG karolar ve pencereyle büyüyen bir oyun alanı"
+
+#: src/atomix-application.c:291
+msgid "Practice of any level, with hints"
+msgstr "İpuçlarıyla, istenen seviyede alıştırma"
+
+#: src/atomix-application.c:292
+msgid "Saved games that can be continued"
+msgstr "Kaldığı yerden sürdürülebilen kayıtlı oyunlar"
+
+#: src/atomix-application.c:293
+msgid "Statistics in a side panel"
+msgstr "Yan panelde istatistikler"
+
+#: src/atomix-application.c:294
+msgid "A new icon and logo"
+msgstr "Yeni simge ve logo"
+
+#: src/atomix-application.c:301
+msgid ""
+"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
+"an official GNOME application."
+msgstr "Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Resmi bir GNOME uygulaması değildir."
+
+#: src/atomix-application.c:302
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
@@ -489,11 +547,28 @@ msgstr ""
 "DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü'nü paylaşan Aziz "
 "Sancar'ın onuruna adlandırılmıştır."
 
-#: src/atomix-application.c:286
+#: src/atomix-application.c:322
 msgid "translator-credits"
 msgstr ""
 "Muhammet Kara <muhammetk@gmail.com>\n"
 "Kaan Özdinçer <kaanozdincer@gmail.com>"
+
+#. where the game comes from
+#: src/atomix-application.c:325 src/atomix-application.c:335
+msgid "GNOME Atomix"
+msgstr "GNOME Atomix"
+
+#: src/atomix-application.c:327
+msgid "GNOME Atomix by"
+msgstr "GNOME Atomix'i Yapanlar"
+
+#: src/atomix-application.c:329
+msgid "Ported to GTK 4 by"
+msgstr "GTK 4'e Taşıyanlar"
+
+#: src/atomix-application.c:332
+msgid "Improvements Made with Claude Code, Using the Claude Opus 5.5 Model"
+msgstr "Claude Opus 5.5 Modeliyle, Claude Code Kullanılarak Yapılan İyileştirmeler"
 
 #: src/atomix-window.c:224
 msgid "Select Level"
