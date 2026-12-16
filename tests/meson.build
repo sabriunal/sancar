@@ -8,7 +8,18 @@ tests = {
   'rules': [],
   # the levels are read from the resources, as the game reads them
   'levels': [level_resources],
+  # the game reads the settings of the application, from a memory backend
+  'game': [level_resources],
 }
+
+# the settings schema, compiled for the tests
+test_schemas = custom_target('test-schemas',
+  input: meson.project_source_root() / 'data' / app_id + '.gschema.xml',
+  output: 'gschemas.compiled',
+  build_by_default: true,
+  command: [find_program('glib-compile-schemas'), '--strict', '--targetdir', '@OUTDIR@',
+            meson.project_source_root() / 'data'],
+)
 
 foreach name, extra_sources : tests
   test_exe = executable('test-' + name, ['test-' + name + '.c'] + extra_sources,
@@ -19,6 +30,11 @@ foreach name, extra_sources : tests
     install: false,
   )
   test(name, test_exe, protocol: 'tap', args: ['--tap'],
-    env: ['G_DEBUG=fatal-warnings'],
+    depends: test_schemas,
+    env: [
+      'G_DEBUG=fatal-warnings',
+      'GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir(),
+      'GSETTINGS_BACKEND=memory',
+    ],
   )
 endforeach
