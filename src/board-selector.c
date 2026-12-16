@@ -260,6 +260,11 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
       return FALSE;
   }
 
+  /* Escape releases a chosen atom; otherwise it is the window's, which
+   * leaves fullscreen with it */
+  if (keyval == GDK_KEY_Escape && !selector->selected)
+    return FALSE;
+
   /* The keys below are always consumed: otherwise the window would use the
    * arrow keys to move the keyboard focus away from the board, and the next
    * key presses would not reach it any more. */

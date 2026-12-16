@@ -622,6 +622,16 @@ static void atomix_window_dispose (GObject *object)
   G_OBJECT_CLASS (atomix_window_parent_class)->dispose (object);
 }
 
+/* Escape leaves fullscreen, when the board does not use it */
+static gboolean leave_fullscreen (GtkWidget *widget, GVariant *args, gpointer data)
+{
+  if (!gtk_window_is_fullscreen (GTK_WINDOW (widget)))
+    return FALSE;
+
+  gtk_window_unfullscreen (GTK_WINDOW (widget));
+  return TRUE;
+}
+
 static void atomix_window_class_init (AtomixWindowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
@@ -630,6 +640,8 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
 
   object_class->dispose = atomix_window_dispose;
   window_class->close_request = atomix_window_close_request;
+
+  gtk_widget_class_add_binding (widget_class, GDK_KEY_Escape, 0, leave_fullscreen, NULL);
 
   g_type_ensure (ATOMIX_TYPE_SCALE_BIN);
   g_type_ensure (TYPE_CLOCK);

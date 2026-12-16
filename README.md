@@ -54,7 +54,7 @@ right to finish the level.
 | Ctrl+H | Show a hint, in a practice game |
 | F11 | Toggle fullscreen |
 | Tab, Shift+Tab | Go to the next or the previous atom |
-| Escape | Release the selected atom |
+| Escape | Release the selected atom, or leave fullscreen |
 | Ctrl+Q | Quit; a scored game is saved |
 | Shift+F1 | About Atomix |
 
