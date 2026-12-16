@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:08+0300\n"
+"POT-Creation-Date: 2026-12-16 22:17+0300\n"
 "PO-Revision-Date: 2007-04-14 18:49+0100\n"
 "Last-Translator: Djihed Afifi <djihed@gmail.com>\n"
 "Language-Team: Arabeyes <doc@arabeyes.org>\n"
@@ -17,8 +17,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: data/io.github.sabriunal.Sancar.desktop.in:2
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:56
-#: src/atomix-application.c:254 src/main.c:34
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:82
+#: src/atomix-application.c:273 src/main.c:34
 #, fuzzy
 msgid "Sancar"
 msgstr "أوموري"
@@ -28,7 +28,7 @@ msgstr "أوموري"
 msgid "Molecule puzzle game"
 msgstr "لغز التانغرام"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:251
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:270
 #, fuzzy
 msgid "A puzzle game about atoms and molecules"
 msgstr "تعلم القواسم والمضاعفات."
@@ -106,7 +106,9 @@ msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
 msgstr ""
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
-msgid "A dark theme that follows the system style"
+msgid ""
+"Light, dark and high contrast themes, which follow the system style or are "
+"chosen in the menu"
 msgstr ""
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
@@ -357,7 +359,7 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: data/ui/window.ui:8 data/ui/window.ui:99 data/ui/window.ui:132
+#: data/ui/window.ui:8 data/ui/window.ui:125 data/ui/window.ui:158
 msgid "Pause/Continue Game"
 msgstr ""
 
@@ -369,11 +371,11 @@ msgstr ""
 msgid "Reset Level"
 msgstr ""
 
-#: data/ui/window.ui:22 data/ui/window.ui:85 data/ui/window.ui:125
+#: data/ui/window.ui:22 data/ui/window.ui:111 data/ui/window.ui:151
 msgid "Undo Move"
 msgstr ""
 
-#: data/ui/window.ui:26 data/ui/window.ui:92 data/ui/window.ui:139
+#: data/ui/window.ui:26 data/ui/window.ui:118 data/ui/window.ui:165
 msgid "Redo Move"
 msgstr ""
 
@@ -382,71 +384,91 @@ msgid "Show _Hint"
 msgstr ""
 
 #: data/ui/window.ui:36
+msgid "_Appearance"
+msgstr ""
+
+#: data/ui/window.ui:39
+msgid "Follow _System"
+msgstr ""
+
+#: data/ui/window.ui:44
+msgid "_Light"
+msgstr ""
+
+#: data/ui/window.ui:49
+msgid "_Dark"
+msgstr ""
+
+#: data/ui/window.ui:56
+msgid "High _Contrast"
+msgstr ""
+
+#: data/ui/window.ui:62
 msgid "_Fullscreen"
 msgstr ""
 
-#: data/ui/window.ui:42
+#: data/ui/window.ui:68
 msgid "_Scores"
 msgstr ""
 
-#: data/ui/window.ui:46
+#: data/ui/window.ui:72
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: data/ui/window.ui:50
+#: data/ui/window.ui:76
 msgid "About Sancar"
 msgstr ""
 
-#: data/ui/window.ui:68 src/atomix-window.c:354
+#: data/ui/window.ui:94 src/atomix-window.c:354
 msgid "New Game"
 msgstr ""
 
-#: data/ui/window.ui:74
+#: data/ui/window.ui:100
 msgid "Continue"
 msgstr ""
 
-#: data/ui/window.ui:108
+#: data/ui/window.ui:134
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.ui:171
+#: data/ui/window.ui:197
 msgid "Paused"
 msgstr ""
 
-#: data/ui/window.ui:190
+#: data/ui/window.ui:216
 #, fuzzy
 msgid "Statistics"
 msgstr "إح_صائيّات"
 
-#: data/ui/window.ui:226
+#: data/ui/window.ui:252
 msgid "Level:"
 msgstr "المستوى:"
 
-#: data/ui/window.ui:239
+#: data/ui/window.ui:265
 #, fuzzy
 msgid "Molecule:"
 msgstr "وِحدة"
 
-#: data/ui/window.ui:252
+#: data/ui/window.ui:278
 #, fuzzy
 msgid "Formula:"
 msgstr "معادلات"
 
-#: data/ui/window.ui:265
+#: data/ui/window.ui:291
 msgid "Score:"
 msgstr "النّتيجة:"
 
-#: data/ui/window.ui:278
+#: data/ui/window.ui:304
 msgid "Time:"
 msgstr "الوقت:"
 
-#: src/atomix-application.c:252
+#: src/atomix-application.c:271
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
 msgstr ""
 
-#: src/atomix-application.c:267
+#: src/atomix-application.c:286
 #, fuzzy
 msgid "translator-credits"
 msgstr "المترجمون:"

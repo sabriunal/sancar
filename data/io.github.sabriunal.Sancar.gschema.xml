@@ -31,6 +31,21 @@
       <summary>Best times</summary>
       <description>The shortest time, in seconds, in which each level has been finished, in a game or for practice.</description>
     </key>
+    <key name="style" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="light"/>
+        <choice value="dark"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Style</summary>
+      <description>Whether the window and the board are light or dark: “system” follows the style of the system, “light” and “dark” choose one.</description>
+    </key>
+    <key name="high-contrast" type="b">
+      <default>false</default>
+      <summary>High contrast</summary>
+      <description>Whether the board is drawn with high contrast. When false, the board has high contrast only if the system asks for it.</description>
+    </key>
     <key name="window-width" type="i">
       <default>1000</default>
       <summary>Window width</summary>

@@ -174,21 +174,40 @@ void atomix_application_show_scores (AtomixApplication *app)
 -------------------------------------------------------------- */
 
 /* the theme that suits the style of the application: light or dark, and
- * with high contrast or not */
-static const gchar *get_theme_name (void)
+ * with high contrast or not; high contrast is chosen in the menu, or asked
+ * for by the system */
+static const gchar *get_theme_name (AtomixApplication *app)
 {
   AdwStyleManager *style_manager = adw_style_manager_get_default ();
   gboolean dark = adw_style_manager_get_dark (style_manager);
+  gboolean high_contrast = adw_style_manager_get_high_contrast (style_manager) ||
+                           g_settings_get_boolean (app->settings, "high-contrast");
 
-  if (adw_style_manager_get_high_contrast (style_manager))
+  if (high_contrast)
     return dark ? "default-hc-dark" : "default-hc";
 
   return dark ? "default-dark" : "default";
 }
 
+/* the style chosen in the menu: the system's, light or dark */
+static void apply_style (AtomixApplication *app)
+{
+  AdwStyleManager *style_manager = adw_style_manager_get_default ();
+  g_autofree gchar *style = g_settings_get_string (app->settings, "style");
+  AdwColorScheme scheme = ADW_COLOR_SCHEME_DEFAULT;
+
+  if (g_strcmp0 (style, "light") == 0)
+    scheme = ADW_COLOR_SCHEME_FORCE_LIGHT;
+  else if (g_strcmp0 (style, "dark") == 0)
+    scheme = ADW_COLOR_SCHEME_FORCE_DARK;
+
+  /* the board follows through the dark property of the style manager */
+  adw_style_manager_set_color_scheme (style_manager, scheme);
+}
+
 static void on_style_changed (AtomixApplication *app)
 {
-  Theme *theme = theme_manager_get_theme (app->tm, get_theme_name ());
+  Theme *theme = theme_manager_get_theme (app->tm, get_theme_name (app));
 
   if (theme == NULL)
     return;
@@ -295,6 +314,8 @@ static void atomix_application_startup (GApplication *application)
   AtomixApplication *app = ATOMIX_APPLICATION (application);
   GtkApplication *gtk_app = GTK_APPLICATION (application);
   AdwStyleManager *style_manager;
+  g_autoptr (GAction) style_action = NULL;
+  g_autoptr (GAction) contrast_action = NULL;
   const char *new_game_accels[] = { "<Control>n", NULL };
   const char *pause_game_accels[] = { "<Control>p", NULL };
   const char *select_level_accels[] = { "<Control>l", NULL };
@@ -310,10 +331,11 @@ static void atomix_application_startup (GApplication *application)
   gtk_window_set_default_icon_name (APP_ID);
 
   app->settings = g_settings_new (APP_ID);
+  apply_style (app);
 
   app->tm = theme_manager_new ();
   theme_manager_init_themes (app->tm);
-  app->theme = theme_manager_get_theme (app->tm, get_theme_name ());
+  app->theme = theme_manager_get_theme (app->tm, get_theme_name (app));
   if (app->theme == NULL)
     app->theme = theme_manager_get_theme (app->tm, "default");
   g_assert (app->theme != NULL);
@@ -327,6 +349,16 @@ static void atomix_application_startup (GApplication *application)
                            G_CALLBACK (on_style_changed), app, G_CONNECT_SWAPPED);
   g_signal_connect_object (style_manager, "notify::high-contrast",
                            G_CALLBACK (on_style_changed), app, G_CONNECT_SWAPPED);
+
+  /* the style and the contrast can be chosen in the menu as well */
+  g_signal_connect_object (app->settings, "changed::style",
+                           G_CALLBACK (apply_style), app, G_CONNECT_SWAPPED);
+  g_signal_connect_object (app->settings, "changed::high-contrast",
+                           G_CALLBACK (on_style_changed), app, G_CONNECT_SWAPPED);
+  style_action = g_settings_create_action (app->settings, "style");
+  g_action_map_add_action (G_ACTION_MAP (app), style_action);
+  contrast_action = g_settings_create_action (app->settings, "high-contrast");
+  g_action_map_add_action (G_ACTION_MAP (app), contrast_action);
 
   g_action_map_add_action_entries (G_ACTION_MAP (app), app_entries,
                                    G_N_ELEMENTS (app_entries), app);

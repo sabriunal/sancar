@@ -32,6 +32,32 @@
       </item>
     </section>
     <section>
+      <submenu>
+        <attribute name="label" translatable="yes">_Appearance</attribute>
+        <section>
+          <item>
+            <attribute name="label" translatable="yes">Follow _System</attribute>
+            <attribute name="action">app.style</attribute>
+            <attribute name="target">system</attribute>
+          </item>
+          <item>
+            <attribute name="label" translatable="yes">_Light</attribute>
+            <attribute name="action">app.style</attribute>
+            <attribute name="target">light</attribute>
+          </item>
+          <item>
+            <attribute name="label" translatable="yes">_Dark</attribute>
+            <attribute name="action">app.style</attribute>
+            <attribute name="target">dark</attribute>
+          </item>
+        </section>
+        <section>
+          <item>
+            <attribute name="label" translatable="yes">High _Contrast</attribute>
+            <attribute name="action">app.high-contrast</attribute>
+          </item>
+        </section>
+      </submenu>
       <item>
         <attribute name="label" translatable="yes">_Fullscreen</attribute>
         <attribute name="action">win.Fullscreen</attribute>

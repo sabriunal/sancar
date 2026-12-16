@@ -66,7 +66,7 @@
           <li>A “Paused” label covers the playfield while the game is paused</li>
           <li>New application icon</li>
           <li>Sharp tiles drawn as SVG, and a board that grows with the window</li>
-          <li>A dark theme that follows the system style</li>
+          <li>Light, dark and high contrast themes, which follow the system style or are chosen in the menu</li>
           <li>Fullscreen mode, with a header bar that shows at the top edge</li>
           <li>Smoother atom moves</li>
           <li>Any level can be chosen and played for practice</li>

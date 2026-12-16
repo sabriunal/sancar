@@ -26,7 +26,8 @@ separately from the upstream repository.
 
 - Sharp SVG tiles on a board that grows with the window, and fullscreen
   mode (F11)
-- Dark and high contrast themes that follow the system style
+- Light, dark and high contrast themes: they follow the system style, or
+  are chosen in Appearance in the main menu
 - A game in progress is saved when the window closes and continues where
   it was left: the level, the moves made on it and the time spent
 - Every level adds one point for each second left of its five minutes;
