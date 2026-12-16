@@ -19,10 +19,12 @@ data/level/propylene.atomix.xml.in
 data/level/pyran.atomix.xml.in
 data/level/transbutylen.atomix.xml.in
 data/level/water.atomix.xml.in
+data/ui/level-dialog.ui
 data/ui/shortcuts-dialog.ui
 data/ui/window.ui
 src/about.c
 src/atomix-application.c
 src/atomix-window.c
 src/game.c
+src/level-dialog.c
 src/main.c

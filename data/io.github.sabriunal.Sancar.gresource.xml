@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/io/github/sabriunal/Sancar">
     <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/level-dialog.ui</file>
     <file preprocess="xml-stripblanks" alias="shortcuts-dialog.ui">ui/shortcuts-dialog.ui</file>
     <file>style.css</file>
     <file>sancar-logo.svg</file>

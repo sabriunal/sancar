@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="sancar">
+  <requires lib="libadwaita" version="1.8"/>
+  <template class="AtomixLevelDialog" parent="AdwDialog">
+    <property name="title" translatable="yes">Select Level</property>
+    <property name="content-width">360</property>
+    <property name="content-height">560</property>
+    <property name="child">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="AdwPreferencesPage">
+            <child>
+              <object class="AdwPreferencesGroup" id="group"/>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

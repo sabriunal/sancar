@@ -3,6 +3,7 @@ app_sources = [
     'main.c',
     'about.c', 'about.h',
     'atomix-window.c', 'atomix-window.h',
+    'level-dialog.c', 'level-dialog.h',
     'game.c', 'game.h',
     'board-gtk.c', 'board-gtk.h', 'board-private.h',
     'board-animation.c', 'board-selector.c',

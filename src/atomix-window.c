@@ -23,6 +23,7 @@
 #include "atomix-window.h"
 #include "clock.h"
 #include "level.h"
+#include "level-dialog.h"
 #include "scale-bin.h"
 
 /* the height at the top of the screen that shows the header bar in
@@ -174,131 +175,19 @@ static void fullscreen_cb (GSimpleAction *action, GVariant *state, gpointer data
 
 /* ---------------------------------------------------------------- level list */
 
-static void on_level_row_activated (AdwActionRow *row, AtomixWindow *self)
+static void on_level_chosen (AtomixLevelDialog *dialog, guint index, AtomixWindow *self)
 {
-  guint index = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (row), "level-index"));
-
-  adw_dialog_close (ADW_DIALOG (gtk_widget_get_ancestor (GTK_WIDGET (row), ADW_TYPE_DIALOG)));
   atomix_game_practice (self->game, index);
   focus_board (self);
-}
-
-static void add_row_icon (GtkWidget *row, const gchar *icon_name, const gchar *label,
-                          const gchar *css_class)
-{
-  GtkWidget *icon = gtk_image_new_from_icon_name (icon_name);
-
-  if (css_class != NULL)
-    gtk_widget_add_css_class (icon, css_class);
-  gtk_widget_set_tooltip_text (icon, label);
-  gtk_accessible_update_property (GTK_ACCESSIBLE (icon),
-                                  GTK_ACCESSIBLE_PROPERTY_LABEL, label, -1);
-  adw_action_row_add_suffix (ADW_ACTION_ROW (row), icon);
 }
 
 static void level_select_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
 {
   AtomixWindow *self = data;
   LevelManager *lm = atomix_application_get_level_manager (get_application (self));
-  Level *current_level = atomix_game_get_level (self->game);
-  AdwDialog *dialog;
-  GtkWidget *toolbar, *page, *group;
-  GtkWidget *focus_row = NULL;
-  guint n_levels, n_finished = 0, i;
-  gint current = -1;
-  g_autofree gchar *count = NULL;
-  g_autofree gchar *description = NULL;
+  AdwDialog *dialog = atomix_level_dialog_new (self->game, lm);
 
-  if (current_level != NULL)
-    current = level_manager_get_level_index (lm, current_level);
-
-  dialog = adw_dialog_new ();
-  adw_dialog_set_title (dialog, _("Select Level"));
-  adw_dialog_set_content_width (dialog, 360);
-  adw_dialog_set_content_height (dialog, 560);
-
-  page = adw_preferences_page_new ();
-  group = adw_preferences_group_new ();
-  adw_preferences_page_add (ADW_PREFERENCES_PAGE (page), ADW_PREFERENCES_GROUP (group));
-
-  n_levels = level_manager_get_n_levels (lm);
-  for (i = 0; i < n_levels; i++)
-    {
-      Level *level = level_manager_get_level (lm, i);
-      GtkWidget *row, *number;
-      gchar *text;
-
-      if (level == NULL)
-        continue;
-
-      row = adw_action_row_new ();
-      text = g_markup_escape_text (_(level_get_name (level)), -1);
-      adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), text);
-      g_free (text);
-      adw_action_row_set_subtitle (ADW_ACTION_ROW (row), level_get_formula (level));
-      gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), TRUE);
-
-      text = g_strdup_printf ("%u", i + 1);
-      number = gtk_label_new (text);
-      g_free (text);
-      gtk_label_set_width_chars (GTK_LABEL (number), 2);
-      gtk_label_set_xalign (GTK_LABEL (number), 1.0);
-      gtk_widget_add_css_class (number, "dim-label");
-      gtk_widget_add_css_class (number, "numeric");
-      adw_action_row_add_prefix (ADW_ACTION_ROW (row), number);
-
-      if (atomix_game_get_best_time (self->game, level) >= 0)
-        {
-          gint best = atomix_game_get_best_time (self->game, level);
-          g_autofree gchar *time = g_strdup_printf ("%d:%02d", best / 60, best % 60);
-          GtkWidget *label = gtk_label_new (time);
-
-          gtk_widget_add_css_class (label, "dim-label");
-          gtk_widget_add_css_class (label, "numeric");
-          gtk_widget_set_tooltip_text (label, _("Best time"));
-          adw_action_row_add_suffix (ADW_ACTION_ROW (row), label);
-        }
-
-      if (atomix_game_is_level_finished (self->game, level))
-        {
-          add_row_icon (row, "object-select-symbolic", _("Finished"), "success");
-          n_finished++;
-        }
-
-      if ((gint) i == current)
-        {
-          add_row_icon (row, "sancar-play-symbolic", _("Being played"), NULL);
-          focus_row = row;
-        }
-
-      g_object_set_data (G_OBJECT (row), "level-index", GUINT_TO_POINTER (i));
-      g_signal_connect (row, "activated", G_CALLBACK (on_level_row_activated), self);
-      adw_preferences_group_add (ADW_PREFERENCES_GROUP (group), row);
-
-      g_object_unref (level);
-    }
-
-  /* Translators: in the Select Level dialog; %u are numbers of levels */
-  count = g_strdup_printf (ngettext ("%u of %u level finished.", "%u of %u levels finished.", n_levels),
-                           n_finished, n_levels);
-  if (atomix_game_get_state (self->game) != GAME_STATE_NOT_RUNNING &&
-      !atomix_game_is_practice (self->game))
-    description = g_strconcat (count, " ",
-                               _("A level chosen here is played for practice and earns no points. "
-                                 "The current game ends, and its score is kept."), NULL);
-  else
-    description = g_strconcat (count, " ",
-                               _("A level chosen here is played for practice and earns no points."), NULL);
-  adw_preferences_group_set_description (ADW_PREFERENCES_GROUP (group), description);
-
-  toolbar = adw_toolbar_view_new ();
-  adw_toolbar_view_add_top_bar (ADW_TOOLBAR_VIEW (toolbar), adw_header_bar_new ());
-  adw_toolbar_view_set_content (ADW_TOOLBAR_VIEW (toolbar), page);
-  adw_dialog_set_child (dialog, toolbar);
-
-  if (focus_row != NULL)
-    adw_dialog_set_focus (dialog, focus_row);
-
+  g_signal_connect (dialog, "level-chosen", G_CALLBACK (on_level_chosen), self);
   adw_dialog_present (dialog, GTK_WIDGET (self));
 }
 
