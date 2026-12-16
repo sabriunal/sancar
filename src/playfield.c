@@ -212,7 +212,7 @@ void playfield_swap_tiles (PlayField *pf, guint src_row, guint src_col,
   n_rows = pf->n_rows;
   n_cols = pf->n_cols;
 
-  g_return_if_fail (src_row < n_rows && dest_row < n_cols &&
+  g_return_if_fail (src_row < n_rows && dest_row < n_rows &&
                     src_col < n_cols && dest_col < n_cols);
 
   src_tile = get_tile (pf, src_row, src_col);
