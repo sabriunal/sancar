@@ -59,12 +59,3 @@ executable(meson.project_name(), app_sources,
     c_args: app_c_flags,
     install: true,
 )
-
-playfield_test = executable('pf-test', 'pf-test.c',
-    dependencies: app_dependencies,
-    link_with: atomix_lib,
-    include_directories: config_h_inc,
-    c_args: app_c_flags,
-    install: false,
-)
-test('playfield', playfield_test)

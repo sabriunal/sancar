@@ -47,6 +47,7 @@ config_h_inc = include_directories('.')
 # Subdirs
 subdir('data')
 subdir('src')
+subdir('tests')
 subdir('po')
 
 gnome.post_install(
