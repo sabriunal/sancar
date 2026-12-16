@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 23:25+0300\n"
+"POT-Creation-Date: 2026-12-17 00:22+0300\n"
 "PO-Revision-Date: 2023-01-25 13:48+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese <hugokarvalho@hotmail.com>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 
 #: data/io.github.sabriunal.Sancar.desktop.in:2
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:82
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:78
 #: src/atomix-application.c:310 src/main.c:34
 msgid "Sancar"
 msgstr "Sancar"
@@ -295,79 +295,73 @@ msgctxt "shortcut window"
 msgid "Redo move"
 msgstr ""
 
-#. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:47
-msgctxt "shortcut window"
-msgid "Show a hint, when practicing"
-msgstr ""
-
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:56
+#: data/ui/shortcuts-dialog.ui:49
 msgctxt "shortcut window"
 msgid "Play with keyboard"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:60
+#: data/ui/shortcuts-dialog.ui:53
 msgctxt "shortcut window"
 msgid "Move the cursor or the selected atom"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:67
+#: data/ui/shortcuts-dialog.ui:60
 msgctxt "shortcut window"
 msgid "Go to the next or the previous atom"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:74
+#: data/ui/shortcuts-dialog.ui:67
 msgctxt "shortcut window"
 msgid "Select or release an atom"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:81
+#: data/ui/shortcuts-dialog.ui:74
 msgctxt "shortcut window"
 msgid "Release the selected atom"
 msgstr ""
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:90
+#: data/ui/shortcuts-dialog.ui:83
 msgctxt "shortcut window"
 msgid "General"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:94
+#: data/ui/shortcuts-dialog.ui:87
 msgctxt "shortcut window"
 msgid "Toggle main menu"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:101
+#: data/ui/shortcuts-dialog.ui:94
 msgctxt "shortcut window"
 msgid "Toggle fullscreen"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:108
+#: data/ui/shortcuts-dialog.ui:101
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:115
+#: data/ui/shortcuts-dialog.ui:108
 msgctxt "shortcut window"
 msgid "About"
 msgstr ""
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:122
+#: data/ui/shortcuts-dialog.ui:115
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: data/ui/window.ui:8 data/ui/window.ui:125 data/ui/window.ui:172
+#: data/ui/window.ui:8 data/ui/window.ui:121 data/ui/window.ui:168
 msgid "Pause/Continue Game"
 msgstr "Pausar/Continuar jogo"
 
@@ -379,71 +373,67 @@ msgstr ""
 msgid "Reset Level"
 msgstr "Repor nível"
 
-#: data/ui/window.ui:22 data/ui/window.ui:111 data/ui/window.ui:165
+#: data/ui/window.ui:22 data/ui/window.ui:107 data/ui/window.ui:161
 msgid "Undo Move"
 msgstr "Desfazer jogada"
 
-#: data/ui/window.ui:26 data/ui/window.ui:118 data/ui/window.ui:179
+#: data/ui/window.ui:26 data/ui/window.ui:114 data/ui/window.ui:175
 msgid "Redo Move"
 msgstr ""
 
-#: data/ui/window.ui:30
-msgid "Show _Hint"
-msgstr ""
-
-#: data/ui/window.ui:36
+#: data/ui/window.ui:32
 msgid "_Appearance"
 msgstr ""
 
-#: data/ui/window.ui:39
+#: data/ui/window.ui:35
 msgid "Follow _System"
 msgstr ""
 
-#: data/ui/window.ui:44
+#: data/ui/window.ui:40
 msgid "_Light"
 msgstr ""
 
-#: data/ui/window.ui:49
+#: data/ui/window.ui:45
 msgid "_Dark"
 msgstr ""
 
-#: data/ui/window.ui:56
+#: data/ui/window.ui:52
 msgid "High _Contrast"
 msgstr ""
 
-#: data/ui/window.ui:62
+#: data/ui/window.ui:58
 msgid "_Fullscreen"
 msgstr ""
 
-#: data/ui/window.ui:68
+#: data/ui/window.ui:64
 msgid "_Scores"
 msgstr ""
 
-#: data/ui/window.ui:72
+#: data/ui/window.ui:68
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: data/ui/window.ui:76
+#: data/ui/window.ui:72
 msgid "About Sancar"
 msgstr "Acerca do Sancar"
 
-#: data/ui/window.ui:94 src/atomix-window.c:380
+#: data/ui/window.ui:90 src/atomix-window.c:357
 msgid "New Game"
 msgstr "Novo jogo"
 
-#: data/ui/window.ui:138
+#: data/ui/window.ui:134
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.ui:155 data/ui/window.ui:400
+#: data/ui/window.ui:151 data/ui/window.ui:396
 msgid "Statistics"
 msgstr "Estatísticas"
 
-#: data/ui/window.ui:218
+#: data/ui/window.ui:214
 msgid "Paused"
 msgstr ""
 
-#: data/ui/window.ui:251
+#: data/ui/window.ui:247
 #, fuzzy
 msgid ""
 "Guide the atoms through the maze to form molecules. Click, or use the arrow "
@@ -454,32 +444,32 @@ msgstr ""
 "teclas de setas e Enter para selecionar um átomo e movê-lo. Mas tenha "
 "cuidado, um átomo mantém-se em movimento até bater numa parede."
 
-#: data/ui/window.ui:266
+#: data/ui/window.ui:262
 #, fuzzy
 msgid "Saved Game"
 msgstr "Pausar jogo"
 
-#: data/ui/window.ui:280 data/ui/window.ui:414
+#: data/ui/window.ui:276 data/ui/window.ui:410
 msgid "Level:"
 msgstr "Nível:"
 
-#: data/ui/window.ui:302 data/ui/window.ui:427
+#: data/ui/window.ui:298 data/ui/window.ui:423
 msgid "Molecule:"
 msgstr "Molécula:"
 
-#: data/ui/window.ui:326 data/ui/window.ui:453
+#: data/ui/window.ui:322 data/ui/window.ui:449
 msgid "Score:"
 msgstr "Pontuação:"
 
-#: data/ui/window.ui:348 data/ui/window.ui:466
+#: data/ui/window.ui:344 data/ui/window.ui:462
 msgid "Time:"
 msgstr "Tempo:"
 
-#: data/ui/window.ui:371
+#: data/ui/window.ui:367
 msgid "Continue"
 msgstr ""
 
-#: data/ui/window.ui:440
+#: data/ui/window.ui:436
 msgid "Formula:"
 msgstr "Fórmula:"
 
@@ -504,7 +494,7 @@ msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr ""
 
 #: src/atomix-application.c:292
-msgid "Practice of any level, with hints"
+msgid "Practice of any level"
 msgstr ""
 
 #: src/atomix-application.c:293
@@ -555,54 +545,51 @@ msgstr ""
 msgid "Improvements with Claude Code"
 msgstr ""
 
-#. Translators: shown when a hint is asked for too early
-#: src/atomix-window.c:167
-#, c-format
-msgid "Try a little alone first: a hint is given after %u more move"
-msgid_plural "Try a little alone first: a hint is given after %u more moves"
-msgstr[0] ""
-msgstr[1] ""
+#. Translators: shown with the score of a new best score
+#: src/atomix-application.c:444
+msgid "Best scores"
+msgstr ""
 
-#: src/atomix-window.c:237
+#: src/atomix-window.c:216
 msgid "Select Level"
 msgstr ""
 
-#: src/atomix-window.c:279
+#: src/atomix-window.c:258
 msgid "Best time"
 msgstr ""
 
-#: src/atomix-window.c:285
+#: src/atomix-window.c:264
 msgid "Finished"
 msgstr ""
 
-#: src/atomix-window.c:291
+#: src/atomix-window.c:270
 msgid "Being played"
 msgstr ""
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:303
+#: src/atomix-window.c:282
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atomix-window.c:308
+#: src/atomix-window.c:287
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
 msgstr ""
 
-#: src/atomix-window.c:312
+#: src/atomix-window.c:291
 msgid "A level chosen here is played for practice and earns no points."
 msgstr ""
 
-#: src/atomix-window.c:380
+#: src/atomix-window.c:357
 msgid "End Game"
 msgstr "Terminar jogo"
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:415
+#: src/atomix-window.c:392
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
@@ -610,26 +597,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:421
+#: src/atomix-window.c:398
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:477
+#: src/atomix-window.c:454
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:516
+#: src/atomix-window.c:493
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:520
+#: src/atomix-window.c:497
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -638,534 +625,28 @@ msgstr[1] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:528
+#: src/atomix-window.c:505
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:544
+#: src/atomix-window.c:521
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Parabéns! Terminou todos os níveis do Sancar."
 
-#: src/atomix-window.c:545
+#: src/atomix-window.c:522
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:547
+#: src/atomix-window.c:524
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:564
-msgid "No hint found for this position"
-msgstr ""
-
-#: src/atomix-window.c:570
+#: src/atomix-window.c:540
 msgid "Time is up: this level earns no points"
 msgstr ""
 
-#: src/game.c:163
+#: src/game.c:158
 msgid "Finish the level within five minutes to earn points"
 msgstr ""
-
-#~ msgid "empty"
-#~ msgstr "vazio"
-
-#~ msgid "Skip Level"
-#~ msgstr "Saltar nível"
-
-#~ msgid "_File"
-#~ msgstr "_Ficheiro"
-
-#~ msgid "_New Game"
-#~ msgstr "_Novo jogo"
-
-#~ msgid "_End Game"
-#~ msgstr "T_erminar jogo"
-
-#~ msgid "_Skip Level"
-#~ msgstr "_Saltar nível"
-
-#~ msgid "_Reset Level"
-#~ msgstr "_Repor nível"
-
-#~ msgid "_Undo Move"
-#~ msgstr "_Desfazer jogada"
-
-#~ msgid "_Pause Game"
-#~ msgstr "_Pausar jogo"
-
-#~ msgid "_Continue Game"
-#~ msgstr "_Continuar jogo"
-
-#~ msgid "_Quit"
-#~ msgstr "_Sair"
-
-#~ msgid "_Help"
-#~ msgstr "A_Juda"
-
-#~ msgid "_About"
-#~ msgstr "_Sobre"
-
-#~ msgid "About"
-#~ msgstr "Sobre"
-
-#~ msgid "Quit"
-#~ msgstr "Sair"
-
-#~ msgid "Couldn't find level sequence description."
-#~ msgstr "Impossível encontrar descrição de sequência de níveis."
-
-#~ msgid "No level found."
-#~ msgstr "Nenhum nível encontrado."
-
-#~ msgid "Found level '%s' in: %s"
-#~ msgstr "Encontrado o nível \"%s\" em: %s"
-
-#~ msgid "No themes found."
-#~ msgstr "Nenhum tema encontrado."
-
-#~ msgid "Found theme '%s' in: %s"
-#~ msgstr "Encontrado o tema \"%s\" em: %s"
-
-#~ msgid "https://github.com/GNOME/atomix"
-#~ msgstr "https://github.com/GNOME/atomix"
-
-#~ msgid "Couldn't find at least one level."
-#~ msgstr "Incapaz de encontrar pelo menos um nível."
-
-#~ msgid "Do you want to finish the game?"
-#~ msgstr "Deseja terminar este jogo?"
-
-#~ msgid "_Game"
-#~ msgstr "_Jogo"
-
-#~ msgid "Continue paused game"
-#~ msgstr "_Continuar jogo parado"
-
-#~ msgid "E_xit"
-#~ msgstr "Sai_r"
-
-#~ msgid "End a game"
-#~ msgstr "Terminar o jogo"
-
-#~ msgid "Exit game"
-#~ msgstr "Sair do jogo"
-
-#~ msgid "Pause the running game"
-#~ msgstr "Parar o jogo em execução"
-
-#~ msgid "Restores start situation"
-#~ msgstr "Repõe a situação inicial"
-
-#~ msgid "Set preferences"
-#~ msgstr "Definir preferências"
-
-#~ msgid "Skip the current level"
-#~ msgstr "Saltar o nível actual"
-
-#~ msgid "Start a new game"
-#~ msgstr "Começar um jogo novo"
-
-#~ msgid "Undo the last move"
-#~ msgstr "Desfazer a última jogada"
-
-#~ msgid "View game credits"
-#~ msgstr "Ver os créditos do jogo"
-
-#~ msgid "View highscores"
-#~ msgstr "Ver melhores pontuações"
-
-#~ msgid "_Edit"
-#~ msgstr "_Editar"
-
-#~ msgid "_Preferences ..."
-#~ msgstr "_Preferências..."
-
-#~ msgid "_Scores ..."
-#~ msgstr "_Pontuações..."
-
-#~ msgid "Copyright (C) 1999-2002 Jens Finke"
-#~ msgstr "Copyright (C) 1999-2002 Jens Finke"
-
-#~ msgid "Couldn't create directory: %s"
-#~ msgstr "Incapaz de criar directório: %s"
-
-#~ msgid "Couldn't find file: %s"
-#~ msgstr "Incapaz de encontrar o ficheiro: %s"
-
-#~ msgid "Atomix Splash"
-#~ msgstr "Logotipo Atomix"
-
-#~ msgid "Game Paused"
-#~ msgstr "Jogo em Pausa"
-
-#~ msgid "Game Over"
-#~ msgstr "Jogo Terminado"
-
-#~ msgid "Atomix - Molecule Mind Game"
-#~ msgstr "Atomix - Jogo de Pensamento Molecular"
-
-#~ msgid "Do you really want to clear the grid?"
-#~ msgstr "Deseja mesmo limpar a grelha?"
-
-#~ msgid ""
-#~ "There does already a theme with this name exist.\n"
-#~ "So does the dir name."
-#~ msgstr ""
-#~ "Já existe um tema com este nome.\n"
-#~ "E também um nome de directório."
-
-#~ msgid ""
-#~ "There does already a theme with\n"
-#~ "this name exist."
-#~ msgstr ""
-#~ "Já existe um tema com este\n"
-#~ "nome."
-
-#~ msgid ""
-#~ "There does already a directory\n"
-#~ "with this name exist."
-#~ msgstr ""
-#~ "Já existe um directório com\n"
-#~ "este nome."
-
-#~ msgid "Grid"
-#~ msgstr "Grelha"
-
-#~ msgid "Grid On/Off"
-#~ msgstr "Grelha Ligada/Desligada"
-
-#~ msgid "Theme Window"
-#~ msgstr "Janela de Tema"
-
-#~ msgid "_Clear Grid"
-#~ msgstr "_Limpar Grelha"
-
-#~ msgid "_Resize Grid"
-#~ msgstr "_Redimensionar Grelha"
-
-#~ msgid "_Delete Theme"
-#~ msgstr "_Apagar Tema"
-
-#~ msgid "Atomixed manual"
-#~ msgstr "Manual Atomixed"
-
-#~ msgid "_Level"
-#~ msgstr "Níve_l"
-
-#~ msgid "_Theme"
-#~ msgstr "_Tema"
-
-#~ msgid "New"
-#~ msgstr "Novo"
-
-#~ msgid "New File"
-#~ msgstr "Novo Ficheiro"
-
-#~ msgid "Open"
-#~ msgstr "Abrir"
-
-#~ msgid "Open File"
-#~ msgstr "Abrir Ficheiro"
-
-#~ msgid "Save"
-#~ msgstr "Gravar"
-
-#~ msgid "Save File"
-#~ msgstr "Gravar Ficheiro"
-
-#~ msgid "Theme Wnd"
-#~ msgstr "Janela Tema"
-
-#~ msgid "No."
-#~ msgstr "Nº"
-
-#~ msgid "Level"
-#~ msgstr "Nível"
-
-#~ msgid "Goal"
-#~ msgstr "Objectivo"
-
-#~ msgid "Name:"
-#~ msgstr "Nome:"
-
-#~ msgid "Themename:"
-#~ msgstr "Nome Tema:"
-
-#~ msgid "Filename:"
-#~ msgstr "Nome Ficheiro:"
-
-#~ msgid "Bonuslevel"
-#~ msgstr "Bónus Nível"
-
-#~ msgid "Time"
-#~ msgstr "Tempo"
-
-#~ msgid "Minutes: "
-#~ msgstr "Minutos: "
-
-#~ msgid "Seconds:"
-#~ msgstr "Segundos:"
-
-#~ msgid "Leveleditor"
-#~ msgstr "Editor Níveis"
-
-#~ msgid "Images"
-#~ msgstr "Imagens"
-
-#~ msgid "Connections"
-#~ msgstr "Ligações"
-
-#~ msgid "Moveables"
-#~ msgstr "Movíveis"
-
-#~ msgid "Obstacles"
-#~ msgstr "Obstáculos"
-
-#~ msgid "Directoryname:"
-#~ msgstr "Nome Directório:"
-
-#~ msgid "Background Color:"
-#~ msgstr "Cor Fundo:"
-
-#~ msgid "Selector Image:"
-#~ msgstr "Selector de Imagens:"
-
-#~ msgid "Browse ..."
-#~ msgstr "Pesquisar..."
-
-#~ msgid "Animation Step:"
-#~ msgstr "Incremento de Animação:"
-
-#~ msgid "Tile Height:"
-#~ msgstr "Altura do Mosaico:"
-
-#~ msgid "Tile Width:"
-#~ msgstr "Largura do Mosaico:"
-
-#~ msgid "Themeeditor"
-#~ msgstr "Editor de Tema"
-
-#~ msgid "Atom Preview"
-#~ msgstr "Prever Atom"
-
-#~ msgid "Mouse functions"
-#~ msgstr "Funções do rato"
-
-#~ msgid "Clear"
-#~ msgstr "Limpar"
-
-#~ msgid "Set"
-#~ msgstr "Definir"
-
-#~ msgid "Move"
-#~ msgstr "Mover"
-
-#~ msgid "Resize Grid"
-#~ msgstr "Redimensionar Grelha"
-
-#~ msgid "Current Values"
-#~ msgstr "Valores Actuais"
-
-#~ msgid "Rows:"
-#~ msgstr "Linhas:"
-
-#~ msgid "Columns:"
-#~ msgstr "Colunas:"
-
-#~ msgid "New Values"
-#~ msgstr "Novos Valores"
-
-#~ msgid "New Level"
-#~ msgstr "Novo Nível"
-
-#~ msgid "Levelname:"
-#~ msgstr "Nome Nível:"
-
-#~ msgid "Playfield Size"
-#~ msgstr "Tamanho do Campo"
-
-#~ msgid "Goal Size"
-#~ msgstr "Tamanho do Objectivo"
-
-#~ msgid "(C)  1999-2001 Jens Finke"
-#~ msgstr "(C)  1999-2001 Jens Finke"
-
-#~ msgid "Atomixed is the Level-/Themeeditor for the mind game Atomix."
-#~ msgstr "Atomixed é o editor de Níveis/Temas para o jogo de mente Atomix."
-
-#~ msgid "Change level name"
-#~ msgstr "Modificar nome de nível"
-
-#~ msgid ""
-#~ "There is already a level with the same name. Please choose another\n"
-#~ "name for this level."
-#~ msgstr ""
-#~ "Já existe um nível com o mesmo nome. Seleccione outro nome\n"
-#~ "para este nível."
-
-#~ msgid "Current Name:"
-#~ msgstr "Nome Actual:"
-
-#~ msgid "Add Image"
-#~ msgstr "Adicionar Imagem"
-
-#~ msgid "Text:"
-#~ msgstr "Texto:"
-
-#~ msgid "Change ID"
-#~ msgstr "Modificar ID"
-
-#~ msgid "Current ID:"
-#~ msgstr "ID Actual:"
-
-#~ msgid "New ID:"
-#~ msgstr "Novo ID:"
-
-#~ msgid "New Theme"
-#~ msgstr "Novo Tema"
-
-#~ msgid "No tile to clear here."
-#~ msgstr "Nenhum mosaico a apagar aqui."
-
-#~ msgid "No tile to move here."
-#~ msgstr "Nenhum mosaico a mover aqui."
-
-#~ msgid "Copy Goal"
-#~ msgstr "Copiar Objectivo"
-
-#~ msgid "Copy the goal into the playfield."
-#~ msgstr "Copiar o objectivo para o campo de jogo."
-
-#~ msgid "Clear Grid"
-#~ msgstr "Limpar Grelha"
-
-#~ msgid "Clears the whole grid."
-#~ msgstr "Limpa a grelha toda."
-
-#~ msgid "Add an image to the list."
-#~ msgstr "Adicionar imagem à lista."
-
-#~ msgid "Delete Image"
-#~ msgstr "Apagar Imagem"
-
-#~ msgid "Delete selected image(s)."
-#~ msgstr "Apagar imagem(ns) seleccionada(s)."
-
-#~ msgid "Change the ID of the image."
-#~ msgstr "Modificar ID da imagem."
-
-#~ msgid "Press Ctrl+N for a new Game"
-#~ msgstr "Prima Ctrl+N para novo Jogo"
-
-#~ msgid "Couldn't find the Atomix manual!"
-#~ msgstr "Incapaz de encontrar o manual do Atomix!"
-
-#~ msgid "Atomix manual"
-#~ msgstr "Manual Atomix"
-
-#~ msgid ""
-#~ "Level not found.\n"
-#~ "Sorry, but the game ends here.\n"
-#~ "\n"
-#~ "(Please make sure you have *.atomix\n"
-#~ "files either in <prefix>/share/atomix/levels\n"
-#~ "or ~/.atomix/levels.)"
-#~ msgstr ""
-#~ "Nível não encontrado.\n"
-#~ "Desculpe, mas o jogo termina aqui.\n"
-#~ "\n"
-#~ "(Certifique-se de que tem os ficheiros\n"
-#~ "*.atomix ou em <prefix>/share/atomix/levels\n"
-#~ "ou em ~/.atomix/levels.)"
-
-#~ msgid "Information"
-#~ msgstr "Informação"
-
-#~ msgid "Yet another mind game."
-#~ msgstr "Mais um jogo de mente."
-
-#~ msgid "Atomix Next Level"
-#~ msgstr "Próximo Nível Atomix"
-
-#~ msgid "Congratulations! You have successfully finished this level."
-#~ msgstr "Parabéns! Terminou este nível com sucesso."
-
-#~ msgid "Remaining Time:"
-#~ msgstr "Tempo Remanescente:"
-
-#~ msgid "Are you ready for the next level?"
-#~ msgstr "Está preparado para o próximo nível?"
-
-#~ msgid "Atomix End"
-#~ msgstr "Fim do Atomix"
-
-#~ msgid "Do you want to play again?"
-#~ msgstr "Deseja jogar novamente?"
-
-#~ msgid "Constraints"
-#~ msgstr "Restrições"
-
-#~ msgid "enable score and time limit"
-#~ msgstr "activar limite de tempo e pontuação"
-
-#~ msgid "General"
-#~ msgstr "Genérico"
-
-#~ msgid "Keyboard (return and cursor keys)"
-#~ msgstr "Teclado (return e teclas de cursor)"
-
-#~ msgid "Mouse"
-#~ msgstr "Rato"
-
-#~ msgid "Mouse Properties"
-#~ msgstr "Propriedades do Rato"
-
-#~ msgid "hide mouse cursor during dragging"
-#~ msgstr "esconder cursor rato durante arrasto"
-
-#~ msgid "enable lazy dragging"
-#~ msgstr "activar arrasto preguiçoso"
-
-#~ msgid "Sensitivity:"
-#~ msgstr "Sensibilidade:"
-
-#~ msgid "high"
-#~ msgstr "alta"
-
-#~ msgid "low"
-#~ msgstr "baixa"
-
-#~ msgid "Control"
-#~ msgstr "Controlo"
-
-#~ msgid "Do you really want to exit the program?"
-#~ msgstr "Deseja mesmo sair da aplicação?"
-
-#~ msgid ""
-#~ "Your time is up! This costs you 10% of your score. \n"
-#~ "More luck next time. \n"
-#~ "\n"
-#~ "Do you want to retry?"
-#~ msgstr ""
-#~ "Terminou o seu tempo! Isto custa-lhe 10% da sua pontuação. \n"
-#~ "Mais sorte da próxima vez. \n"
-#~ "\n"
-#~ "Deseja tentar novamente?"
-
-#~ msgid ""
-#~ "Sorry your time is up! But this was only\n"
-#~ "a bonus level so go further now."
-#~ msgstr ""
-#~ "terminou o seu tempo! Mas isto era apenas\n"
-#~ "um nível de bonús pelo que continue."
-
-#~ msgid "Undo last move. This costs you 5% of your score."
-#~ msgstr "Desfazer última jogada. Isto custa-lhe 5% da sua pontuação."
-
-#~ msgid "No more undo levels."
-#~ msgstr "Não há mais níves de desfazer."
-
-#~ msgid "This is the last level. You can't skip any further."
-#~ msgstr "Este é o último nível. Não pode saltar mais."

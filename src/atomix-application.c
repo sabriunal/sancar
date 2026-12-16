@@ -440,7 +440,8 @@ static void atomix_application_activate (GApplication *application)
       g_clear_object (&app->high_scores);
       g_clear_object (&app->current_category);
       app->current_category = games_scores_category_new ("atomix", "");
-      app->high_scores = games_scores_context_new ("sancar", "Best scores",
+      /* Translators: shown with the score of a new best score */
+      app->high_scores = games_scores_context_new ("sancar", _("Best scores"),
                                                    GTK_WINDOW (app->mainwin),
                                                    get_scores_category, app,
                                                    GAMES_SCORES_STYLE_POINTS_GREATER_IS_BETTER,

@@ -23,6 +23,5 @@ data/ui/shortcuts-dialog.ui
 data/ui/window.ui
 src/atomix-application.c
 src/atomix-window.c
-src/board-gtk.c
 src/game.c
 src/main.c

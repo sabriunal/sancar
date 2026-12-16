@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 00:07+0300\n"
+"POT-Creation-Date: 2026-12-17 00:22+0300\n"
 "PO-Revision-Date: 2026-09-20 01:33+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -566,6 +566,11 @@ msgstr "GTK 4'e Taşıyanlar"
 msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
+#. Translators: shown with the score of a new best score
+#: src/atomix-application.c:444
+msgid "Best scores"
+msgstr "En iyi puanlar"
+
 #: src/atomix-window.c:216
 msgid "Select Level"
 msgstr ""
@@ -664,13 +669,3 @@ msgstr ""
 #: src/game.c:158
 msgid "Finish the level within five minutes to earn points"
 msgstr ""
-
-#~ msgid "The GNOME Project"
-#~ msgstr "GNOME Projesi"
-
-#~ msgid "empty"
-#~ msgstr "boş"
-
-# src/interface.c:26
-#~ msgid "Skip Level"
-#~ msgstr "Seviyeyi Atla"
