@@ -26,11 +26,12 @@ const gchar* get_attribute_value (const gchar *attribute,
 {
   gint i = 0;
 
-  while (attribute_names[i]) {
-    if (!g_strcmp0 (attribute_names[i], attribute))
-      return attribute_values[i];
-    i++;
-  }
+  while (attribute_names[i])
+    {
+      if (!g_strcmp0 (attribute_names[i], attribute))
+        return attribute_values[i];
+      i++;
+    }
 
   return NULL;
 }

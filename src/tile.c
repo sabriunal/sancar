@@ -247,10 +247,11 @@ tile_parser_start_element (GMarkupParseContext  *context,
 
   if (!g_strcmp0 (element_name, "underlay") ||
       !g_strcmp0 (element_name, "overlay"))
-  {
-    text_data = g_slice_new (TextData);
-    g_markup_parse_context_push(context, &text_parser, text_data);
-  } else
+    {
+      text_data = g_slice_new (TextData);
+      g_markup_parse_context_push(context, &text_parser, text_data);
+    }
+  else
     g_debug ("tile: unexpected starting %s", element_name);
 }
 
@@ -266,16 +267,17 @@ tile_parser_end_element (GMarkupParseContext  *context,
 
   if (!g_strcmp0 (element_name, "underlay") ||
       !g_strcmp0 (element_name, "overlay"))
-  {
-    text_data = g_markup_parse_context_pop (context);
-    sub_id = g_quark_from_string (text_data->text);
-    g_free (text_data->text);
-    g_slice_free (TextData, text_data);
+    {
+      text_data = g_markup_parse_context_pop (context);
+      sub_id = g_quark_from_string (text_data->text);
+      g_free (text_data->text);
+      g_slice_free (TextData, text_data);
 
-    if (!g_strcmp0 (element_name, "underlay"))
-      tile_add_sub_id (tile, sub_id, TILE_SUB_UNDERLAY);
-    else
-      tile_add_sub_id (tile, sub_id, TILE_SUB_OVERLAY);
-  } else
+      if (!g_strcmp0 (element_name, "underlay"))
+        tile_add_sub_id (tile, sub_id, TILE_SUB_UNDERLAY);
+      else
+        tile_add_sub_id (tile, sub_id, TILE_SUB_OVERLAY);
+    }
+  else
     g_debug ("tile: unexpected ending %s", element_name);
 }

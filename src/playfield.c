@@ -152,23 +152,23 @@ void playfield_set_matrix_size (PlayField *pf, guint n_rows, guint n_cols)
     {
       // free the left over tiles;
       for (row = 0; row < old_n_rows; row++)
-      {
-        for (col = 0; col < old_n_cols; col++)
         {
-          Tile *tile = get_tile (pf, row, col);
-          if (row >= n_rows && tile)
-            g_object_unref (tile);
-          else if (col >= n_cols && tile)
-            g_object_unref (tile);
+          for (col = 0; col < old_n_cols; col++)
+            {
+              Tile *tile = get_tile (pf, row, col);
+              if (row >= n_rows && tile)
+                g_object_unref (tile);
+              else if (col >= n_cols && tile)
+                g_object_unref (tile);
+            }
         }
-      }
     }
 
   new_matrix = g_malloc0 (n_rows * n_cols * sizeof (Tile *));
   /* a new play field has no matrix yet */
   if (pf->matrix != NULL)
     memcpy (new_matrix, pf->matrix,
-        old_n_rows * old_n_cols * sizeof (Tile *));
+            old_n_rows * old_n_cols * sizeof (Tile *));
 
   g_free (pf->matrix);
   pf->matrix = new_matrix;
@@ -685,16 +685,17 @@ position_parser_start_element (GMarkupParseContext  *context,
   gint base_id = 0;
 
   if (!g_strcmp0 (element_name, "tile"))
-  {
-    type  = tile_type_from_string (get_attribute_value ("type", attribute_names, attribute_values));
-    tile = tile_new (type);
-    base_id = g_quark_from_string (get_attribute_value ("base", attribute_names, attribute_values));
-    tile_set_base_id (tile, base_id);
-    g_markup_parse_context_push (context, &tile_parser, tile);
-  } else
-  {
-    g_debug ("position: unexpected starting %s", element_name);
-  }
+    {
+      type  = tile_type_from_string (get_attribute_value ("type", attribute_names, attribute_values));
+      tile = tile_new (type);
+      base_id = g_quark_from_string (get_attribute_value ("base", attribute_names, attribute_values));
+      tile_set_base_id (tile, base_id);
+      g_markup_parse_context_push (context, &tile_parser, tile);
+    }
+  else
+    {
+      g_debug ("position: unexpected starting %s", element_name);
+    }
 }
 
 static void
@@ -706,12 +707,13 @@ position_parser_end_element (GMarkupParseContext  *context,
   TileData *tile_data = user_data;
 
   if (!g_strcmp0 (element_name, "tile"))
-  {
-    tile_data->tile = g_markup_parse_context_pop (context);
-  } else
-  {
-    g_debug ("position: unexpected ending %s", element_name);
-  }
+    {
+      tile_data->tile = g_markup_parse_context_pop (context);
+    }
+  else
+    {
+      g_debug ("position: unexpected ending %s", element_name);
+    }
 }
 
 void
@@ -727,23 +729,24 @@ playfield_parser_start_element (GMarkupParseContext  *context,
   gint number = 0;
 
   if (!g_strcmp0 (element_name, "position"))
-  {
-    tile_data = g_slice_new (TileData);
+    {
+      tile_data = g_slice_new (TileData);
 
-    current = get_attribute_value ("row", attribute_names, attribute_values);
-    number = atoi (current);
-    tile_data->row = (guint) number;
+      current = get_attribute_value ("row", attribute_names, attribute_values);
+      number = atoi (current);
+      tile_data->row = (guint) number;
 
-    current = get_attribute_value ("col", attribute_names, attribute_values);
-    number = atoi (current);
+      current = get_attribute_value ("col", attribute_names, attribute_values);
+      number = atoi (current);
 
-    tile_data->col = (guint) number;
-    tile_data->tile = NULL;
-    g_markup_parse_context_push (context, &position_parser, tile_data);
-  } else
-  {
-    g_debug ("playfield: unexpected starting %s", element_name);
-  }
+      tile_data->col = (guint) number;
+      tile_data->tile = NULL;
+      g_markup_parse_context_push (context, &position_parser, tile_data);
+    }
+  else
+    {
+      g_debug ("playfield: unexpected starting %s", element_name);
+    }
 }
 
 void
@@ -765,14 +768,15 @@ playfield_parser_end_element (GMarkupParseContext  *context,
   TileData *tile_data = NULL;
 
   if (!g_strcmp0 (element_name, "position"))
-  {
-    tile_data = g_markup_parse_context_pop (context);
-    playfield_set_tile (playfield, tile_data->row, tile_data->col, tile_data->tile);
-    /* the play field keeps a reference of its own */
-    g_clear_object (&tile_data->tile);
-    g_slice_free (TileData, tile_data);
-  } else
-  {
-    g_debug ("playfield: unexpected ending %s", element_name);
-  }
+    {
+      tile_data = g_markup_parse_context_pop (context);
+      playfield_set_tile (playfield, tile_data->row, tile_data->col, tile_data->tile);
+      /* the play field keeps a reference of its own */
+      g_clear_object (&tile_data->tile);
+      g_slice_free (TileData, tile_data);
+    }
+  else
+    {
+      g_debug ("playfield: unexpected ending %s", element_name);
+    }
 }

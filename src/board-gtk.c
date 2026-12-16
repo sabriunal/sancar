@@ -129,7 +129,8 @@ void board_move_item (AtomixBoard *board, GtkWidget *item, ItemDirection direc)
   board_get_item_position (board, item, &x1, &y1);
   board_canvas_to_tile (board, x1, y1, &src_row, &src_col);
 
-  switch (direc) {
+  switch (direc)
+    {
     case UP:
       row_step = -1;
       break;
@@ -143,20 +144,21 @@ void board_move_item (AtomixBoard *board, GtkWidget *item, ItemDirection direc)
     default:
       col_step = 1;
       break;
-  }
+    }
 
   /* the atom slides until an atom or a wall is in the way */
   if (playfield_find_slide (board->sce, src_row, src_col, row_step, col_step,
-                            &dest_row, &dest_col)) {
-    undo_history_push (board->history, item, src_row, src_col, dest_row, dest_col);
-    g_signal_emit (board, board_signals[MOVES_CHANGED], 0);
+                            &dest_row, &dest_col))
+    {
+      undo_history_push (board->history, item, src_row, src_col, dest_row, dest_col);
+      g_signal_emit (board, board_signals[MOVES_CHANGED], 0);
 
-    playfield_swap_tiles (board->sce, src_row, src_col, dest_row, dest_col);
+      playfield_swap_tiles (board->sce, src_row, src_col, dest_row, dest_col);
 
-    board_selector_hide (board);
+      board_selector_hide (board);
 
-    board_start_item_anim (board, item, x1, y1, dest_row, dest_col);
-  }
+      board_start_item_anim (board, item, x1, y1, dest_row, dest_col);
+    }
 }
 
 static void create_logo (AtomixBoard *board)
@@ -202,12 +204,13 @@ static void create_background_floor (AtomixBoard *board)
   texture = theme_get_tile_texture (board->theme, tile);
 
   for (row = 0; row < BOARD_FLOOR_ROWS; row++)
-    for (col = 0; col < BOARD_FLOOR_COLS; col++) {
-      item = tile_picture_new (texture, tile_width);
-      gtk_widget_set_can_target (item, FALSE);
-      g_object_set_data_full (G_OBJECT (item), "tile", g_object_ref (tile), g_object_unref);
-      gtk_fixed_put (board->canvas, item, col * tile_width, row * tile_height);
-    }
+    for (col = 0; col < BOARD_FLOOR_COLS; col++)
+      {
+        item = tile_picture_new (texture, tile_width);
+        gtk_widget_set_can_target (item, FALSE);
+        g_object_set_data_full (G_OBJECT (item), "tile", g_object_ref (tile), g_object_unref);
+        gtk_fixed_put (board->canvas, item, col * tile_width, row * tile_height);
+      }
 
   g_object_unref (texture);
   g_object_unref (tile);
@@ -258,22 +261,25 @@ static GtkWidget *create_tile (AtomixBoard *board, double x, double y, Tile *til
 
   item = tile_picture_new_for_theme_texture (theme_get_tile_texture (board->theme, tile));
 
-  if (tile_get_tile_type (tile) == TILE_TYPE_ATOM) {
-    GtkGesture *click = gtk_gesture_click_new ();
-    GtkGesture *drag = gtk_gesture_drag_new ();
+  if (tile_get_tile_type (tile) == TILE_TYPE_ATOM)
+    {
+      GtkGesture *click = gtk_gesture_click_new ();
+      GtkGesture *drag = gtk_gesture_drag_new ();
 
-    g_signal_connect_object (click, "pressed", G_CALLBACK (board_on_atom_pressed), board, 0);
-    gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (click));
+      g_signal_connect_object (click, "pressed", G_CALLBACK (board_on_atom_pressed), board, 0);
+      gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (click));
 
-    /* an atom can be swiped as well as clicked */
-    g_signal_connect_object (drag, "drag-begin", G_CALLBACK (board_on_atom_drag_begin), board, 0);
-    g_signal_connect_object (drag, "drag-update", G_CALLBACK (board_on_atom_drag_update), board, 0);
-    gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (drag));
-    gtk_widget_set_cursor_from_name (item, "pointer");
-    board->moveables = g_slist_prepend (board->moveables, item);
-  } else {
-    gtk_widget_set_can_target (item, FALSE);
-  }
+      /* an atom can be swiped as well as clicked */
+      g_signal_connect_object (drag, "drag-begin", G_CALLBACK (board_on_atom_drag_begin), board, 0);
+      g_signal_connect_object (drag, "drag-update", G_CALLBACK (board_on_atom_drag_update), board, 0);
+      gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (drag));
+      gtk_widget_set_cursor_from_name (item, "pointer");
+      board->moveables = g_slist_prepend (board->moveables, item);
+    }
+  else
+    {
+      gtk_widget_set_can_target (item, FALSE);
+    }
 
   board_place_item (board, item, x, y);
 
@@ -287,7 +293,8 @@ static void render_tile (AtomixBoard *board, Tile *tile, gint row, gint col)
 {
   gint x, y;
 
-  switch (tile_get_tile_type (tile)) {
+  switch (tile_get_tile_type (tile))
+    {
     case TILE_TYPE_ATOM:
     case TILE_TYPE_WALL:
     case TILE_TYPE_SHADOW:
@@ -301,7 +308,7 @@ static void render_tile (AtomixBoard *board, Tile *tile, gint row, gint col)
     case TILE_TYPE_LAST:
     default:
       break;
-  }
+    }
 }
 
 static void render (AtomixBoard *board)
@@ -312,31 +319,37 @@ static void render (AtomixBoard *board)
   /* render one row more than the actual environment because
      of the shadow, which is one row/col larger */
 
-  for (row = 0; row <= playfield_get_n_rows (board->env); row++) {
-    for (col = 0; col <= playfield_get_n_cols (board->env); col++) {
-      if (row < playfield_get_n_rows (board->env) &&
-          col < playfield_get_n_cols (board->env)) {
-        tile = playfield_get_tile (board->sce, row, col);
-        if (tile != NULL) {
-          render_tile (board, tile, row, col);
-          g_object_unref (tile);
+  for (row = 0; row <= playfield_get_n_rows (board->env); row++)
+    {
+      for (col = 0; col <= playfield_get_n_cols (board->env); col++)
+        {
+          if (row < playfield_get_n_rows (board->env) &&
+              col < playfield_get_n_cols (board->env))
+            {
+              tile = playfield_get_tile (board->sce, row, col);
+              if (tile != NULL)
+                {
+                  render_tile (board, tile, row, col);
+                  g_object_unref (tile);
+                }
+
+              tile = playfield_get_tile (board->env, row, col);
+
+              if (tile != NULL)
+                {
+                  render_tile (board, tile, row, col);
+                  g_object_unref (tile);
+                }
+            }
+
+          tile = playfield_get_tile (board->shadow, row, col);
+          if (tile != NULL)
+            {
+              render_tile (board, tile, row, col);
+              g_object_unref (tile);
+            }
         }
-
-        tile = playfield_get_tile (board->env, row, col);
-
-        if (tile != NULL) {
-          render_tile (board, tile, row, col);
-          g_object_unref (tile);
-        }
-      }
-
-      tile = playfield_get_tile (board->shadow, row, col);
-      if (tile != NULL) {
-        render_tile (board, tile, row, col);
-        g_object_unref (tile);
-      }
     }
-  }
 }
 
 void atomix_board_init_level (AtomixBoard *board, PlayField *base_env,
@@ -363,8 +376,8 @@ void atomix_board_init_level (AtomixBoard *board, PlayField *base_env,
 
   /* init selector */
   board_selector_move_to (board,
-                    playfield_get_n_rows (board->env) / 2,
-                    playfield_get_n_cols (board->env) / 2);
+                          playfield_get_n_rows (board->env) / 2,
+                          playfield_get_n_cols (board->env) / 2);
   board_selector_unselect (board);
   board_selector_show (board);
   board_selector_arrows_hide (board);
@@ -443,10 +456,11 @@ static void replay_move (AtomixBoard *board, GtkWidget *item,
 
   playfield_swap_tiles (board->sce, from_row, from_col, to_row, to_col);
 
-  if (board->selector.selected) {
-    board_selector_hide (board);
-    board_selector_move_to (board, to_row, to_col);
-  }
+  if (board->selector.selected)
+    {
+      board_selector_hide (board);
+      board_selector_move_to (board, to_row, to_col);
+    }
 
   board_tile_to_canvas (board, from_row, from_col, &x, &y);
 

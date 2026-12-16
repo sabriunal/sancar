@@ -54,14 +54,15 @@ static gboolean move_item_anim (GtkWidget     *widget,
     anim->start_time = now;
 
   progress = (gdouble) (now - anim->start_time) / anim->duration;
-  if (progress < 1.0) {
-    /* ease in and out, so the atom neither jumps off nor stops abruptly */
-    progress = (1.0 - cos (G_PI * progress)) / 2.0;
-    board_place_item (board, anim->item,
-                round (anim->start_x + (anim->end_x - anim->start_x) * progress),
-                round (anim->start_y + (anim->end_y - anim->start_y) * progress));
-    return G_SOURCE_CONTINUE;
-  }
+  if (progress < 1.0)
+    {
+      /* ease in and out, so the atom neither jumps off nor stops abruptly */
+      progress = (1.0 - cos (G_PI * progress)) / 2.0;
+      board_place_item (board, anim->item,
+                        round (anim->start_x + (anim->end_x - anim->start_x) * progress),
+                        round (anim->start_y + (anim->end_y - anim->start_y) * progress));
+      return G_SOURCE_CONTINUE;
+    }
 
   board_place_item (board, anim->item, anim->end_x, anim->end_y);
   anim->tick_id = 0;
@@ -80,8 +81,8 @@ static gboolean move_item_anim (GtkWidget     *widget,
 }
 
 void board_start_item_anim (AtomixBoard *board, GtkWidget *item,
-                             gint start_x, gint start_y,
-                             guint dest_row, guint dest_col)
+                            gint start_x, gint start_y,
+                            guint dest_row, guint dest_col)
 {
   AnimData *anim = &board->anim;
   gint tw, th, distance, tiles;
@@ -94,7 +95,7 @@ void board_start_item_anim (AtomixBoard *board, GtkWidget *item,
   anim->start_x = start_x;
   anim->start_y = start_y;
   board_tile_to_canvas (board, dest_row, dest_col,
-                     &anim->end_x, &anim->end_y);
+                        &anim->end_x, &anim->end_y);
 
   distance = MAX (ABS (anim->end_x - start_x), ABS (anim->end_y - start_y));
   tiles = (distance + tw - 1) / tw;

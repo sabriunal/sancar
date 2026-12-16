@@ -58,9 +58,9 @@ static void level_manager_class_init (LevelManagerClass *klass)
 static void level_manager_init (LevelManager *tm)
 {
   tm->levels = g_hash_table_new_full ((GHashFunc) g_str_hash,
-                                        (GCompareFunc) g_str_equal,
-                                        (GDestroyNotify) g_free,
-                                        (GDestroyNotify) g_free);
+                                      (GCompareFunc) g_str_equal,
+                                      (GDestroyNotify) g_free,
+                                      (GDestroyNotify) g_free);
 }
 
 static void level_manager_finalize (GObject *object)
@@ -95,14 +95,17 @@ sequence_parser_start_element (GMarkupParseContext  *context,
   const gchar *prop_value;
   LevelManager *lm = LEVEL_MANAGER (user_data);
 
-  if (!g_strcmp0 (element_name, "level")) {
-    prop_value = get_attribute_value ("name", attribute_names, attribute_values);
-    lm->level_seq = g_list_append (lm->level_seq,
+  if (!g_strcmp0 (element_name, "level"))
+    {
+      prop_value = get_attribute_value ("name", attribute_names, attribute_values);
+      lm->level_seq = g_list_append (lm->level_seq,
                                      g_strdup (prop_value));
-  } else if (g_strcmp0 (element_name, "levelsequence") &&
-             g_strcmp0 (element_name, "text")) {
-    g_warning ("Ignoring sequence xml tag: %s", element_name);
-  }
+    }
+  else if (g_strcmp0 (element_name, "levelsequence") &&
+           g_strcmp0 (element_name, "text"))
+    {
+      g_warning ("Ignoring sequence xml tag: %s", element_name);
+    }
 }
 
 static GMarkupParser sequence_parser =

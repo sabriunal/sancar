@@ -40,12 +40,13 @@ static void on_arrow_pressed (GtkGestureClick *gesture,
   if (atomix_board_is_busy (board) || !board->playable)
     return;
 
-  if (board->selector.selected) {
-    board->selector.mouse_steering = TRUE;
-    board_move_item (board, board->selector.sel_item,
-               GPOINTER_TO_INT (g_object_get_data (G_OBJECT (arrow), "direction")));
-    gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
-  }
+  if (board->selector.selected)
+    {
+      board->selector.mouse_steering = TRUE;
+      board_move_item (board, board->selector.sel_item,
+                       GPOINTER_TO_INT (g_object_get_data (G_OBJECT (arrow), "direction")));
+      gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+    }
 }
 
 static GtkWidget *create_arrow (AtomixBoard *board, GdkTexture *texture, ItemDirection direction)
@@ -94,10 +95,10 @@ void board_selector_create (AtomixBoard *board)
 }
 
 void board_on_atom_pressed (GtkGestureClick *gesture,
-                             gint             n_press,
-                             gdouble          x,
-                             gdouble          y,
-                             AtomixBoard     *board)
+                            gint             n_press,
+                            gdouble          x,
+                            gdouble          y,
+                            AtomixBoard     *board)
 {
   SelectorData *selector = &board->selector;
   GtkWidget *item = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
@@ -116,11 +117,12 @@ void board_on_atom_pressed (GtkGestureClick *gesture,
     /* unselect item, show selector image */
     board_selector_unselect (board);
 
-  if (!just_unselect) {
-    board_get_item_row_col (board, item, &new_row, &new_col);
-    board_selector_move_to (board, new_row, new_col);
-    board_selector_select (board, item);
-  }
+  if (!just_unselect)
+    {
+      board_get_item_row_col (board, item, &new_row, &new_col);
+      board_selector_move_to (board, new_row, new_col);
+      board_selector_select (board, item);
+    }
 }
 
 /* how far, in parts of a tile, a finger or the pointer has to travel on
@@ -305,7 +307,8 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
 
   selector = &board->selector;
 
-  switch (keyval) {
+  switch (keyval)
+    {
     case GDK_KEY_space:
     case GDK_KEY_Return:
     case GDK_KEY_KP_Enter:
@@ -321,7 +324,7 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
     default:
       /* not a game key: let the window handle it */
       return FALSE;
-  }
+    }
 
   /* Escape releases a chosen atom; otherwise it is the window's, which
    * leaves fullscreen with it */
@@ -336,7 +339,8 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
   if (atomix_board_is_busy (board) || board->env == NULL)
     return TRUE;
 
-  switch (keyval) {
+  switch (keyval)
+    {
     case GDK_KEY_space:
     case GDK_KEY_Return:
     case GDK_KEY_KP_Enter:
@@ -344,15 +348,16 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
       if (selector->selected)
         /* unselect item, show selector image */
         board_selector_unselect (board);
-      else {
-        item = board_get_item_at (board, selector->row, selector->col);
-        if (item == NULL)
-          break;
+      else
+        {
+          item = board_get_item_at (board, selector->row, selector->col);
+          if (item == NULL)
+            break;
 
-        tile = g_object_get_data (G_OBJECT (item), "tile");
-        if (tile != NULL && tile_get_tile_type (tile) == TILE_TYPE_ATOM)
-          board_selector_select (board, item);
-      }
+          tile = g_object_get_data (G_OBJECT (item), "tile");
+          if (tile != NULL && tile_get_tile_type (tile) == TILE_TYPE_ATOM)
+            board_selector_select (board, item);
+        }
       break;
     case GDK_KEY_Escape:
       if (selector->selected)
@@ -387,7 +392,7 @@ gboolean atomix_board_handle_key (AtomixBoard *board, guint keyval)
 }
 
 gboolean board_on_key_pressed (GtkEventControllerKey *controller, guint keyval, guint keycode,
-                                GdkModifierType state, AtomixBoard *board)
+                               GdkModifierType state, AtomixBoard *board)
 {
   if (!board->playable)
     return FALSE;

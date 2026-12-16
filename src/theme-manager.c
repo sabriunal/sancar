@@ -66,58 +66,66 @@ theme_parser_start_element (GMarkupParseContext  *context,
   const gchar *prop_value;
   Theme *theme = THEME (user_data);
 
-  if (!g_strcmp0 (element_name, "theme")) {
-    prop_value = get_attribute_value ("name", attribute_names, attribute_values);
-    theme->name = g_strdup (prop_value);
-  } else if (!g_strcmp0 (element_name, "icon")) {
-    gchar *src;
-    cairo_surface_t *image;
-    gint alpha = 255;
-
-    src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
-
-    prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
-
-    if (prop_value != NULL)
-      alpha = CLAMP (atoi (prop_value), 0, 255);
-
-    if (theme->tile_width == 0) {
-      /* the first image gives the size of the tiles */
-      image = theme_load_image_file (src, 0, 0);
-      if (image != NULL) {
-        theme->tile_width = cairo_image_surface_get_width (image);
-        theme->tile_height = cairo_image_surface_get_height (image);
-        cairo_surface_destroy (image);
-      }
+  if (!g_strcmp0 (element_name, "theme"))
+    {
+      prop_value = get_attribute_value ("name", attribute_names, attribute_values);
+      theme->name = g_strdup (prop_value);
     }
+  else if (!g_strcmp0 (element_name, "icon"))
+    {
+      gchar *src;
+      cairo_surface_t *image;
+      gint alpha = 255;
 
-    theme_add_image (theme, src, alpha);
+      src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
 
-    g_free (src);
-  } else if (!g_strcmp0 (element_name, "decor")) {
-    gchar *src;
-    const gchar *base;
-    GQuark base_id;
-    GQuark decor_id;
-    gint alpha = 255;
+      prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
 
-    src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
+      if (prop_value != NULL)
+        alpha = CLAMP (atoi (prop_value), 0, 255);
 
-    prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
-    if (prop_value != NULL) {
-      alpha = CLAMP (atoi (prop_value), 0, 255);
+      if (theme->tile_width == 0)
+        {
+          /* the first image gives the size of the tiles */
+          image = theme_load_image_file (src, 0, 0);
+          if (image != NULL)
+            {
+              theme->tile_width = cairo_image_surface_get_width (image);
+              theme->tile_height = cairo_image_surface_get_height (image);
+              cairo_surface_destroy (image);
+            }
+        }
+
+      theme_add_image (theme, src, alpha);
+
+      g_free (src);
     }
+  else if (!g_strcmp0 (element_name, "decor"))
+    {
+      gchar *src;
+      const gchar *base;
+      GQuark base_id;
+      GQuark decor_id;
+      gint alpha = 255;
 
-    decor_id = theme_add_image (theme, src, alpha);
-    g_free (src);
+      src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
 
-    base = get_attribute_value ("base", attribute_names, attribute_values);
-    if (base == NULL)
-      return;
+      prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
+      if (prop_value != NULL)
+        {
+          alpha = CLAMP (atoi (prop_value), 0, 255);
+        }
 
-    base_id = g_quark_from_string (base);
-    theme_add_image_decoration (theme, base_id, decor_id);
-  }
+      decor_id = theme_add_image (theme, src, alpha);
+      g_free (src);
+
+      base = get_attribute_value ("base", attribute_names, attribute_values);
+      if (base == NULL)
+        return;
+
+      base_id = g_quark_from_string (base);
+      theme_add_image_decoration (theme, base_id, decor_id);
+    }
 }
 
 static GMarkupParser theme_parser =
@@ -145,9 +153,9 @@ static void theme_manager_class_init (ThemeManagerClass *klass)
 static void theme_manager_init (ThemeManager *tm)
 {
   tm->themes = g_hash_table_new_full ((GHashFunc) g_str_hash,
-                                        (GCompareFunc) g_str_equal,
-                                        (GDestroyNotify) g_free,
-                                        (GDestroyNotify) g_free);
+                                      (GCompareFunc) g_str_equal,
+                                      (GDestroyNotify) g_free,
+                                      (GDestroyNotify) g_free);
 }
 
 static void theme_manager_finalize (GObject *object)
