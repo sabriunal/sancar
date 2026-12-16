@@ -15,7 +15,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* Finds the next move towards the molecule, for a hint.
+/* Finds a way to build the molecule, whose moves are given as hints.
  *
  * The search goes through the positions of the atoms, best first: a
  * position is the better the fewer moves led to it and the fewer moves
@@ -62,14 +62,16 @@ struct _SolverProblem
 };
 
 /* a position in the search */
-typedef struct
+typedef struct _Node Node;
+struct _Node
 {
-  guint16 first_cell;		/* the first move of the way to it */
-  guint8 first_direction;
+  Node *parent;			/* the position before, NULL for the first */
+  guint16 cell;			/* the move from it: the atom's cell */
+  guint8 direction;		/* and the direction it was pushed in */
   guint16 moves;		/* the number of moves to it */
   guint16 estimate;		/* the moves it seems to need, 0 when done */
   guint16 cells[];		/* the cell of each atom */
-} Node;
+};
 
 static const gint row_steps[4] = { -1, 1, 0, 0 };
 static const gint col_steps[4] = { 0, 0, -1, 1 };
@@ -473,24 +475,41 @@ static void reorder (SolverProblem *problem, guint16 *cells, guint index)
     }
 }
 
-/* Finds the first move of a way to build the molecule. Returns FALSE when
- * none was found, the molecule is built already, or the search was
- * cancelled. May run in any thread. */
-gboolean solver_problem_find_move (SolverProblem *problem, GCancellable *cancellable,
-                                   SolverMove *move)
+/* the moves that led to the position, from the first one */
+static GArray *get_path (SolverProblem *problem, const Node *node)
+{
+  GArray *path = g_array_sized_new (FALSE, FALSE, sizeof (SolverMove), node->moves);
+  guint i;
+
+  g_array_set_size (path, node->moves);
+  for (i = node->moves; node->parent != NULL; node = node->parent)
+    {
+      SolverMove *move = &g_array_index (path, SolverMove, --i);
+
+      move->row = node->cell / problem->n_cols;
+      move->col = node->cell % problem->n_cols;
+      move->direction = node->direction;
+    }
+
+  return path;
+}
+
+/* Finds a way to build the molecule: the moves to make, in order. Returns
+ * NULL when none was found, the molecule is built already, or the search
+ * was cancelled. May run in any thread. */
+GArray *solver_problem_find_path (SolverProblem *problem, GCancellable *cancellable)
 {
   Search search = { problem, 0, NULL };
   g_autoptr (GHashTable) seen = NULL;
   g_autoptr (GPtrArray) heap = NULL;
   guint n_cells, i;
   Node *root;
-  gboolean found = FALSE;
+  GArray *path = NULL;
 
-  g_return_val_if_fail (problem != NULL, FALSE);
-  g_return_val_if_fail (move != NULL, FALSE);
+  g_return_val_if_fail (problem != NULL, NULL);
 
   if (problem->n_goal == 0 || problem->n_anchors == 0 || problem->n_atoms == 0)
-    return FALSE;
+    return NULL;
 
   n_cells = problem->n_rows * problem->n_cols;
   /* a cell number that cannot be one marks the end of the cells */
@@ -511,12 +530,12 @@ gboolean solver_problem_find_move (SolverProblem *problem, GCancellable *cancell
   if (root->estimate == 0)
     {
       g_free (search.occupied);
-      return FALSE;
+      return NULL;
     }
 
   heap_push (heap, root);
 
-  while (heap->len > 0 && !found && g_hash_table_size (seen) < MAX_POSITIONS)
+  while (heap->len > 0 && path == NULL && g_hash_table_size (seen) < MAX_POSITIONS)
     {
       Node *node = heap_pop (heap);
       guint atom, direction;
@@ -527,8 +546,8 @@ gboolean solver_problem_find_move (SolverProblem *problem, GCancellable *cancell
       for (atom = 0; atom < problem->n_atoms; atom++)
         search.occupied[node->cells[atom]] = problem->kinds[atom];
 
-      for (atom = 0; atom < problem->n_atoms && !found; atom++)
-        for (direction = 0; direction < 4 && !found; direction++)
+      for (atom = 0; atom < problem->n_atoms && path == NULL; atom++)
+        for (direction = 0; direction < 4 && path == NULL; direction++)
           {
             gint row = node->cells[atom] / problem->n_cols;
             gint col = node->cells[atom] % problem->n_cols;
@@ -566,27 +585,15 @@ gboolean solver_problem_find_move (SolverProblem *problem, GCancellable *cancell
               }
 
             next->moves = node->moves + 1;
-            if (node == root)
-              {
-                next->first_cell = node->cells[atom];
-                next->first_direction = direction;
-              }
-            else
-              {
-                next->first_cell = node->first_cell;
-                next->first_direction = node->first_direction;
-              }
+            next->parent = node;
+            next->cell = node->cells[atom];
+            next->direction = direction;
 
             next->estimate = estimate (problem, next);
             g_hash_table_add (seen, next);
 
             if (next->estimate == 0)
-              {
-                move->row = next->first_cell / problem->n_cols;
-                move->col = next->first_cell % problem->n_cols;
-                move->direction = next->first_direction;
-                found = TRUE;
-              }
+              path = get_path (problem, next);
             else
               heap_push (heap, next);
           }
@@ -597,5 +604,5 @@ gboolean solver_problem_find_move (SolverProblem *problem, GCancellable *cancell
 
   g_free (search.occupied);
 
-  return found;
+  return path;
 }

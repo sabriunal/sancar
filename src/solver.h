@@ -47,8 +47,7 @@ SolverProblem *solver_problem_new (PlayField * scenario, PlayField * goal);
 
 void solver_problem_free (SolverProblem * problem);
 
-gboolean solver_problem_find_move (SolverProblem * problem, GCancellable * cancellable,
-                                   SolverMove * move);
+GArray *solver_problem_find_path (SolverProblem * problem, GCancellable * cancellable);
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (SolverProblem, solver_problem_free)
 
