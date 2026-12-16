@@ -6,7 +6,7 @@
 
 ![Sancar with the dark style](Screenshots/desktop-dark.png)
 
-<img src="Screenshots/mobile-light.png" alt="Sancar on a phone" width="300">
+![Sancar on a phone](Screenshots/mobile-light.png)
 
 ---
 
