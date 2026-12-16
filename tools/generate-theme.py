@@ -281,8 +281,8 @@ def shadow(name):
         "shadow-top-left": poly(top_band, "url(#down)"),
         "shadow-left-top": poly(left_band, "url(#right)"),
         "shadow-top-left-both": poly(top_band, "url(#down)") + poly(left_band, "url(#right)"),
-        "shadow-bottom-right": poly([(0, 0), (h, 0), (h, h)], "url(#down)")
-                               + poly([(0, 0), (h, h), (0, h)], "url(#right)"),
+        "shadow-bottom-right": poly([(0, 0), (h, 0), (h, h)], "url(#right)")
+                               + poly([(0, 0), (h, h), (0, h)], "url(#down)"),
     }
     return svg(shapes[name], defs)
 
