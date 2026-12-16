@@ -95,14 +95,21 @@
                 <property name="action-name">win.GameNew</property>
               </object>
             </child>
+            <!-- the window shows the button when there is a saved game; the
+                 breakpoints move it to the bottom bar of a narrow window,
+                 by showing or hiding the box around it -->
             <child type="start">
-              <object class="GtkButton" id="continue_button">
-                <property name="label" translatable="yes">Continue</property>
-                <property name="action-name">win.GameResume</property>
-                <property name="visible">False</property>
-                <style>
-                  <class name="suggested-action"/>
-                </style>
+              <object class="GtkBox" id="header_continue_slot">
+                <child>
+                  <object class="GtkButton" id="continue_button">
+                    <property name="label" translatable="yes">Continue</property>
+                    <property name="action-name">win.GameResume</property>
+                    <property name="visible">False</property>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
               </object>
             </child>
             <child type="start">
@@ -142,6 +149,21 @@
         <child type="bottom">
           <object class="GtkActionBar" id="bottom_bar">
             <property name="visible">False</property>
+            <child type="end">
+              <object class="GtkBox" id="bottom_continue_slot">
+                <property name="visible">False</property>
+                <child>
+                  <object class="GtkButton" id="bottom_continue_button">
+                    <property name="label" translatable="yes">Continue</property>
+                    <property name="action-name">win.GameResume</property>
+                    <property name="visible">False</property>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
             <child type="center">
               <object class="GtkBox">
                 <property name="spacing">24</property>
@@ -398,6 +420,8 @@
         <setter object="redo_button" property="visible">False</setter>
         <setter object="pause_button" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
+        <setter object="header_continue_slot" property="visible">False</setter>
+        <setter object="bottom_continue_slot" property="visible">True</setter>
         <setter object="content_hbox" property="spacing">6</setter>
         <setter object="content_hbox" property="margin-top">6</setter>
         <setter object="content_hbox" property="margin-bottom">6</setter>
@@ -417,6 +441,8 @@
         <setter object="redo_button" property="visible">False</setter>
         <setter object="pause_button" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
+        <setter object="header_continue_slot" property="visible">False</setter>
+        <setter object="bottom_continue_slot" property="visible">True</setter>
         <setter object="content_hbox" property="orientation">vertical</setter>
         <setter object="content_hbox" property="spacing">12</setter>
         <setter object="content_hbox" property="margin-top">12</setter>

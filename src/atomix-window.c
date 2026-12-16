@@ -41,6 +41,7 @@ struct _AtomixWindow
   GtkWidget *headerbar;
   GtkWidget *game_button;
   GtkWidget *continue_button;
+  GtkWidget *bottom_continue_button;
   GtkWidget *pause_button;
   GtkWidget *bottom_pause_button;
   GtkWidget *menu_button;
@@ -340,6 +341,7 @@ static void update_actions (AtomixWindow *self)
 
   /* a saved game can be continued while no game is played */
   gtk_widget_set_visible (self->continue_button, can_resume);
+  gtk_widget_set_visible (self->bottom_continue_button, can_resume);
   if (can_resume)
     {
       /* Translators: tooltip of the Continue button: %d is the level
@@ -347,6 +349,7 @@ static void update_actions (AtomixWindow *self)
       g_autofree gchar *tooltip = g_strdup_printf (_("Continue the saved game at level %d"),
                                                    saved_level + 1);
       gtk_widget_set_tooltip_text (self->continue_button, tooltip);
+      gtk_widget_set_tooltip_text (self->bottom_continue_button, tooltip);
     }
 
   /* the header bar button starts a game, or ends the one being played */
@@ -666,6 +669,7 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, headerbar);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, continue_button);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_continue_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, pause_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_pause_button);
   gtk_widget_class_bind_template_child_full (widget_class, "primary-menu-button", FALSE,
