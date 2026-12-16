@@ -340,7 +340,7 @@ static void set_game_not_running_state (AtomixGame *self)
  * may take. */
 static guint calculate_score (AtomixGame *self, gint seconds)
 {
-  guint points = (guint) MAX (LEVEL_TIME_LIMIT - seconds, 0);
+  guint points = rules_level_points (seconds);
 
   if (self->practice)
     return 0;

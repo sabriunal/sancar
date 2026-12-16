@@ -123,56 +123,31 @@ void board_get_item_row_col (AtomixBoard *board, GtkWidget *item, guint *row, gu
 void board_move_item (AtomixBoard *board, GtkWidget *item, ItemDirection direc)
 {
   gint x1, y1;
-  guint src_row, src_col, dest_row, dest_col, tmp_row, tmp_col;
-  Tile *tile;
+  gint row_step = 0, col_step = 0;
+  guint src_row, src_col, dest_row, dest_col;
 
   board_get_item_position (board, item, &x1, &y1);
   board_canvas_to_tile (board, x1, y1, &src_row, &src_col);
 
-  /* find destination row/col */
-  tmp_row = dest_row = src_row;
-  tmp_col = dest_col = src_col;
-
-  while (TRUE) {
-    switch (direc) {
-      case UP:
-        tmp_row = tmp_row - 1;
-        break;
-
-      case DOWN:
-        tmp_row = tmp_row + 1;
-        break;
-
-      case LEFT:
-        tmp_col = tmp_col - 1;
-        break;
-
-      case RIGHT:
-        tmp_col = tmp_col + 1;
-        break;
-      default:
-        break;
-    }
-
-    if (tmp_row >= playfield_get_n_rows (board->sce) ||
-        tmp_col >= playfield_get_n_cols (board->sce))
+  switch (direc) {
+    case UP:
+      row_step = -1;
       break;
-
-    tile = playfield_get_tile (board->sce, tmp_row, tmp_col);
-    if (tile && (tile_get_tile_type (tile) == TILE_TYPE_ATOM ||
-        tile_get_tile_type (tile) == TILE_TYPE_WALL)) {
-      g_object_unref (tile);
+    case DOWN:
+      row_step = 1;
       break;
-    }
-
-    dest_row = tmp_row;
-    dest_col = tmp_col;
-    if (tile)
-      g_object_unref (tile);
+    case LEFT:
+      col_step = -1;
+      break;
+    case RIGHT:
+    default:
+      col_step = 1;
+      break;
   }
 
-  /* move the item, if the new position is different */
-  if (src_row != dest_row || src_col != dest_col) {
+  /* the atom slides until an atom or a wall is in the way */
+  if (playfield_find_slide (board->sce, src_row, src_col, row_step, col_step,
+                            &dest_row, &dest_col)) {
     undo_history_push (board->history, item, src_row, src_col, dest_row, dest_col);
     g_signal_emit (board, board_signals[MOVES_CHANGED], 0);
 
@@ -351,9 +326,6 @@ static void render (AtomixBoard *board)
 
         if (tile != NULL) {
           render_tile (board, tile, row, col);
-          if (tile_get_tile_type (tile) == TILE_TYPE_WALL)
-            playfield_set_tile (board->sce, row, col, tile);
-
           g_object_unref (tile);
         }
       }
@@ -399,6 +371,9 @@ void atomix_board_init_level (AtomixBoard *board, PlayField *base_env,
 
   /* render level */
   render (board);
+
+  /* atoms stop at the walls */
+  playfield_add_walls (board->sce, board->env);
   atomix_board_show (board);
 }
 
@@ -565,28 +540,13 @@ gboolean atomix_board_restore_moves (AtomixBoard *board, GVariant *moves)
   g_variant_iter_init (&iter, moves);
   while (g_variant_iter_next (&iter, "(uuuu)", &src_row, &src_col, &dest_row, &dest_col))
     {
-      Tile *src = NULL, *dest = NULL;
       GtkWidget *item = NULL;
-      gboolean possible;
       gint x, y;
 
-      if (src_row < playfield_get_n_rows (board->sce) && src_col < playfield_get_n_cols (board->sce) &&
-          dest_row < playfield_get_n_rows (board->sce) && dest_col < playfield_get_n_cols (board->sce))
-        {
-          src = playfield_get_tile (board->sce, src_row, src_col);
-          dest = playfield_get_tile (board->sce, dest_row, dest_col);
-          item = board_get_item_at (board, src_row, src_col);
-        }
+      if (playfield_can_move (board->sce, src_row, src_col, dest_row, dest_col))
+        item = board_get_item_at (board, src_row, src_col);
 
-      /* as in board_move_item(), atoms and walls block the way */
-      possible = src != NULL && tile_get_tile_type (src) == TILE_TYPE_ATOM &&
-                 (dest == NULL || (tile_get_tile_type (dest) != TILE_TYPE_ATOM &&
-                                   tile_get_tile_type (dest) != TILE_TYPE_WALL)) &&
-                 item != NULL;
-      g_clear_object (&src);
-      g_clear_object (&dest);
-
-      if (!possible)
+      if (item == NULL)
         {
           all_made = FALSE;
           break;

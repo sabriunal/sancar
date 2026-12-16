@@ -7,8 +7,6 @@ app_sources = [
     'game.c', 'game.h',
     'board-gtk.c', 'board-gtk.h', 'board-private.h',
     'board-animation.c', 'board-selector.c',
-    'undo.c', 'undo.h',
-    'goal.c', 'goal.h',
     'goal-view.c', 'goal-view.h',
     'clock.c', 'clock.h',
     'scale-bin.c', 'scale-bin.h',
@@ -32,6 +30,9 @@ library_sources = [
     'level-manager.c','level-manager.h',
     'tile-picture.c', 'tile-picture.h',
     'playfield.c','playfield.h',
+    'rules.h',
+    'goal.c', 'goal.h',
+    'undo.c', 'undo.h',
 ]
 
 app_dependencies = [

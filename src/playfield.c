@@ -200,6 +200,88 @@ PlayField *playfield_copy (PlayField *pf)
   return pf_copy;
 }
 
+/* whether the tile at the row and column stops a moving atom: an atom
+ * or a wall does; outside the play field counts as a wall */
+static gboolean is_blocked (PlayField *pf, gint row, gint col)
+{
+  Tile *tile;
+  TileType type;
+
+  if (row < 0 || col < 0 || (guint) row >= pf->n_rows || (guint) col >= pf->n_cols)
+    return TRUE;
+
+  tile = get_tile (pf, row, col);
+  if (tile == NULL)
+    return FALSE;
+
+  type = tile_get_tile_type (tile);
+
+  return type == TILE_TYPE_ATOM || type == TILE_TYPE_WALL;
+}
+
+/* Finds where the atom at the row and column stops when it is pushed by
+ * the step of rows and columns (one of them -1 or 1, the other 0): it
+ * slides until an atom or a wall is in the way. Returns FALSE if it
+ * cannot move at all. */
+gboolean playfield_find_slide (PlayField *pf, guint row, guint col,
+                               gint row_step, gint col_step,
+                               guint *dest_row, guint *dest_col)
+{
+  gint r = row, c = col;
+
+  g_return_val_if_fail (IS_PLAYFIELD (pf), FALSE);
+  g_return_val_if_fail (ABS (row_step) + ABS (col_step) == 1, FALSE);
+
+  while (!is_blocked (pf, r + row_step, c + col_step))
+    {
+      r += row_step;
+      c += col_step;
+    }
+
+  *dest_row = r;
+  *dest_col = c;
+
+  return (guint) r != row || (guint) c != col;
+}
+
+/* Whether a saved move can be made again: an atom is at the source, and
+ * nothing that stops atoms is at the destination. */
+gboolean playfield_can_move (PlayField *pf, guint src_row, guint src_col,
+                             guint dest_row, guint dest_col)
+{
+  Tile *src;
+
+  g_return_val_if_fail (IS_PLAYFIELD (pf), FALSE);
+
+  if (src_row >= pf->n_rows || src_col >= pf->n_cols ||
+      dest_row >= pf->n_rows || dest_col >= pf->n_cols)
+    return FALSE;
+
+  src = get_tile (pf, src_row, src_col);
+
+  return src != NULL && tile_get_tile_type (src) == TILE_TYPE_ATOM &&
+         !is_blocked (pf, dest_row, dest_col);
+}
+
+/* Puts the walls of the environment into the play field, so that atoms
+ * stop at them. */
+void playfield_add_walls (PlayField *pf, PlayField *env)
+{
+  guint row, col;
+
+  g_return_if_fail (IS_PLAYFIELD (pf));
+  g_return_if_fail (IS_PLAYFIELD (env));
+
+  for (row = 0; row < MIN (pf->n_rows, env->n_rows); row++)
+    for (col = 0; col < MIN (pf->n_cols, env->n_cols); col++)
+      {
+        Tile *tile = get_tile (env, row, col);
+
+        if (tile != NULL && tile_get_tile_type (tile) == TILE_TYPE_WALL)
+          playfield_set_tile (pf, row, col, tile);
+      }
+}
+
 void playfield_swap_tiles (PlayField *pf, guint src_row, guint src_col,
                            guint dest_row, guint dest_col)
 {

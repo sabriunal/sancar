@@ -53,6 +53,15 @@ PlayField *playfield_copy (PlayField * pf);
 void playfield_swap_tiles (PlayField * pf, guint src_row, guint src_col,
                            guint dest_row, guint dest_col);
 
+gboolean playfield_find_slide (PlayField * pf, guint row, guint col,
+                               gint row_step, gint col_step,
+                               guint * dest_row, guint * dest_col);
+
+gboolean playfield_can_move (PlayField * pf, guint src_row, guint src_col,
+                             guint dest_row, guint dest_col);
+
+void playfield_add_walls (PlayField * pf, PlayField * env);
+
 void playfield_print (PlayField * pf);
 
 PlayField *playfield_generate_environment (PlayField * pf, Theme * theme);

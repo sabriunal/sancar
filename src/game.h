@@ -24,6 +24,7 @@
 #include "board-gtk.h"
 #include "clock.h"
 #include "level-manager.h"
+#include "rules.h"
 #include "theme.h"
 
 G_BEGIN_DECLS
@@ -35,9 +36,6 @@ typedef enum
   GAME_STATE_RUNNING,
   GAME_STATE_PAUSED
 } GameState;
-
-/* the time a level may take to earn points, in seconds */
-#define LEVEL_TIME_LIMIT 300
 
 /* A game: the levels played one after the other, the score, and the
  * saved game. It shows the level on a board, the goal and a clock. */
