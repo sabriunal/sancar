@@ -23,7 +23,7 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/sabriunal/claude-atomix/gtk4-port/data/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/gtk4-port/data/screenshot.png</image>
       <caption>Building a molecule of methanol</caption>
     </screenshot>
   </screenshots>
@@ -31,9 +31,9 @@
   <developer id="io.github.sabriunal">
     <name translate="no">Sabri Ünal</name>
   </developer>
-  <url type="homepage">https://github.com/sabriunal/claude-atomix</url>
-  <url type="bugtracker">https://github.com/sabriunal/claude-atomix/issues</url>
-  <url type="vcs-browser">https://github.com/sabriunal/claude-atomix</url>
+  <url type="homepage">https://github.com/sabriunal/Sancar</url>
+  <url type="bugtracker">https://github.com/sabriunal/Sancar/issues</url>
+  <url type="vcs-browser">https://github.com/sabriunal/Sancar</url>
   <translation type="gettext">sancar</translation>
   <branding>
     <color type="primary" scheme_preference="light">#c0bfbc</color>

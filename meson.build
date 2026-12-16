@@ -38,7 +38,7 @@ libm_dep = cc.find_library('m', required: false)
 conf = configuration_data()
 conf.set_quoted('APP_ID', app_id)
 conf.set_quoted('RESOURCE_PATH', resource_path)
-conf.set_quoted('PACKAGE_URL', 'https://github.com/sabriunal/claude-atomix')
+conf.set_quoted('PACKAGE_URL', 'https://github.com/sabriunal/Sancar')
 conf.set_quoted('VERSION', meson.project_version())
 configure_file(output: 'config.h', configuration: conf)
 

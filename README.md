@@ -1,10 +1,10 @@
-# Sancar (GTK 4)
+# Sancar
 
 **WARNING: Do not publish!**
 
 > This is 100% (Claude Code) port of GNOME Atomix. Not intended to be published on any software store. 
 
-![Screenshot](https://raw.githubusercontent.com/sabriunal/claude-atomix/0e5a23df02ca56a273e3eeaa00f6a73680e7565d/data/screenshot.png)
+![Screenshot](https://raw.githubusercontent.com/sabriunal/Sancar/0e5a23df02ca56a273e3eeaa00f6a73680e7565d/data/screenshot.png)
 
 ---
 
@@ -36,27 +36,6 @@ separately from the upstream repository.
   in the background, and may not be found for the hardest positions
 - Follows the system setting to reduce animations
 - The window opens with the size it had when it was closed
-
-## Playing
-
-Select an atom by clicking it, or move the cursor with the arrow keys, or
-from atom to atom with Tab and Shift+Tab, and press Enter. Then click an
-arrow, or press an arrow key, to push it. Build the molecule shown on the
-right to finish the level.
-
-| Key | Action |
-| --- | --- |
-| Ctrl+N | New game |
-| Ctrl+P | Pause or continue |
-| Ctrl+L | Select a level |
-| Ctrl+Z | Undo a move |
-| Ctrl+Shift+Z, Ctrl+Y | Redo an undone move |
-| Ctrl+H | Show a hint, in a practice game |
-| F11 | Toggle fullscreen |
-| Tab, Shift+Tab | Go to the next or the previous atom |
-| Escape | Release the selected atom, or leave fullscreen |
-| Ctrl+Q | Quit; a scored game is saved |
-| Shift+F1 | About Sancar |
 
 ## Building
 
