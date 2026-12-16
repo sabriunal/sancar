@@ -21,6 +21,7 @@ data/level/transbutylen.atomix.xml.in
 data/level/water.atomix.xml.in
 data/ui/shortcuts-dialog.ui
 data/ui/window.ui
+src/about.c
 src/atomix-application.c
 src/atomix-window.c
 src/game.c
