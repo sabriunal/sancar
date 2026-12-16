@@ -149,6 +149,15 @@
         <child type="bottom">
           <object class="GtkActionBar" id="bottom_bar">
             <property name="visible">False</property>
+            <!-- the statistics are in a panel over the board, which this
+                 button shows -->
+            <child type="start">
+              <object class="GtkToggleButton" id="stats_button">
+                <property name="icon-name">sancar-statistics-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Statistics</property>
+                <property name="active" bind-source="split_view" bind-property="show-sidebar" bind-flags="sync-create|bidirectional"/>
+              </object>
+            </child>
             <child type="end">
               <object class="GtkBox" id="bottom_continue_slot">
                 <property name="visible">False</property>
@@ -195,7 +204,14 @@
         <property name="content">
           <object class="AdwToastOverlay" id="toast_overlay">
             <property name="child">
-              <object class="GtkBox" id="content_hbox">
+              <object class="AdwOverlaySplitView" id="split_view">
+                <property name="sidebar-position">end</property>
+                <property name="min-sidebar-width">220</property>
+                <property name="max-sidebar-width">280</property>
+                <property name="content">
+              <!-- the board; on a narrow window the molecule comes here
+                   too, as the statistics are hidden -->
+              <object class="GtkBox" id="content_box">
                 <property name="spacing">18</property>
                 <property name="margin-top">18</property>
                 <property name="margin-bottom">18</property>
@@ -228,11 +244,16 @@
                     </property>
                   </object>
                 </child>
-                <child>
+              </object>
+                </property>
+                <property name="sidebar">
                   <object class="GtkBox" id="sidebar">
                     <property name="orientation">vertical</property>
                     <property name="spacing">12</property>
-                    <property name="width-request">200</property>
+                    <property name="margin-top">18</property>
+                    <property name="margin-bottom">18</property>
+                    <property name="margin-start">18</property>
+                    <property name="margin-end">18</property>
                     <child>
                       <object class="GtkLabel" id="stats_label">
                         <property name="label" translatable="yes">Statistics</property>
@@ -403,7 +424,7 @@
                       </object>
                     </child>
                   </object>
-                </child>
+                </property>
               </object>
             </property>
           </object>
@@ -411,7 +432,8 @@
       </object>
     </property>
     <!-- a narrow window: the moves are controlled from the bottom bar,
-         and the statistics take less room -->
+         and the statistics are in a panel shown with a button; the
+         molecule stays in sight, beside the board -->
     <child>
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp</condition>
@@ -422,17 +444,16 @@
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="header_continue_slot" property="visible">False</setter>
         <setter object="bottom_continue_slot" property="visible">True</setter>
-        <setter object="content_hbox" property="spacing">6</setter>
-        <setter object="content_hbox" property="margin-top">6</setter>
-        <setter object="content_hbox" property="margin-bottom">6</setter>
-        <setter object="content_hbox" property="margin-start">6</setter>
-        <setter object="content_hbox" property="margin-end">6</setter>
-        <setter object="sidebar" property="width-request">150</setter>
-        <setter object="stats_label" property="visible">False</setter>
+        <setter object="split_view" property="collapsed">True</setter>
+        <setter object="split_view" property="show-sidebar">False</setter>
+        <setter object="content_box" property="spacing">6</setter>
+        <setter object="content_box" property="margin-top">6</setter>
+        <setter object="content_box" property="margin-bottom">6</setter>
+        <setter object="content_box" property="margin-start">6</setter>
+        <setter object="content_box" property="margin-end">6</setter>
       </object>
     </child>
-    <!-- a phone held upright: the statistics and the molecule go below
-         the board -->
+    <!-- a phone held upright: the molecule goes below the board -->
     <child>
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp and max-aspect-ratio: 3/5</condition>
@@ -443,19 +464,14 @@
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="header_continue_slot" property="visible">False</setter>
         <setter object="bottom_continue_slot" property="visible">True</setter>
-        <setter object="content_hbox" property="orientation">vertical</setter>
-        <setter object="content_hbox" property="spacing">12</setter>
-        <setter object="content_hbox" property="margin-top">12</setter>
-        <setter object="content_hbox" property="margin-bottom">12</setter>
-        <setter object="content_hbox" property="margin-start">12</setter>
-        <setter object="content_hbox" property="margin-end">12</setter>
-        <setter object="sidebar" property="orientation">horizontal</setter>
-        <setter object="sidebar" property="width-request">-1</setter>
-        <setter object="stats_label" property="visible">False</setter>
-        <setter object="preview_scale_bin" property="vexpand">False</setter>
-        <setter object="preview_scale_bin" property="hexpand">True</setter>
-        <setter object="preview_scale_bin" property="valign">center</setter>
-        <setter object="preview_scale_bin" property="margin-top">0</setter>
+        <setter object="split_view" property="collapsed">True</setter>
+        <setter object="split_view" property="show-sidebar">False</setter>
+        <setter object="content_box" property="orientation">vertical</setter>
+        <setter object="content_box" property="spacing">12</setter>
+        <setter object="content_box" property="margin-top">12</setter>
+        <setter object="content_box" property="margin-bottom">12</setter>
+        <setter object="content_box" property="margin-start">12</setter>
+        <setter object="content_box" property="margin-end">12</setter>
       </object>
     </child>
   </template>

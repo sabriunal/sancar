@@ -12,5 +12,6 @@
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/sancar-redo-symbolic.svg">icons/symbolic/sancar-redo-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/sancar-pause-symbolic.svg">icons/symbolic/sancar-pause-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/sancar-play-symbolic.svg">icons/symbolic/sancar-play-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/sancar-statistics-symbolic.svg">icons/symbolic/sancar-statistics-symbolic.svg</file>
   </gresource>
 </gresources>

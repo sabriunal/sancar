@@ -56,6 +56,10 @@ struct _AtomixWindow
   GtkWidget *score_value;
   GtkWidget *clock;
   GtkWidget *preview_fixed;
+  GtkWidget *preview_scale_bin;
+  AdwOverlaySplitView *split_view;
+  GtkWidget *content_box;
+  GtkWidget *sidebar;
 };
 
 G_DEFINE_FINAL_TYPE (AtomixWindow, atomix_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -525,6 +529,31 @@ static void on_time_up (AtomixGame *game, AtomixWindow *self)
 
 /* keeps the action in step when the window leaves or enters fullscreen
  * some other way, for example through the window manager */
+/* The molecule to build stays in sight: below the statistics in the
+ * sidebar, or beside the board when the sidebar is collapsed into a panel
+ * that is shown only on demand. */
+static void on_split_view_collapsed (AtomixWindow *self)
+{
+  gboolean collapsed = adw_overlay_split_view_get_collapsed (self->split_view);
+  GtkWidget *parent = gtk_widget_get_parent (self->preview_scale_bin);
+  GtkWidget *new_parent = collapsed ? self->content_box : self->sidebar;
+
+  if (parent == new_parent)
+    return;
+
+  g_object_ref (self->preview_scale_bin);
+  gtk_box_remove (GTK_BOX (parent), self->preview_scale_bin);
+  gtk_box_append (GTK_BOX (new_parent), self->preview_scale_bin);
+  g_object_unref (self->preview_scale_bin);
+
+  /* in the sidebar it is at the top, under the statistics; beside the
+   * board it is centred on it */
+  gtk_widget_set_valign (self->preview_scale_bin, collapsed ? GTK_ALIGN_CENTER : GTK_ALIGN_START);
+  gtk_widget_set_halign (self->preview_scale_bin, collapsed ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
+  gtk_widget_set_vexpand (self->preview_scale_bin, !collapsed);
+  gtk_widget_set_margin_top (self->preview_scale_bin, collapsed ? 0 : 12);
+}
+
 static void on_fullscreened_changed (AtomixWindow *self)
 {
   GAction *action = g_action_map_lookup_action (G_ACTION_MAP (self), "Fullscreen");
@@ -685,6 +714,10 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, score_value);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, clock);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, preview_fixed);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, preview_scale_bin);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, split_view);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, content_box);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, sidebar);
 }
 
 static void atomix_window_init (AtomixWindow *self)
@@ -697,6 +730,8 @@ static void atomix_window_init (AtomixWindow *self)
                                    G_N_ELEMENTS (win_entries), self);
 
   g_signal_connect (self, "notify::fullscreened", G_CALLBACK (on_fullscreened_changed), NULL);
+  g_signal_connect_swapped (self->split_view, "notify::collapsed",
+                            G_CALLBACK (on_split_view_collapsed), self);
   g_signal_connect_swapped (self->menu_button, "notify::active",
                             G_CALLBACK (on_menu_active_changed), self);
 
