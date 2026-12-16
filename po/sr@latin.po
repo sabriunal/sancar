@@ -5,10 +5,9 @@
 # Miroslav Nikolić <miroslavnikolic@rocketmail.com>, 2011—2016.
 msgid ""
 msgstr ""
-"Project-Id-Version: atomix\n"
-"Report-Msgid-Bugs-To: http://bugzilla.gnome.org/enter_bug.cgi?product=atomix&"
-"keywords=I18N+L10N&component=general\n"
-"POT-Creation-Date: 2016-08-13 10:04+0000\n"
+"Project-Id-Version: sancar\n"
+"Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
+"POT-Creation-Date: 2026-12-16 22:01+0300\n"
 "PO-Revision-Date: 2016-08-20 22:50+0200\n"
 "Last-Translator: Miroslav Nikolić <miroslavnikolic@rocketmail.com>\n"
 "Language-Team: Serbian <gnom@prevod.org>\n"
@@ -20,28 +19,39 @@ msgstr ""
 "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Project-Style: gnome\n"
 
-#: ../data/atomix.appdata.xml.in.h:1 ../data/atomix.desktop.in.h:1
-#: ../data/ui/interface.ui.h:1 ../src/main.c:128 ../src/main.c:669
-msgid "Atomix"
+#: data/io.github.sabriunal.Sancar.desktop.in:2
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:56
+#: src/atomix-application.c:254 src/main.c:34
+#, fuzzy
+msgid "Sancar"
 msgstr "Atomiks"
 
-#: ../data/atomix.appdata.xml.in.h:2
+#: data/io.github.sabriunal.Sancar.desktop.in:3
+msgid "Molecule puzzle game"
+msgstr "Logička slagalica sa molekulima"
+
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:251
+msgid "A puzzle game about atoms and molecules"
+msgstr "Logička slagalica sa atomima i molekulima"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/io.github.sabriunal.Sancar.desktop.in:12
+msgid "GNOME;game;logic;puzzle;atoms;molecules;sokoban;"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8
 msgid "Build molecules out of single atoms"
 msgstr "Izgradite molekule od pojedinačnih atoma"
 
-#: ../data/atomix.appdata.xml.in.h:3
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:10
 msgid ""
-"Atomix is a puzzle game where your goal is to assemble molecules from "
-"compound atoms by moving them on the playfield. However, atoms don't just "
+"Sancar is a puzzle game where your goal is to assemble molecules from "
+"compound atoms by moving them on the playfield. However, atoms don’t just "
 "move wherever you want to move them to, they slide until they hit either a "
 "wall or another atom."
 msgstr ""
-"Atomiks je igra slagalice u kojoj je vaš cilj da sastavite molekule od "
-"osnovnih atoma premeštajući ih po polju igre. Međutim, atomi jednostavno ne "
-"idu tamo gde vi želite da ih premestite, već se pomeraju sve dok ne udare "
-"ili u zid ili u drugi atom."
 
-#: ../data/atomix.appdata.xml.in.h:4
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:16
 msgid ""
 "Try to build the molecules as fast as you can on each level to earn a higher "
 "score."
@@ -49,227 +59,370 @@ msgstr ""
 "Pokušajte da izgradite molekule što brže možete na svakom nivou da ostvarite "
 "veći rezultat."
 
-#: ../data/atomix.desktop.in.h:2
-msgid "Molecule puzzle game"
-msgstr "Logička slagalica sa molekulima"
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:20
+msgid ""
+"The game is named in honor of Aziz Sancar, the Turkish biochemist who shared "
+"the 2015 Nobel Prize in Chemistry for his studies of how cells repair their "
+"DNA: a game about building molecules is dedicated to a scientist who spent "
+"his life on them."
+msgstr ""
 
-#: ../data/atomix.desktop.in.h:3 ../src/main.c:131
-msgid "A puzzle game about atoms and molecules"
-msgstr "Logička slagalica sa atomima i molekulima"
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:26
+msgid "This is an unofficial GTK 4 and libadwaita port of GNOME Atomix."
+msgstr ""
 
-#: ../data/level/aceticacid.atomix.xml.h:1
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:33
+msgid "Building a molecule of methanol"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:59
+msgid "Port to GTK 4 and libadwaita:"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:61
+msgid "The game is now called Sancar, in honor of Aziz Sancar"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:62
+msgid ""
+"New header bar, About, Shortcuts and alert dialogs built with libadwaita"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:63
+msgid "Scores dialog from libgnome-games-support 3"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:64
+msgid "A “Paused” label covers the playfield while the game is paused"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:65
+msgid "New application icon"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:66
+msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:67
+msgid "A dark theme that follows the system style"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:68
+msgid "Fullscreen mode, with a header bar that shows at the top edge"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
+msgid "Smoother atom moves"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
+msgid "Any level can be chosen and played for practice"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:71
+msgid "The game in progress is saved and can be continued later"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:72
+msgid "A notification tells how long a level took and the points earned"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:73
+msgid "The time a level takes counts for the score on every level"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:79
+msgid "Overview of changes in atomix 44.0"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:81
+msgid "Stable release version bump"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
+msgid "Overview of changes in atomix 44.rc"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
+msgid "Updated translations"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
+msgid "Fixed build issues"
+msgstr ""
+
+#: data/level/aceticacid.atomix.xml.in:2
 msgid "Acetic Acid"
 msgstr "Acetna kiselina"
 
-#: ../data/level/acetone.atomix.xml.h:1
+#: data/level/acetone.atomix.xml.in:2
 msgid "Acetone"
 msgstr "Acetin"
 
-#: ../data/level/butanol.atomix.xml.h:1
+#: data/level/butanol.atomix.xml.in:2
 msgid "Butanol"
 msgstr "Butanol"
 
-#: ../data/level/cyclobutane.atomix.xml.h:1
+#: data/level/cyclobutane.atomix.xml.in:2
 msgid "Cyclobutane"
 msgstr "Ciklobutan"
 
-#: ../data/level/dimethylether.atomix.xml.h:1
+#: data/level/dimethylether.atomix.xml.in:2
 msgid "Dimethyl Ether"
 msgstr "Dimetil Eter"
 
-#: ../data/level/ethanal.atomix.xml.h:1
+#: data/level/ethanal.atomix.xml.in:2
 msgid "Ethanal"
 msgstr "Etanal"
 
-#: ../data/level/ethane.atomix.xml.h:1
+#: data/level/ethane.atomix.xml.in:2
 msgid "Ethane"
 msgstr "Etan"
 
-#: ../data/level/ethanol.atomix.xml.h:1
+#: data/level/ethanol.atomix.xml.in:2
 msgid "Ethanol"
 msgstr "Etanol"
 
-#: ../data/level/ethylene.atomix.xml.h:1
+#: data/level/ethylene.atomix.xml.in:2
 msgid "Ethylene"
 msgstr "Etalin"
 
-#: ../data/level/glycerin.atomix.xml.h:1
+#: data/level/glycerin.atomix.xml.in:2
 msgid "Glycerin"
 msgstr "Glicerin"
 
-#: ../data/level/lactic-acid.atomix.xml.h:1
+#: data/level/lactic-acid.atomix.xml.in:2
 msgid "Lactic Acid"
 msgstr "Mlečna kiselina"
 
-#: ../data/level/methanal.atomix.xml.h:1
+#: data/level/methanal.atomix.xml.in:2
 msgid "Methanal"
 msgstr "Metanal"
 
-#: ../data/level/methane.atomix.xml.h:1
+#: data/level/methane.atomix.xml.in:2
 msgid "Methane"
 msgstr "Metan"
 
-#: ../data/level/methanol.atomix.xml.h:1
+#: data/level/methanol.atomix.xml.in:2
 msgid "Methanol"
 msgstr "Metanol"
 
-#: ../data/level/propanal.atomix.xml.h:1
+#: data/level/propanal.atomix.xml.in:2
 msgid "Propanal"
 msgstr "Propanol"
 
-#: ../data/level/propylene.atomix.xml.h:1
+#: data/level/propylene.atomix.xml.in:2
 msgid "Propylene"
 msgstr "Propilen"
 
-#: ../data/level/pyran.atomix.xml.h:1
+#: data/level/pyran.atomix.xml.in:2
 msgid "Pyran"
 msgstr "Piran"
 
-#: ../data/level/transbutylen.atomix.xml.h:1
+#: data/level/transbutylen.atomix.xml.in:2
 msgid "Trans Butylen"
 msgstr "Trans-butelin"
 
-#: ../data/level/water.atomix.xml.h:1
+#: data/level/water.atomix.xml.in:2
 msgid "Water"
 msgstr "Voda"
 
-#: ../data/ui/interface.ui.h:2
-msgid "_File"
-msgstr "_Datoteka"
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:8
+msgctxt "shortcut window"
+msgid "Game"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:3
-msgid "_New Game"
-msgstr "_Nova igra"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:12
+msgctxt "shortcut window"
+msgid "New game"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:4
-msgid "_End Game"
-msgstr "_Kraj igre"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:19
+msgctxt "shortcut window"
+msgid "Pause or continue the game"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:5
-msgid "_Skip Level"
-msgstr "Preskoči _nivo"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:26
+msgctxt "shortcut window"
+msgid "Select level"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:6
-msgid "_Reset Level"
-msgstr "_Ponovo postavi nivo"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:33
+msgctxt "shortcut window"
+msgid "Undo move"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:7
-msgid "_Undo Move"
-msgstr "_Opozovi potez"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:40
+msgctxt "shortcut window"
+msgid "Redo move"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:8
-msgid "_Pause Game"
-msgstr "Pauziraj _igru"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:47
+msgctxt "shortcut window"
+msgid "Show a hint, when practicing"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:9
-msgid "_Continue Game"
-msgstr "_Nastavi igru"
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:56
+msgctxt "shortcut window"
+msgid "Play with keyboard"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:10
-msgid "_Quit"
-msgstr "_Izađi"
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:60
+msgctxt "shortcut window"
+msgid "Move the cursor or the selected atom"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:11
-msgid "_Help"
-msgstr "Po_moć"
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:67
+msgctxt "shortcut window"
+msgid "Go to the next or the previous atom"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:12
-msgid "_About"
-msgstr "_O igri"
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:74
+msgctxt "shortcut window"
+msgid "Select or release an atom"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:13
-msgid "Level:"
-msgstr "Nivo:"
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:81
+msgctxt "shortcut window"
+msgid "Release the selected atom"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:14
-msgid "Molecule:"
-msgstr "Molekul:"
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:90
+msgctxt "shortcut window"
+msgid "General"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:15
-msgid "Formula:"
-msgstr "Formula:"
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:94
+msgctxt "shortcut window"
+msgid "Toggle main menu"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:16
-msgid "Score:"
-msgstr "Rezultat:"
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:101
+msgctxt "shortcut window"
+msgid "Toggle fullscreen"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:17
-msgid "Time:"
-msgstr "Vreme:"
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:108
+msgctxt "shortcut window"
+msgid "Keyboard shortcuts"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:18
-msgid "empty"
-msgstr "prazno"
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:115
+msgctxt "shortcut window"
+msgid "About"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:19
-msgid "Statistics"
-msgstr "Statistika"
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:122
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:20
-msgid "New Game"
-msgstr "Nova igra"
+#: data/ui/window.ui:8 data/ui/window.ui:96
+msgid "Pause/Continue Game"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:21
-msgid "End Game"
-msgstr "Kraj igre"
+#: data/ui/window.ui:14
+msgid "Select Level…"
+msgstr ""
 
-#: ../data/ui/interface.ui.h:22
-msgid "Skip Level"
-msgstr "Preskoči nivo"
-
-#: ../data/ui/interface.ui.h:23
+#: data/ui/window.ui:18
 msgid "Reset Level"
 msgstr "Ponovo postavi nivo"
 
-#: ../data/ui/interface.ui.h:24
+#: data/ui/window.ui:22 data/ui/window.ui:82
 msgid "Undo Move"
 msgstr "Opozovi potez"
 
-#: ../data/ui/interface.ui.h:25
-msgid "Pause Game"
-msgstr "Pauziraj igru"
-
-#: ../data/ui/interface.ui.h:26
-msgid "Continue Game"
-msgstr "Nastavi igru"
-
-#: ../data/ui/interface.ui.h:27
-msgid "About"
-msgstr "O igri"
-
-#: ../data/ui/interface.ui.h:28
-msgid "Quit"
-msgstr "Izađi"
-
-#: ../src/board-gtk.c:338
-#| msgid ""
-#| "Guide the atoms through the maze to form molecules.\n"
-#| "Click, or use the arrow keys and Enter, to select an atom and move it.\n"
-#| "Be careful, though: an atom keeps moving until it hits a wall.\n"
-msgid ""
-"Guide the atoms through the maze to form molecules. Click, or use the arrow "
-"keys and Enter, to select an atom and move it. Be careful, though: an atom "
-"keeps moving until it hits a wall."
+#: data/ui/window.ui:26 data/ui/window.ui:89
+msgid "Redo Move"
 msgstr ""
-"Vodite atome kroz gomilu kako bi stvorili molekule. Pritisnite taster miša, "
-"ili koristite tastere strelica i Unesi, da izaberete atom i da ga "
-"premestite. Budite pažljivi, jer: atom nastavlja da se kreće sve dok ne lupi o "
-"zid."
 
-#: ../src/level-manager.c:200
-msgid "Couldn't find level sequence description."
-msgstr "Ne mogu pronaći opis radnji nivoa."
+#: data/ui/window.ui:30
+msgid "Show _Hint"
+msgstr ""
 
-#: ../src/level-manager.c:214
-msgid "No level found."
-msgstr "Nivo nije pronađen."
+#: data/ui/window.ui:36
+msgid "_Fullscreen"
+msgstr ""
 
-#: ../src/level-manager.c:283
-#, c-format
-msgid "Found level '%s' in: %s"
-msgstr "Pronađen nivo „%s“ u: %s"
+#: data/ui/window.ui:42
+msgid "_Scores"
+msgstr ""
 
-#: ../src/main.c:135
+#: data/ui/window.ui:46
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: data/ui/window.ui:50
+msgid "About Sancar"
+msgstr ""
+
+#: data/ui/window.ui:65 src/atomix-window.c:352
+msgid "New Game"
+msgstr "Nova igra"
+
+#: data/ui/window.ui:71
+msgid "Continue"
+msgstr ""
+
+#: data/ui/window.ui:105
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.ui:134
+msgid "Paused"
+msgstr ""
+
+#: data/ui/window.ui:153
+msgid "Statistics"
+msgstr "Statistika"
+
+#: data/ui/window.ui:189
+msgid "Level:"
+msgstr "Nivo:"
+
+#: data/ui/window.ui:202
+msgid "Molecule:"
+msgstr "Molekul:"
+
+#: data/ui/window.ui:215
+msgid "Formula:"
+msgstr "Formula:"
+
+#: data/ui/window.ui:228
+msgid "Score:"
+msgstr "Rezultat:"
+
+#: data/ui/window.ui:241
+msgid "Time:"
+msgstr "Vreme:"
+
+#: src/atomix-application.c:252
+msgid ""
+"Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
+"for his studies of DNA repair."
+msgstr ""
+
+#: src/atomix-application.c:267
 msgid "translator-credits"
 msgstr ""
 "Aleksandar Urošević <urke@gmx.net>\n"
@@ -277,18 +430,226 @@ msgstr ""
 "\n"
 "http://prevod.org — prevodi na srpski jezik"
 
-#: ../src/main.c:438
-msgid "Congratulations! You have finished all Atomix levels."
+#: src/atomix-window.c:210
+msgid "Select Level"
+msgstr ""
+
+#: src/atomix-window.c:252
+msgid "Best time"
+msgstr ""
+
+#: src/atomix-window.c:258
+msgid "Finished"
+msgstr ""
+
+#: src/atomix-window.c:264
+msgid "Being played"
+msgstr ""
+
+#. Translators: in the Select Level dialog; %u are numbers of levels
+#: src/atomix-window.c:276
+#, c-format
+msgid "%u of %u level finished."
+msgid_plural "%u of %u levels finished."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: src/atomix-window.c:281
+msgid ""
+"A level chosen here is played for practice and earns no points. The current "
+"game ends, and its score is kept."
+msgstr ""
+
+#: src/atomix-window.c:285
+msgid "A level chosen here is played for practice and earns no points."
+msgstr ""
+
+#. Translators: tooltip of the Continue button: %d is the level
+#. * number the saved game continues at
+#: src/atomix-window.c:345
+#, c-format
+msgid "Continue the saved game at level %d"
+msgstr ""
+
+#: src/atomix-window.c:352
+msgid "End Game"
+msgstr "Kraj igre"
+
+#. Translators: shown in the statistics while no game is played
+#: src/atomix-window.c:377
+#, c-format
+msgid "The last game ended with %u point."
+msgid_plural "The last game ended with %u points."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#. Translators: shown in the statistics while no game is played;
+#. * %d is a level number, %u a score
+#: src/atomix-window.c:390
+#, c-format
+msgid "A saved game continues at level %d with %u point."
+msgid_plural "A saved game continues at level %d with %u points."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#. Translators: shown in the statistics while no game is played
+#: src/atomix-window.c:397
+msgid "Start a new game, or choose a level to practice."
+msgstr ""
+
+#. Translators: shown as the score of a practice game, which earns
+#. * no points
+#: src/atomix-window.c:418
+msgid "Practice"
+msgstr ""
+
+#. Translators: shown when a practice level is finished: the molecule's
+#. * name and the time it took (minutes:seconds)
+#: src/atomix-window.c:457
+#, c-format
+msgid "%s built in %s"
+msgstr ""
+
+#. Translators: shown when a level is finished: the molecule's name, the
+#. * time it took (minutes:seconds) and the points earned
+#: src/atomix-window.c:461
+#, c-format
+msgid "%s built in %s: %u point"
+msgid_plural "%s built in %s: %u points"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#. Translators: added to the message shown when a level is finished
+#. * faster than ever before; %s is that message
+#: src/atomix-window.c:469
+#, c-format
+msgid "%s, a new best time"
+msgstr ""
+
+#: src/atomix-window.c:485
+#, fuzzy
+msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Čestitam! Prešli ste sve nivoe Atomiksa."
 
-#: ../src/theme-manager.c:225
-msgid "No themes found."
-msgstr "Tema nije pronađena."
-
-#: ../src/theme-manager.c:283
+#: src/atomix-window.c:486
 #, c-format
-msgid "Found theme '%s' in: %s"
-msgstr "Pronađena je tema „%s‟ u: %s"
+msgid "Your score is %u."
+msgstr ""
+
+#: src/atomix-window.c:488
+msgid "_Close"
+msgstr ""
+
+#: src/atomix-window.c:505
+msgid "No hint found for this position"
+msgstr ""
+
+#: src/atomix-window.c:511
+msgid "Time is up: this level earns no points"
+msgstr ""
+
+#: src/board-gtk.c:207
+msgid ""
+"Guide the atoms through the maze to form molecules. Click, or use the arrow "
+"keys and Enter, to select an atom and move it. Be careful, though: an atom "
+"keeps moving until it hits a wall."
+msgstr ""
+"Vodite atome kroz gomilu kako bi stvorili molekule. Pritisnite taster miša, "
+"ili koristite tastere strelica i Unesi, da izaberete atom i da ga "
+"premestite. Budite pažljivi, jer: atom nastavlja da se kreće sve dok ne lupi "
+"o zid."
+
+#: src/game.c:161
+msgid "Finish the level within five minutes to earn points"
+msgstr ""
+
+#, fuzzy
+#~ msgid ""
+#~ "Sancar is a puzzle game where your goal is to assemble molecules from "
+#~ "compound atoms by moving them on the playfield. However, atoms don't just "
+#~ "move wherever you want to move them to, they slide until they hit either "
+#~ "a wall or another atom."
+#~ msgstr ""
+#~ "Atomiks je igra slagalice u kojoj je vaš cilj da sastavite molekule od "
+#~ "osnovnih atoma premeštajući ih po polju igre. Međutim, atomi jednostavno "
+#~ "ne idu tamo gde vi želite da ih premestite, već se pomeraju sve dok ne "
+#~ "udare ili u zid ili u drugi atom."
+
+#~ msgid "_File"
+#~ msgstr "_Datoteka"
+
+#~ msgid "_New Game"
+#~ msgstr "_Nova igra"
+
+#~ msgid "_End Game"
+#~ msgstr "_Kraj igre"
+
+#~ msgid "_Skip Level"
+#~ msgstr "Preskoči _nivo"
+
+#~ msgid "_Reset Level"
+#~ msgstr "_Ponovo postavi nivo"
+
+#~ msgid "_Undo Move"
+#~ msgstr "_Opozovi potez"
+
+#~ msgid "_Pause Game"
+#~ msgstr "Pauziraj _igru"
+
+#~ msgid "_Continue Game"
+#~ msgstr "_Nastavi igru"
+
+#~ msgid "_Quit"
+#~ msgstr "_Izađi"
+
+#~ msgid "_Help"
+#~ msgstr "Po_moć"
+
+#~ msgid "_About"
+#~ msgstr "_O igri"
+
+#~ msgid "empty"
+#~ msgstr "prazno"
+
+#~ msgid "Skip Level"
+#~ msgstr "Preskoči nivo"
+
+#~ msgid "Pause Game"
+#~ msgstr "Pauziraj igru"
+
+#~ msgid "Continue Game"
+#~ msgstr "Nastavi igru"
+
+#~ msgid "About"
+#~ msgstr "O igri"
+
+#~ msgid "Quit"
+#~ msgstr "Izađi"
+
+#~ msgid "Couldn't find level sequence description."
+#~ msgstr "Ne mogu pronaći opis radnji nivoa."
+
+#~ msgid "No level found."
+#~ msgstr "Nivo nije pronađen."
+
+#, c-format
+#~ msgid "Found level '%s' in: %s"
+#~ msgstr "Pronađen nivo „%s“ u: %s"
+
+#~ msgid "No themes found."
+#~ msgstr "Tema nije pronađena."
+
+#, c-format
+#~ msgid "Found theme '%s' in: %s"
+#~ msgstr "Pronađena je tema „%s‟ u: %s"
 
 #~ msgid "Could not show link"
 #~ msgstr "Ne mogu da prikažem vezicu"

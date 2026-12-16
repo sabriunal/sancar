@@ -24,7 +24,7 @@
 #include "level-private.h"
 #include "xml-util.h"
 
-/* where the levels that come with Atomix are */
+/* where the levels that come with Sancar are */
 #define LEVEL_RESOURCE_URI "resource://" RESOURCE_PATH "/level"
 
 static void search_level_in_dir (LevelManager *lm, GFile *dir);
@@ -142,6 +142,7 @@ void level_manager_init_levels (LevelManager *lm)
 {
   g_autoptr (GFile) resource_dir = g_file_new_for_uri (LEVEL_RESOURCE_URI);
   g_autoptr (GFile) user_dir = NULL;
+  g_autoptr (GFile) legacy_dir = NULL;
 
   g_return_if_fail (IS_LEVEL_MANAGER (lm));
   g_return_if_fail (!lm->initialized);
@@ -161,9 +162,12 @@ void level_manager_init_levels (LevelManager *lm)
     }
 
   /* search for all levels: those of the user come first, and take the
-   * place of the levels of Atomix with the same name */
-  user_dir = g_file_new_build_filename (g_get_home_dir (), ".atomix", "level", NULL);
+   * place of the levels of Sancar with the same name; the directory
+   * Atomix used is still read, after the one of Sancar */
+  user_dir = g_file_new_build_filename (g_get_user_data_dir (), "sancar", "level", NULL);
   search_level_in_dir (lm, user_dir);
+  legacy_dir = g_file_new_build_filename (g_get_home_dir (), ".atomix", "level", NULL);
+  search_level_in_dir (lm, legacy_dir);
   search_level_in_dir (lm, resource_dir);
 
   if (g_hash_table_size (lm->levels) == 0)

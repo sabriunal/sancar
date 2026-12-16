@@ -16,10 +16,7 @@
    width="467.5"
    height="350"
    viewBox="0 0 467.5 350"
-   sodipodi:docname="atomix-logo.svg"
-   inkscape:export-filename="/home/jimmac/checkout/gnome/atomix/data/atomix-logo.png"
-   inkscape:export-xdpi="90"
-   inkscape:export-ydpi="90">
+   sodipodi:docname="sancar-logo.svg">
   <metadata
      id="metadata8">
     <rdf:RDF>
@@ -1212,36 +1209,25 @@ hBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghhBDyX9X/BXzGQA9f4mZrAAAAAElFTkSuQmCC
   <text
      xml:space="preserve"
      style="color:#000000;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:42.5363121px;line-height:125%;font-family:Cantarell;-inkscape-font-specification:'Cantarell, Bold';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:0px;word-spacing:0px;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;baseline-shift:baseline;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:url(#linearGradient8544);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient8552);stroke-width:4.9000001;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;enable-background:accumulate"
-     x="123"
+     x="120"
      y="271.73465"
      id="text8447"
      sodipodi:linespacing="125%"><tspan
        sodipodi:role="line"
        id="tspan8449"
-       x="123"
+       x="120"
        y="271.73465"
-       style="letter-spacing:12.66667175px;fill:url(#linearGradient8544);stroke:url(#linearGradient8552);stroke-width:4.9000001;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1">ATOMIX</tspan></text>
+       style="letter-spacing:12.66667175px;fill:url(#linearGradient8544);stroke:url(#linearGradient8552);stroke-width:4.9000001;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;fill-opacity:1">SANCAR</tspan></text>
   <text
      sodipodi:linespacing="125%"
      id="text8451"
      y="270.73465"
-     x="123"
+     x="120"
      style="color:#000000;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:42.5363121px;line-height:125%;font-family:Cantarell;-inkscape-font-specification:'Cantarell, Bold';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:0px;word-spacing:0px;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;baseline-shift:baseline;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;enable-background:accumulate"
      xml:space="preserve"><tspan
        style="letter-spacing:12.66667175px;fill:#ffffff;fill-opacity:1"
        y="270.73465"
-       x="123"
+       x="120"
        id="tspan8453"
-       sodipodi:role="line">ATOMIX</tspan></text>
-  <text
-     xml:space="preserve"
-     style="color:#000000;font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:24.37988853px;line-height:125%;font-family:Cantarell;-inkscape-font-specification:'Cantarell, Bold';text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;letter-spacing:0px;word-spacing:0px;text-transform:none;direction:ltr;block-progression:tb;writing-mode:lr-tb;baseline-shift:baseline;text-anchor:start;display:inline;overflow:visible;visibility:visible;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;enable-background:accumulate"
-     x="586.30945"
-     y="225.9162"
-     id="text8455"
-     sodipodi:linespacing="125%"><tspan
-       sodipodi:role="line"
-       id="tspan8457"
-       x="586.30945"
-       y="225.9162">it's</tspan></text>
+       sodipodi:role="line">SANCAR</tspan></text>
 </svg>

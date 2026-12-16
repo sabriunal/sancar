@@ -18,6 +18,12 @@
       higher score.
     </p>
     <p>
+      The game is named in honor of Aziz Sancar, the Turkish biochemist who
+      shared the 2015 Nobel Prize in Chemistry for his studies of how cells
+      repair their DNA: a game about building molecules is dedicated to a
+      scientist who spent his life on them.
+    </p>
+    <p>
       This is an unofficial GTK 4 and libadwaita port of GNOME Atomix.
     </p>
   </description>
@@ -52,6 +58,7 @@
       <description>
         <p>Port to GTK 4 and libadwaita:</p>
         <ul>
+          <li>The game is now called Sancar, in honor of Aziz Sancar</li>
           <li>New header bar, About, Shortcuts and alert dialogs built with libadwaita</li>
           <li>Scores dialog from libgnome-games-support 3</li>
           <li>A “Paused” label covers the playfield while the game is paused</li>

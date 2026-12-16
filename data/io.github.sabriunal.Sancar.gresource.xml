@@ -4,7 +4,7 @@
     <file preprocess="xml-stripblanks">ui/window.ui</file>
     <file preprocess="xml-stripblanks" alias="shortcuts-dialog.ui">ui/shortcuts-dialog.ui</file>
     <file>style.css</file>
-    <file>atomix-logo.svg</file>
+    <file>sancar-logo.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/apps/io.github.sabriunal.Sancar.svg">icons/io.github.sabriunal.Sancar.svg</file>
   </gresource>
 </gresources>

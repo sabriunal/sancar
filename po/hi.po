@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Atomix 2.x\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/atomix/issues\n"
-"POT-Creation-Date: 2022-07-25 18:55+0000\n"
+"Project-Id-Version: sancar\n"
+"Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
+"POT-Creation-Date: 2026-12-16 22:01+0300\n"
 "PO-Revision-Date: 2024-04-02 08:31+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi\n"
@@ -18,27 +18,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Gtranslator 46.0\n"
 
-#: data/atomix.appdata.xml.in:7 data/atomix.desktop.in:3 src/main.c:119
-#: src/main.c:684
-msgid "Atomix"
-msgstr "Atomix"
+#: data/io.github.sabriunal.Sancar.desktop.in:2
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:56
+#: src/atomix-application.c:254 src/main.c:34
+msgid "Sancar"
+msgstr "Sancar"
 
-#: data/atomix.appdata.xml.in:8
+#: data/io.github.sabriunal.Sancar.desktop.in:3
+msgid "Molecule puzzle game"
+msgstr "अणु पहेली खेल"
+
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:251
+msgid "A puzzle game about atoms and molecules"
+msgstr "परमाणुओं और अणुओं के बारे में एक पहेली खेल"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/io.github.sabriunal.Sancar.desktop.in:12
+msgid "GNOME;game;logic;puzzle;atoms;molecules;sokoban;"
+msgstr "GNOME;game;logic;puzzle;atoms;molecules;sokoban;खेल;तर्क;पहेली;परमाणु;अणु;सोकोबन;"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8
 msgid "Build molecules out of single atoms"
 msgstr "एकल परमाणुओं से अणु बनाएं"
 
-#: data/atomix.appdata.xml.in:10
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:10
 msgid ""
-"Atomix is a puzzle game where your goal is to assemble molecules from "
+"Sancar is a puzzle game where your goal is to assemble molecules from "
 "compound atoms by moving them on the playfield. However, atoms don’t just "
 "move wherever you want to move them to, they slide until they hit either a "
 "wall or another atom."
 msgstr ""
-"Atomix एक पहेली गेम है जहां आपका लक्ष्य खेल के मैदान पर ले जाकर यौगिक परमाणुओं से अणुओं को "
+"Sancar एक पहेली गेम है जहां आपका लक्ष्य खेल के मैदान पर ले जाकर यौगिक परमाणुओं से अणुओं को "
 "इकट्ठा करना है। हालाँकि, परमाणु केवल वहीं नहीं चलते जहाँ आप उन्हें ले जाना चाहते हैं, वे तब "
 "तक खिसकते हैं जब तक कि वे किसी दीवार या किसी अन्य परमाणु से नहीं टकराते।"
 
-#: data/atomix.appdata.xml.in:16
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:16
 msgid ""
 "Try to build the molecules as fast as you can on each level to earn a higher "
 "score."
@@ -46,19 +60,98 @@ msgstr ""
 "उच्च स्कोर अर्जित करने के लिए प्रत्येक स्तर पर जितनी जल्दी हो सके अणुओं का निर्माण करने का "
 "प्रयास करें।"
 
-#: data/atomix.desktop.in:4
-msgid "Molecule puzzle game"
-msgstr "अणु पहेली खेल"
-
-#: data/atomix.desktop.in:5 src/main.c:122
-msgid "A puzzle game about atoms and molecules"
-msgstr "परमाणुओं और अणुओं के बारे में एक पहेली खेल"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/atomix.desktop.in:13
-msgid "GNOME;game;logic;puzzle;atoms;molecules;sokoban;"
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:20
+msgid ""
+"The game is named in honor of Aziz Sancar, the Turkish biochemist who shared "
+"the 2015 Nobel Prize in Chemistry for his studies of how cells repair their "
+"DNA: a game about building molecules is dedicated to a scientist who spent "
+"his life on them."
 msgstr ""
-"GNOME;game;logic;puzzle;atoms;molecules;sokoban;खेल;तर्क;पहेली;परमाणु;अणु;सोकोबन;"
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:26
+msgid "This is an unofficial GTK 4 and libadwaita port of GNOME Atomix."
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:33
+msgid "Building a molecule of methanol"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:59
+msgid "Port to GTK 4 and libadwaita:"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:61
+msgid "The game is now called Sancar, in honor of Aziz Sancar"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:62
+msgid ""
+"New header bar, About, Shortcuts and alert dialogs built with libadwaita"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:63
+msgid "Scores dialog from libgnome-games-support 3"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:64
+msgid "A “Paused” label covers the playfield while the game is paused"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:65
+msgid "New application icon"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:66
+msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:67
+msgid "A dark theme that follows the system style"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:68
+msgid "Fullscreen mode, with a header bar that shows at the top edge"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
+msgid "Smoother atom moves"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
+msgid "Any level can be chosen and played for practice"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:71
+msgid "The game in progress is saved and can be continued later"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:72
+msgid "A notification tells how long a level took and the points earned"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:73
+msgid "The time a level takes counts for the score on every level"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:79
+msgid "Overview of changes in atomix 44.0"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:81
+msgid "Stable release version bump"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
+msgid "Overview of changes in atomix 44.rc"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
+msgid "Updated translations"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
+msgid "Fixed build issues"
+msgstr ""
 
 #: data/level/aceticacid.atomix.xml.in:2
 msgid "Acetic Acid"
@@ -136,64 +229,322 @@ msgstr "ट्रांस ब्यूटिलेन"
 msgid "Water"
 msgstr "पानी"
 
-#: data/ui/interface.ui:101
-msgid "Level:"
-msgstr "स्तर:"
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:8
+msgctxt "shortcut window"
+msgid "Game"
+msgstr ""
 
-#: data/ui/interface.ui:113
-msgid "Molecule:"
-msgstr "अणु:"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:12
+msgctxt "shortcut window"
+msgid "New game"
+msgstr ""
 
-#: data/ui/interface.ui:125
-msgid "Formula:"
-msgstr "सूत्र:"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:19
+msgctxt "shortcut window"
+msgid "Pause or continue the game"
+msgstr ""
 
-#: data/ui/interface.ui:137
-msgid "Score:"
-msgstr "सकोर:"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:26
+msgctxt "shortcut window"
+msgid "Select level"
+msgstr ""
 
-#: data/ui/interface.ui:149
-msgid "Time:"
-msgstr "समय:"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:33
+msgctxt "shortcut window"
+msgid "Undo move"
+msgstr ""
 
-#: data/ui/interface.ui:161 data/ui/interface.ui:172 data/ui/interface.ui:184
-#: data/ui/interface.ui:196
-msgid "empty"
-msgstr "खाली"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:40
+msgctxt "shortcut window"
+msgid "Redo move"
+msgstr ""
 
-#: data/ui/interface.ui:215
-msgid "Statistics"
-msgstr "आंकडे"
+#. Translators: in the Keyboard Shortcuts dialog, section "Game"
+#: data/ui/shortcuts-dialog.ui:47
+msgctxt "shortcut window"
+msgid "Show a hint, when practicing"
+msgstr ""
 
-#: data/ui/menu.ui:7
-msgid "New Game"
-msgstr "नया खेल"
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:56
+msgctxt "shortcut window"
+msgid "Play with keyboard"
+msgstr ""
 
-#: data/ui/menu.ui:12
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:60
+msgctxt "shortcut window"
+msgid "Move the cursor or the selected atom"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:67
+msgctxt "shortcut window"
+msgid "Go to the next or the previous atom"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:74
+msgctxt "shortcut window"
+msgid "Select or release an atom"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
+#: data/ui/shortcuts-dialog.ui:81
+msgctxt "shortcut window"
+msgid "Release the selected atom"
+msgstr ""
+
+#. Translators: title of a section in the Keyboard Shortcuts dialog
+#: data/ui/shortcuts-dialog.ui:90
+msgctxt "shortcut window"
+msgid "General"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:94
+msgctxt "shortcut window"
+msgid "Toggle main menu"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:101
+msgctxt "shortcut window"
+msgid "Toggle fullscreen"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:108
+msgctxt "shortcut window"
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:115
+msgctxt "shortcut window"
+msgid "About"
+msgstr ""
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:122
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr ""
+
+#: data/ui/window.ui:8 data/ui/window.ui:96
 msgid "Pause/Continue Game"
 msgstr "खेल रोकें/जारी रखें"
 
-#: data/ui/menu.ui:17
-msgid "End Game"
-msgstr "खेल ख़त्म (_E)"
+#: data/ui/window.ui:14
+msgid "Select Level…"
+msgstr ""
 
-#: data/ui/menu.ui:23
-msgid "Skip Level"
-msgstr "स्तर छोडें "
-
-#: data/ui/menu.ui:28
+#: data/ui/window.ui:18
 msgid "Reset Level"
 msgstr "स्तर रीसेट"
 
-#: data/ui/menu.ui:32
+#: data/ui/window.ui:22 data/ui/window.ui:82
 msgid "Undo Move"
 msgstr "चाल पूर्ववत (_U)"
 
-#: data/ui/menu.ui:39
-msgid "About Atomix"
-msgstr "Atomix के बारे में"
+#: data/ui/window.ui:26 data/ui/window.ui:89
+msgid "Redo Move"
+msgstr ""
 
-#: src/board-gtk.c:343
+#: data/ui/window.ui:30
+msgid "Show _Hint"
+msgstr ""
+
+#: data/ui/window.ui:36
+msgid "_Fullscreen"
+msgstr ""
+
+#: data/ui/window.ui:42
+msgid "_Scores"
+msgstr ""
+
+#: data/ui/window.ui:46
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: data/ui/window.ui:50
+msgid "About Sancar"
+msgstr "Sancar के बारे में"
+
+#: data/ui/window.ui:65 src/atomix-window.c:352
+msgid "New Game"
+msgstr "नया खेल"
+
+#: data/ui/window.ui:71
+msgid "Continue"
+msgstr ""
+
+#: data/ui/window.ui:105
+msgid "Main Menu"
+msgstr ""
+
+#: data/ui/window.ui:134
+msgid "Paused"
+msgstr ""
+
+#: data/ui/window.ui:153
+msgid "Statistics"
+msgstr "आंकडे"
+
+#: data/ui/window.ui:189
+msgid "Level:"
+msgstr "स्तर:"
+
+#: data/ui/window.ui:202
+msgid "Molecule:"
+msgstr "अणु:"
+
+#: data/ui/window.ui:215
+msgid "Formula:"
+msgstr "सूत्र:"
+
+#: data/ui/window.ui:228
+msgid "Score:"
+msgstr "सकोर:"
+
+#: data/ui/window.ui:241
+msgid "Time:"
+msgstr "समय:"
+
+#: src/atomix-application.c:252
+msgid ""
+"Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
+"for his studies of DNA repair."
+msgstr ""
+
+#: src/atomix-application.c:267
+msgid "translator-credits"
+msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>, 2024"
+
+#: src/atomix-window.c:210
+msgid "Select Level"
+msgstr ""
+
+#: src/atomix-window.c:252
+msgid "Best time"
+msgstr ""
+
+#: src/atomix-window.c:258
+msgid "Finished"
+msgstr ""
+
+#: src/atomix-window.c:264
+msgid "Being played"
+msgstr ""
+
+#. Translators: in the Select Level dialog; %u are numbers of levels
+#: src/atomix-window.c:276
+#, c-format
+msgid "%u of %u level finished."
+msgid_plural "%u of %u levels finished."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/atomix-window.c:281
+msgid ""
+"A level chosen here is played for practice and earns no points. The current "
+"game ends, and its score is kept."
+msgstr ""
+
+#: src/atomix-window.c:285
+msgid "A level chosen here is played for practice and earns no points."
+msgstr ""
+
+#. Translators: tooltip of the Continue button: %d is the level
+#. * number the saved game continues at
+#: src/atomix-window.c:345
+#, c-format
+msgid "Continue the saved game at level %d"
+msgstr ""
+
+#: src/atomix-window.c:352
+msgid "End Game"
+msgstr "खेल ख़त्म (_E)"
+
+#. Translators: shown in the statistics while no game is played
+#: src/atomix-window.c:377
+#, c-format
+msgid "The last game ended with %u point."
+msgid_plural "The last game ended with %u points."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: shown in the statistics while no game is played;
+#. * %d is a level number, %u a score
+#: src/atomix-window.c:390
+#, c-format
+msgid "A saved game continues at level %d with %u point."
+msgid_plural "A saved game continues at level %d with %u points."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: shown in the statistics while no game is played
+#: src/atomix-window.c:397
+msgid "Start a new game, or choose a level to practice."
+msgstr ""
+
+#. Translators: shown as the score of a practice game, which earns
+#. * no points
+#: src/atomix-window.c:418
+msgid "Practice"
+msgstr ""
+
+#. Translators: shown when a practice level is finished: the molecule's
+#. * name and the time it took (minutes:seconds)
+#: src/atomix-window.c:457
+#, c-format
+msgid "%s built in %s"
+msgstr ""
+
+#. Translators: shown when a level is finished: the molecule's name, the
+#. * time it took (minutes:seconds) and the points earned
+#: src/atomix-window.c:461
+#, c-format
+msgid "%s built in %s: %u point"
+msgid_plural "%s built in %s: %u points"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: added to the message shown when a level is finished
+#. * faster than ever before; %s is that message
+#: src/atomix-window.c:469
+#, c-format
+msgid "%s, a new best time"
+msgstr ""
+
+#: src/atomix-window.c:485
+msgid "Congratulations! You have finished all Sancar levels."
+msgstr "बधाई हो! आपने Sancar के सभी स्तर पूरे कर लिए हैं।"
+
+#: src/atomix-window.c:486
+#, c-format
+msgid "Your score is %u."
+msgstr ""
+
+#: src/atomix-window.c:488
+msgid "_Close"
+msgstr ""
+
+#: src/atomix-window.c:505
+msgid "No hint found for this position"
+msgstr ""
+
+#: src/atomix-window.c:511
+msgid "Time is up: this level earns no points"
+msgstr ""
+
+#: src/board-gtk.c:207
 msgid ""
 "Guide the atoms through the maze to form molecules. Click, or use the arrow "
 "keys and Enter, to select an atom and move it. Be careful, though: an atom "
@@ -203,13 +554,15 @@ msgstr ""
 "उसे स्थानांतरित करने के लिए क्लिक करें या arrow कुंजियों और Enter का उपयोग करें। हालाँकि, "
 "सावधान रहें: एक परमाणु तब तक चलता रहता है जब तक वह किसी दीवार से नहीं टकराता।"
 
-#: src/main.c:126
-msgid "translator-credits"
-msgstr "Scrambled777 <weblate.scrambled777@simplelogin.com>, 2024"
+#: src/game.c:161
+msgid "Finish the level within five minutes to earn points"
+msgstr ""
 
-#: src/main.c:437
-msgid "Congratulations! You have finished all Atomix levels."
-msgstr "बधाई हो! आपने Atomix के सभी स्तर पूरे कर लिए हैं।"
+#~ msgid "empty"
+#~ msgstr "खाली"
+
+#~ msgid "Skip Level"
+#~ msgstr "स्तर छोडें "
 
 #~ msgid "Continue paused game"
 #~ msgstr "रुका हुआ खेल जारी करें"

@@ -12,6 +12,11 @@ Sancar is an unofficial GTK 4 and libadwaita port of GNOME Atomix, a
 puzzle game in which you build molecules out of single atoms. Once you push an atom in a
 direction, it keeps moving until it hits a wall or another atom.
 
+The game is named in honor of [Aziz Sancar](https://en.wikipedia.org/wiki/Aziz_Sancar),
+the Turkish biochemist who shared the 2015 Nobel Prize in Chemistry for his
+studies of DNA repair: a game about building molecules is dedicated to a
+scientist who spent his life on them.
+
 Application ID: `io.github.sabriunal.Sancar`
 
 This port is not affiliated with the GNOME project and is maintained
@@ -63,8 +68,11 @@ and high contrast variants (`default-dark`, `default-hc` and
 
 The script also writes `data/themes/themes.gresource.xml`, which builds the
 themes into the application, as the levels are. Levels and themes in
-`~/.atomix/level` and `~/.atomix/themes` are used too, and take the place
-of those of Sancar with the same name.
+`~/.local/share/sancar/level` and `~/.local/share/sancar/themes` are used
+too, and take the place of those of Sancar with the same name. The
+directories GNOME Atomix used, `~/.atomix/level` and `~/.atomix/themes`,
+are still read after them. The Flatpak keeps its own data directory, in
+`~/.var/app/io.github.sabriunal.Sancar/data/sancar`.
 
 ## Source layout
 

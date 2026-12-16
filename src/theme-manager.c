@@ -27,7 +27,7 @@
 #include "theme-private.h"
 #include "xml-util.h"
 
-/* where the themes that come with Atomix are */
+/* where the themes that come with Sancar are */
 #define THEME_RESOURCE_URI "resource://" RESOURCE_PATH "/themes"
 
 static void search_themes_in_dir (ThemeManager *tm, GFile *dir);
@@ -182,15 +182,19 @@ ThemeManager *theme_manager_new (void)
 void theme_manager_init_themes (ThemeManager *tm)
 {
   g_autoptr (GFile) user_dir = NULL;
+  g_autoptr (GFile) legacy_dir = NULL;
   g_autoptr (GFile) resource_dir = NULL;
 
   g_return_if_fail (IS_THEME_MANAGER (tm));
   g_return_if_fail (!tm->initialized);
 
   /* the themes of the user come first, and take the place of the themes
-   * of Atomix with the same name */
-  user_dir = g_file_new_build_filename (g_get_home_dir (), ".atomix", "themes", NULL);
+   * of Sancar with the same name; the directory Atomix used is still
+   * read, after the one of Sancar */
+  user_dir = g_file_new_build_filename (g_get_user_data_dir (), "sancar", "themes", NULL);
   search_themes_in_dir (tm, user_dir);
+  legacy_dir = g_file_new_build_filename (g_get_home_dir (), ".atomix", "themes", NULL);
+  search_themes_in_dir (tm, legacy_dir);
 
   resource_dir = g_file_new_for_uri (THEME_RESOURCE_URI);
   search_themes_in_dir (tm, resource_dir);

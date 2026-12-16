@@ -195,7 +195,7 @@ static void create_logo (AtomixBoard *board)
   gtk_widget_set_can_target (board->logo, FALSE);
 
   /* rendered at a higher resolution, as the board may be shown scaled up */
-  logo_paintable = atomix_scaled_paintable_new_for_svg_resource (RESOURCE_PATH "/atomix-logo.svg",
+  logo_paintable = atomix_scaled_paintable_new_for_svg_resource (RESOURCE_PATH "/sancar-logo.svg",
                                                                  THEME_RENDER_SCALE);
   logo_image = gtk_picture_new_for_paintable (logo_paintable);
   g_clear_object (&logo_paintable);

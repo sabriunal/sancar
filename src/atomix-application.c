@@ -247,12 +247,15 @@ static void about_cb (GSimpleAction *action, GVariant *variant, gpointer data)
     };
 
   AdwDialog *about = adw_about_dialog_new ();
+  g_autofree gchar *comments = g_strdup_printf ("%s\n\n%s",
+                                                _("A puzzle game about atoms and molecules"),
+                                                _("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair."));
 
   adw_about_dialog_set_application_name (ADW_ABOUT_DIALOG (about), _("Sancar"));
   adw_about_dialog_set_application_icon (ADW_ABOUT_DIALOG (about), APP_ID);
   adw_about_dialog_set_developer_name (ADW_ABOUT_DIALOG (about), "Sabri Ünal");
   adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about), VERSION);
-  adw_about_dialog_set_comments (ADW_ABOUT_DIALOG (about), _("A puzzle game about atoms and molecules"));
+  adw_about_dialog_set_comments (ADW_ABOUT_DIALOG (about), comments);
   adw_about_dialog_set_website (ADW_ABOUT_DIALOG (about), PACKAGE_URL);
   adw_about_dialog_set_issue_url (ADW_ABOUT_DIALOG (about), PACKAGE_URL "/issues");
   adw_about_dialog_set_license_type (ADW_ABOUT_DIALOG (about), GTK_LICENSE_GPL_2_0);
