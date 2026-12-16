@@ -262,7 +262,7 @@ static void level_select_cb (GSimpleAction *action, GVariant *parameter, gpointe
 
       if ((gint) i == current)
         {
-          add_row_icon (row, "media-playback-start-symbolic", _("Being played"), NULL);
+          add_row_icon (row, "sancar-play-symbolic", _("Being played"), NULL);
           focus_row = row;
         }
 
@@ -355,8 +355,8 @@ static void update_actions (AtomixWindow *self)
   gtk_actionable_set_action_name (GTK_ACTIONABLE (self->game_button),
                                   running ? "win.GameEnd" : "win.GameNew");
 
-  pause_icon = state == GAME_STATE_PAUSED ? "media-playback-start-symbolic"
-                                          : "media-playback-pause-symbolic";
+  pause_icon = state == GAME_STATE_PAUSED ? "sancar-play-symbolic"
+                                          : "sancar-pause-symbolic";
   gtk_button_set_icon_name (GTK_BUTTON (self->pause_button), pause_icon);
   gtk_button_set_icon_name (GTK_BUTTON (self->bottom_pause_button), pause_icon);
   gtk_widget_set_visible (self->paused_label, state == GAME_STATE_PAUSED);

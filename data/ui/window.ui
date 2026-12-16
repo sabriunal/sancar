@@ -107,21 +107,21 @@
             </child>
             <child type="start">
               <object class="GtkButton" id="undo_button">
-                <property name="icon-name">edit-undo-symbolic</property>
+                <property name="icon-name">sancar-undo-symbolic</property>
                 <property name="tooltip-text" translatable="yes">Undo Move</property>
                 <property name="action-name">win.GameUndo</property>
               </object>
             </child>
             <child type="start">
               <object class="GtkButton" id="redo_button">
-                <property name="icon-name">edit-redo-symbolic</property>
+                <property name="icon-name">sancar-redo-symbolic</property>
                 <property name="tooltip-text" translatable="yes">Redo Move</property>
                 <property name="action-name">win.GameRedo</property>
               </object>
             </child>
             <child type="start">
               <object class="GtkButton" id="pause_button">
-                <property name="icon-name">media-playback-pause-symbolic</property>
+                <property name="icon-name">sancar-pause-symbolic</property>
                 <property name="tooltip-text" translatable="yes">Pause/Continue Game</property>
                 <property name="action-name">win.GamePause</property>
               </object>
@@ -147,21 +147,21 @@
                 <property name="spacing">24</property>
                 <child>
                   <object class="GtkButton">
-                    <property name="icon-name">edit-undo-symbolic</property>
+                    <property name="icon-name">sancar-undo-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Undo Move</property>
                     <property name="action-name">win.GameUndo</property>
                   </object>
                 </child>
                 <child>
                   <object class="GtkButton" id="bottom_pause_button">
-                    <property name="icon-name">media-playback-pause-symbolic</property>
+                    <property name="icon-name">sancar-pause-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Pause/Continue Game</property>
                     <property name="action-name">win.GamePause</property>
                   </object>
                 </child>
                 <child>
                   <object class="GtkButton">
-                    <property name="icon-name">edit-redo-symbolic</property>
+                    <property name="icon-name">sancar-redo-symbolic</property>
                     <property name="tooltip-text" translatable="yes">Redo Move</property>
                     <property name="action-name">win.GameRedo</property>
                   </object>
