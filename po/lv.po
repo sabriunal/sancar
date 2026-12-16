@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 00:59+0300\n"
+"POT-Creation-Date: 2026-12-17 01:11+0300\n"
 "PO-Revision-Date: 2024-03-10 18:01+0200\n"
 "Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
 "Language-Team: Latvian <lata-l10n@googlegroups.com>\n"
@@ -18,8 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:2
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:78
+#: data/io.github.sabriunal.Sancar.desktop.in:2 data/ui/window.ui:78
 #: src/about.c:84 src/main.c:34
 msgid "Sancar"
 msgstr "Sancar"
@@ -34,8 +33,8 @@ msgstr "Prāta spēle par atomiem un molekulām"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/io.github.sabriunal.Sancar.desktop.in:12
-msgid "GNOME;game;logic;puzzle;atoms;molecules;sokoban;"
-msgstr "GNOME;spēle;loģika;prāta;atomi;molekulas;sokoban;"
+msgid "game;logic;puzzle;atoms;molecules;sokoban;atomix;aziz;sancar;"
+msgstr ""
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:8
 msgid "Build molecules out of single atoms"
@@ -94,69 +93,6 @@ msgstr ""
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:53
 msgid "The game on a phone, with high contrast"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:80
-msgid "Port to GTK 4 and libadwaita:"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:82
-msgid "The game is now called Sancar, in honor of Aziz Sancar"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:83
-msgid "Fits the screen of a phone, and atoms can be pushed with a swipe"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:84
-msgid ""
-"New header bar, About, Shortcuts and alert dialogs built with libadwaita"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:85
-msgid "Scores dialog from libgnome-games-support 3"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:86
-msgid "A “Paused” label covers the playfield while the game is paused"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
-msgid "New application icon"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:88
-msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
-msgid ""
-"Light, dark and high contrast themes, which follow the system style or are "
-"chosen in the menu"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
-msgid "Fullscreen mode, with a header bar that shows at the top edge"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:91
-msgid "Smoother atom moves"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:92
-msgid "Any level can be chosen and played for practice"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:93
-msgid "The game in progress is saved and can be continued later"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:94
-msgid "A notification tells how long a level took and the points earned"
-msgstr ""
-
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:95
-msgid "The time a level takes counts for the score on every level"
 msgstr ""
 
 #: data/level/aceticacid.atomix.xml.in:2
