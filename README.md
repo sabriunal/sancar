@@ -39,7 +39,10 @@ separately from the upstream repository.
   least once, with the best time of each
 - Keyboard and mouse controls, undo and redo, pause and a scores dialog
 - The statistics and the molecule to build are in a sidebar beside the
-  board
+  board while a game is played. Before a game, a card tells the level,
+  the molecule, the score and the time of the saved game, with the
+  button to continue it; the buttons for the moves show only during a
+  game
 - Fits the screen of a phone: on a narrow window the sidebar becomes a
   panel shown with a button, the molecule stays beside or below the
   board, and the move buttons go to a bar at the bottom. An atom can be

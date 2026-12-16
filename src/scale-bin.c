@@ -19,14 +19,15 @@
 
 #include "scale-bin.h"
 
-/* the smallest scale the child may be shrunk to: small enough for the
- * board to fit on the screen of a phone */
-#define MIN_SCALE 0.375
+/* the smallest scale the child may be shrunk to, by default: small
+ * enough for the board to fit on the screen of a phone */
+#define DEFAULT_MIN_SCALE 0.375
 
 struct _AtomixScaleBin
 {
   GtkWidget parent_instance;
   GtkWidget *child;
+  double min_scale;
   double max_scale;	/* 0 when the child may grow without limit */
 };
 
@@ -36,6 +37,7 @@ enum
 {
   PROP_0,
   PROP_CHILD,
+  PROP_MIN_SCALE,
   PROP_MAX_SCALE,
   N_PROPS
 };
@@ -58,7 +60,7 @@ atomix_scale_bin_measure (GtkWidget      *widget,
     gtk_widget_measure (self->child, orientation, -1,
                         NULL, &child_natural, NULL, NULL);
 
-  *minimum = (int) (child_natural * MIN_SCALE);
+  *minimum = (int) (child_natural * self->min_scale);
   *natural = child_natural;
 }
 
@@ -114,6 +116,9 @@ atomix_scale_bin_get_property (GObject    *object,
     case PROP_CHILD:
       g_value_set_object (value, self->child);
       break;
+    case PROP_MIN_SCALE:
+      g_value_set_double (value, self->min_scale);
+      break;
     case PROP_MAX_SCALE:
       g_value_set_double (value, self->max_scale);
       break;
@@ -134,6 +139,9 @@ atomix_scale_bin_set_property (GObject      *object,
     {
     case PROP_CHILD:
       atomix_scale_bin_set_child (self, g_value_get_object (value));
+      break;
+    case PROP_MIN_SCALE:
+      atomix_scale_bin_set_min_scale (self, g_value_get_double (value));
       break;
     case PROP_MAX_SCALE:
       atomix_scale_bin_set_max_scale (self, g_value_get_double (value));
@@ -172,6 +180,12 @@ atomix_scale_bin_class_init (AtomixScaleBinClass *klass)
                          GTK_TYPE_WIDGET,
                          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
+  /* the smallest scale the child is shrunk to */
+  properties[PROP_MIN_SCALE] =
+    g_param_spec_double ("min-scale", NULL, NULL,
+                         0, 1, DEFAULT_MIN_SCALE,
+                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
   /* the largest scale the child is grown to, or 0 for no limit */
   properties[PROP_MAX_SCALE] =
     g_param_spec_double ("max-scale", NULL, NULL,
@@ -184,6 +198,7 @@ atomix_scale_bin_class_init (AtomixScaleBinClass *klass)
 static void
 atomix_scale_bin_init (AtomixScaleBin *self)
 {
+  self->min_scale = DEFAULT_MIN_SCALE;
 }
 
 GtkWidget *
@@ -235,4 +250,20 @@ atomix_scale_bin_set_max_scale (AtomixScaleBin *self,
   gtk_widget_queue_allocate (GTK_WIDGET (self));
 
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_MAX_SCALE]);
+}
+
+void
+atomix_scale_bin_set_min_scale (AtomixScaleBin *self,
+                                double          min_scale)
+{
+  g_return_if_fail (ATOMIX_IS_SCALE_BIN (self));
+  g_return_if_fail (min_scale >= 0 && min_scale <= 1);
+
+  if (self->min_scale == min_scale)
+    return;
+
+  self->min_scale = min_scale;
+  gtk_widget_queue_resize (GTK_WIDGET (self));
+
+  g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_MIN_SCALE]);
 }

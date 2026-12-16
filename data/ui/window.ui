@@ -95,42 +95,39 @@
                 <property name="action-name">win.GameNew</property>
               </object>
             </child>
-            <!-- the window shows the button when there is a saved game; the
-                 breakpoints move it to the bottom bar of a narrow window,
-                 by showing or hiding the box around it -->
+            <!-- the moves are controlled from here while a game is played:
+                 the window shows the inner box then, and the breakpoints
+                 hide the outer one on a narrow window, which has the bottom
+                 bar for them -->
             <child type="start">
-              <object class="GtkBox" id="header_continue_slot">
+              <object class="GtkBox" id="header_moves_slot">
                 <child>
-                  <object class="GtkButton" id="continue_button">
-                    <property name="label" translatable="yes">Continue</property>
-                    <property name="action-name">win.GameResume</property>
+                  <object class="GtkBox" id="header_moves">
                     <property name="visible">False</property>
-                    <style>
-                      <class name="suggested-action"/>
-                    </style>
+                    <property name="spacing">6</property>
+                    <child>
+                      <object class="GtkButton" id="undo_button">
+                        <property name="icon-name">sancar-undo-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Undo Move</property>
+                        <property name="action-name">win.GameUndo</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="redo_button">
+                        <property name="icon-name">sancar-redo-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Redo Move</property>
+                        <property name="action-name">win.GameRedo</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="pause_button">
+                        <property name="icon-name">sancar-pause-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Pause/Continue Game</property>
+                        <property name="action-name">win.GamePause</property>
+                      </object>
+                    </child>
                   </object>
                 </child>
-              </object>
-            </child>
-            <child type="start">
-              <object class="GtkButton" id="undo_button">
-                <property name="icon-name">sancar-undo-symbolic</property>
-                <property name="tooltip-text" translatable="yes">Undo Move</property>
-                <property name="action-name">win.GameUndo</property>
-              </object>
-            </child>
-            <child type="start">
-              <object class="GtkButton" id="redo_button">
-                <property name="icon-name">sancar-redo-symbolic</property>
-                <property name="tooltip-text" translatable="yes">Redo Move</property>
-                <property name="action-name">win.GameRedo</property>
-              </object>
-            </child>
-            <child type="start">
-              <object class="GtkButton" id="pause_button">
-                <property name="icon-name">sancar-pause-symbolic</property>
-                <property name="tooltip-text" translatable="yes">Pause/Continue Game</property>
-                <property name="action-name">win.GamePause</property>
               </object>
             </child>
             <child type="end">
@@ -149,6 +146,7 @@
         <child type="bottom">
           <object class="GtkActionBar" id="bottom_bar">
             <property name="visible">False</property>
+            <property name="revealed">False</property>
             <!-- the statistics are in a panel over the board, which this
                  button shows -->
             <child type="start">
@@ -156,21 +154,6 @@
                 <property name="icon-name">sancar-statistics-symbolic</property>
                 <property name="tooltip-text" translatable="yes">Statistics</property>
                 <property name="active" bind-source="split_view" bind-property="show-sidebar" bind-flags="sync-create|bidirectional"/>
-              </object>
-            </child>
-            <child type="end">
-              <object class="GtkBox" id="bottom_continue_slot">
-                <property name="visible">False</property>
-                <child>
-                  <object class="GtkButton" id="bottom_continue_button">
-                    <property name="label" translatable="yes">Continue</property>
-                    <property name="action-name">win.GameResume</property>
-                    <property name="visible">False</property>
-                    <style>
-                      <class name="suggested-action"/>
-                    </style>
-                  </object>
-                </child>
               </object>
             </child>
             <child type="center">
@@ -244,6 +227,151 @@
                     </property>
                   </object>
                 </child>
+                <child>
+                  <!-- while no game is played, instead of the statistics:
+                       what can be done, and the saved game that can be
+                       continued, with its level, molecule, score and time -->
+                  <object class="GtkBox" id="idle_card">
+                    <property name="visible">False</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <child>
+                      <object class="GtkLabel" id="idle_label">
+                        <property name="wrap">True</property>
+                        <property name="xalign">0</property>
+                        <property name="max-width-chars">24</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox" id="resume_box">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">12</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label" translatable="yes">Saved Game</property>
+                            <property name="xalign">0</property>
+                            <style>
+                              <class name="heading"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkGrid">
+                            <property name="row-spacing">6</property>
+                            <property name="column-spacing">12</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Level:</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                </style>
+                                <layout>
+                                  <property name="column">0</property>
+                                  <property name="row">0</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="resume_level">
+                                <property name="xalign">0</property>
+                                <layout>
+                                  <property name="column">1</property>
+                                  <property name="row">0</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Molecule:</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                </style>
+                                <layout>
+                                  <property name="column">0</property>
+                                  <property name="row">1</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="resume_molecule">
+                                <property name="xalign">0</property>
+                                <property name="wrap">True</property>
+                                <property name="max-width-chars">14</property>
+                                <layout>
+                                  <property name="column">1</property>
+                                  <property name="row">1</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Score:</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                </style>
+                                <layout>
+                                  <property name="column">0</property>
+                                  <property name="row">2</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="resume_score">
+                                <property name="xalign">0</property>
+                                <layout>
+                                  <property name="column">1</property>
+                                  <property name="row">2</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="halign">end</property>
+                                <property name="label" translatable="yes">Time:</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                </style>
+                                <layout>
+                                  <property name="column">0</property>
+                                  <property name="row">3</property>
+                                </layout>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="resume_time">
+                                <property name="xalign">0</property>
+                                <layout>
+                                  <property name="column">1</property>
+                                  <property name="row">3</property>
+                                </layout>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="continue_button">
+                            <property name="label" translatable="yes">Continue</property>
+                            <property name="action-name">win.GameResume</property>
+                            <property name="halign">center</property>
+                            <style>
+                              <class name="suggested-action"/>
+                              <class name="pill"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <style>
+                      <class name="card"/>
+                      <class name="stats"/>
+                    </style>
+                  </object>
+                </child>
               </object>
                 </property>
                 <property name="sidebar">
@@ -264,28 +392,6 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkStack" id="stats_stack">
-                        <property name="vhomogeneous">False</property>
-                        <child>
-                          <object class="GtkStackPage">
-                            <property name="name">idle</property>
-                            <property name="child">
-                              <object class="GtkLabel" id="idle_label">
-                                <property name="wrap">True</property>
-                                <property name="xalign">0</property>
-                                <property name="max-width-chars">22</property>
-                                <style>
-                                  <class name="card"/>
-                                  <class name="stats"/>
-                                </style>
-                              </object>
-                            </property>
-                          </object>
-                        </child>
-                        <child>
-                          <object class="GtkStackPage">
-                            <property name="name">game</property>
-                            <property name="child">
                       <object class="GtkGrid" id="stats_grid">
                         <property name="row-spacing">6</property>
                         <property name="column-spacing">12</property>
@@ -405,10 +511,6 @@
                           <class name="stats"/>
                         </style>
                       </object>
-                            </property>
-                          </object>
-                        </child>
-                      </object>
                     </child>
                     <child>
                       <!-- the molecule shrinks when the window is too
@@ -438,14 +540,9 @@
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp</condition>
         <setter object="headerbar" property="show-title">False</setter>
-        <setter object="undo_button" property="visible">False</setter>
-        <setter object="redo_button" property="visible">False</setter>
-        <setter object="pause_button" property="visible">False</setter>
+        <setter object="header_moves_slot" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
-        <setter object="header_continue_slot" property="visible">False</setter>
-        <setter object="bottom_continue_slot" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
-        <setter object="split_view" property="show-sidebar">False</setter>
         <setter object="content_box" property="spacing">6</setter>
         <setter object="content_box" property="margin-top">6</setter>
         <setter object="content_box" property="margin-bottom">6</setter>
@@ -458,14 +555,9 @@
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp and max-aspect-ratio: 3/5</condition>
         <setter object="headerbar" property="show-title">False</setter>
-        <setter object="undo_button" property="visible">False</setter>
-        <setter object="redo_button" property="visible">False</setter>
-        <setter object="pause_button" property="visible">False</setter>
+        <setter object="header_moves_slot" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
-        <setter object="header_continue_slot" property="visible">False</setter>
-        <setter object="bottom_continue_slot" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
-        <setter object="split_view" property="show-sidebar">False</setter>
         <setter object="content_box" property="orientation">vertical</setter>
         <setter object="content_box" property="spacing">12</setter>
         <setter object="content_box" property="margin-top">12</setter>

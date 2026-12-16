@@ -40,16 +40,22 @@ struct _AtomixWindow
   AdwToolbarView *toolbar_view;
   GtkWidget *headerbar;
   GtkWidget *game_button;
-  GtkWidget *continue_button;
-  GtkWidget *bottom_continue_button;
+  GtkWidget *header_moves;
+  GtkWidget *bottom_bar;
   GtkWidget *pause_button;
   GtkWidget *bottom_pause_button;
   GtkWidget *menu_button;
   AdwToastOverlay *toast_overlay;
   GtkWidget *game_fixed;
+  GtkWidget *game_scale_bin;
   GtkWidget *paused_label;
-  GtkWidget *stats_stack;
+  GtkWidget *idle_card;
   GtkWidget *idle_label;
+  GtkWidget *resume_box;
+  GtkWidget *resume_level;
+  GtkWidget *resume_molecule;
+  GtkWidget *resume_score;
+  GtkWidget *resume_time;
   GtkWidget *level_value;
   GtkWidget *molecule_value;
   GtkWidget *formula_value;
@@ -71,6 +77,7 @@ static AtomixApplication *get_application (AtomixWindow *self)
 
 static void update_actions (AtomixWindow *self);
 static void update_statistics (AtomixWindow *self);
+static void update_sidebar (AtomixWindow *self);
 
 static void enable_action (AtomixWindow *self, const gchar *name, gboolean enabled)
 {
@@ -343,18 +350,16 @@ static void update_actions (AtomixWindow *self)
   enable_action (self, "GamePause", (playing && !celebrating) || state == GAME_STATE_PAUSED);
   enable_action (self, "GameResume", can_resume);
 
-  /* a saved game can be continued while no game is played */
-  gtk_widget_set_visible (self->continue_button, can_resume);
-  gtk_widget_set_visible (self->bottom_continue_button, can_resume);
-  if (can_resume)
-    {
-      /* Translators: tooltip of the Continue button: %d is the level
-       * number the saved game continues at */
-      g_autofree gchar *tooltip = g_strdup_printf (_("Continue the saved game at level %d"),
-                                                   saved_level + 1);
-      gtk_widget_set_tooltip_text (self->continue_button, tooltip);
-      gtk_widget_set_tooltip_text (self->bottom_continue_button, tooltip);
-    }
+  /* the moves are controlled while a game is played, and the buttons
+   * for them are not shown otherwise */
+  gtk_widget_set_visible (self->header_moves, running);
+  gtk_action_bar_set_revealed (GTK_ACTION_BAR (self->bottom_bar), running);
+
+  /* while no game is played the board only has the logo, which may be
+   * smaller, to leave room for the card beside it on a small screen */
+  atomix_scale_bin_set_min_scale (ATOMIX_SCALE_BIN (self->game_scale_bin),
+                                  running ? 0.375 : 0.2);
+  update_sidebar (self);
 
   /* the header bar button starts a game, or ends the one being played */
   gtk_button_set_label (GTK_BUTTON (self->game_button),
@@ -369,6 +374,67 @@ static void update_actions (AtomixWindow *self)
   gtk_widget_set_visible (self->paused_label, state == GAME_STATE_PAUSED);
 }
 
+/* The sidebar has the statistics of the game played: next to the board
+ * while a game is played, and hidden otherwise. Collapsed into a panel,
+ * it is shown with the button of the bottom bar. */
+static void update_sidebar (AtomixWindow *self)
+{
+  gboolean running = atomix_game_get_state (self->game) != GAME_STATE_NOT_RUNNING;
+
+  if (!adw_overlay_split_view_get_collapsed (self->split_view))
+    adw_overlay_split_view_set_show_sidebar (self->split_view, running);
+  else if (!running)
+    adw_overlay_split_view_set_show_sidebar (self->split_view, FALSE);
+}
+
+/* While no game is played the card next to the board tells what can be
+ * done; with a saved game, it shows where the game continues, so that it
+ * is known before the game is continued. */
+static void update_idle_card (AtomixWindow *self)
+{
+  GString *idle = g_string_new (NULL);
+  gint saved_level = atomix_game_get_saved_level (self->game);
+  guint last_score;
+
+  if (atomix_game_get_last_score (self->game, &last_score))
+    /* Translators: shown while no game is played */
+    g_string_append_printf (idle, ngettext ("The last game ended with %u point.",
+                                            "The last game ended with %u points.",
+                                            last_score),
+                            last_score);
+  else if (saved_level < 0)
+    /* Translators: shown while no game is played */
+    g_string_append (idle, _("Start a new game, or choose a level to practice."));
+
+  gtk_label_set_text (GTK_LABEL (self->idle_label), idle->str);
+  gtk_widget_set_visible (self->idle_label, idle->len > 0);
+  g_string_free (idle, TRUE);
+
+  gtk_widget_set_visible (self->resume_box, saved_level >= 0);
+  if (saved_level >= 0)
+    {
+      LevelManager *lm = atomix_application_get_level_manager (get_application (self));
+      g_autoptr (Level) level = level_manager_get_level (lm, saved_level);
+      gint seconds = MAX (g_settings_get_int (self->settings, "saved-time"), 0);
+      gchar *text;
+
+      text = g_strdup_printf ("%d", saved_level + 1);
+      gtk_label_set_text (GTK_LABEL (self->resume_level), text);
+      g_free (text);
+
+      gtk_label_set_text (GTK_LABEL (self->resume_molecule),
+                          level != NULL ? _(level_get_name (level)) : "");
+
+      text = g_strdup_printf ("%u", atomix_game_get_saved_score (self->game));
+      gtk_label_set_text (GTK_LABEL (self->resume_score), text);
+      g_free (text);
+
+      text = g_strdup_printf ("%02d:%02d", seconds / 60, seconds % 60);
+      gtk_label_set_text (GTK_LABEL (self->resume_time), text);
+      g_free (text);
+    }
+}
+
 static void update_statistics (AtomixWindow *self)
 {
   Level *level = atomix_game_get_level (self->game);
@@ -376,44 +442,12 @@ static void update_statistics (AtomixWindow *self)
 
   if (atomix_game_get_state (self->game) == GAME_STATE_NOT_RUNNING || level == NULL)
     {
-      GString *idle = g_string_new (NULL);
-      gint saved_level = atomix_game_get_saved_level (self->game);
-      guint last_score;
-
-      /* instead of empty statistics, tell what can be done */
-      if (atomix_game_get_last_score (self->game, &last_score))
-        {
-          /* Translators: shown in the statistics while no game is played */
-          g_string_append_printf (idle, ngettext ("The last game ended with %u point.",
-                                                  "The last game ended with %u points.",
-                                                  last_score),
-                                  last_score);
-          g_string_append (idle, "\n\n");
-        }
-
-      if (saved_level >= 0)
-        {
-          guint saved_score = atomix_game_get_saved_score (self->game);
-
-          /* Translators: shown in the statistics while no game is played;
-           * %d is a level number, %u a score */
-          g_string_append_printf (idle, ngettext ("A saved game continues at level %d with %u point.",
-                                                  "A saved game continues at level %d with %u points.",
-                                                  saved_score),
-                                  saved_level + 1, saved_score);
-        }
-      else
-        /* Translators: shown in the statistics while no game is played */
-        g_string_append (idle, _("Start a new game, or choose a level to practice."));
-
-      gtk_label_set_text (GTK_LABEL (self->idle_label), idle->str);
-      g_string_free (idle, TRUE);
-
-      gtk_stack_set_visible_child_name (GTK_STACK (self->stats_stack), "idle");
+      update_idle_card (self);
+      gtk_widget_set_visible (self->idle_card, TRUE);
       return;
     }
 
-  gtk_stack_set_visible_child_name (GTK_STACK (self->stats_stack), "game");
+  gtk_widget_set_visible (self->idle_card, FALSE);
 
   text = g_strdup_printf ("%d", atomix_game_get_level_number (self->game));
   gtk_label_set_text (GTK_LABEL (self->level_value), text);
@@ -552,6 +586,9 @@ static void on_split_view_collapsed (AtomixWindow *self)
   gtk_widget_set_halign (self->preview_scale_bin, collapsed ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
   gtk_widget_set_vexpand (self->preview_scale_bin, !collapsed);
   gtk_widget_set_margin_top (self->preview_scale_bin, collapsed ? 0 : 12);
+
+  if (self->game != NULL)
+    update_sidebar (self);
 }
 
 static void on_fullscreened_changed (AtomixWindow *self)
@@ -697,17 +734,23 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, toolbar_view);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, headerbar);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_button);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, continue_button);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_continue_button);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, header_moves);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_bar);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, pause_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_pause_button);
   gtk_widget_class_bind_template_child_full (widget_class, "primary-menu-button", FALSE,
                                              G_STRUCT_OFFSET (AtomixWindow, menu_button));
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_fixed);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_scale_bin);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, paused_label);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, stats_stack);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, idle_card);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, idle_label);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_box);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_level);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_molecule);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_score);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_time);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, level_value);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, molecule_value);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, formula_value);

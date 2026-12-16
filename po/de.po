@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:17+0300\n"
+"POT-Creation-Date: 2026-12-16 22:33+0300\n"
 "PO-Revision-Date: 2019-03-11 13:55+0100\n"
 "Last-Translator: Tim Sabsch <tim@sabsch.com>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
@@ -349,7 +349,7 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: data/ui/window.ui:8 data/ui/window.ui:125 data/ui/window.ui:158
+#: data/ui/window.ui:8 data/ui/window.ui:125 data/ui/window.ui:172
 msgid "Pause/Continue Game"
 msgstr "Spiel unterbrechen/fortsetzen"
 
@@ -361,11 +361,11 @@ msgstr ""
 msgid "Reset Level"
 msgstr "Spielstufe zurücksetzen"
 
-#: data/ui/window.ui:22 data/ui/window.ui:111 data/ui/window.ui:151
+#: data/ui/window.ui:22 data/ui/window.ui:111 data/ui/window.ui:165
 msgid "Undo Move"
 msgstr "Zug zurücknehmen"
 
-#: data/ui/window.ui:26 data/ui/window.ui:118 data/ui/window.ui:165
+#: data/ui/window.ui:26 data/ui/window.ui:118 data/ui/window.ui:179
 msgid "Redo Move"
 msgstr ""
 
@@ -409,45 +409,50 @@ msgstr ""
 msgid "About Sancar"
 msgstr "Info zu Sancar"
 
-#: data/ui/window.ui:94 src/atomix-window.c:354
+#: data/ui/window.ui:94 src/atomix-window.c:366
 msgid "New Game"
 msgstr "Neues Spiel"
 
-#: data/ui/window.ui:100
-msgid "Continue"
-msgstr ""
-
-#: data/ui/window.ui:134
+#: data/ui/window.ui:138
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.ui:197
-msgid "Paused"
-msgstr ""
-
-#: data/ui/window.ui:216
+#: data/ui/window.ui:155 data/ui/window.ui:387
 msgid "Statistics"
 msgstr "Statistik"
 
-#: data/ui/window.ui:252
+#: data/ui/window.ui:218
+msgid "Paused"
+msgstr ""
+
+#: data/ui/window.ui:253
+#, fuzzy
+msgid "Saved Game"
+msgstr "Spiel beenden"
+
+#: data/ui/window.ui:267 data/ui/window.ui:401
 msgid "Level:"
 msgstr "Spielstufe:"
 
-#: data/ui/window.ui:265
+#: data/ui/window.ui:289 data/ui/window.ui:414
 msgid "Molecule:"
 msgstr "Molekül:"
 
-#: data/ui/window.ui:278
-msgid "Formula:"
-msgstr "Formel:"
-
-#: data/ui/window.ui:291
+#: data/ui/window.ui:313 data/ui/window.ui:440
 msgid "Score:"
 msgstr "Punktzahl:"
 
-#: data/ui/window.ui:304
+#: data/ui/window.ui:335 data/ui/window.ui:453
 msgid "Time:"
 msgstr "Zeit:"
+
+#: data/ui/window.ui:358
+msgid "Continue"
+msgstr ""
+
+#: data/ui/window.ui:427
+msgid "Formula:"
+msgstr "Formel:"
 
 #: src/atomix-application.c:271
 msgid ""
@@ -464,89 +469,73 @@ msgstr ""
 "Mario Blättermann <mario.blaettermann@gmail.com>\n"
 "Tim Sabsch <tim@sabsch.com>"
 
-#: src/atomix-window.c:211
+#: src/atomix-window.c:223
 msgid "Select Level"
 msgstr ""
 
-#: src/atomix-window.c:253
+#: src/atomix-window.c:265
 msgid "Best time"
 msgstr ""
 
-#: src/atomix-window.c:259
+#: src/atomix-window.c:271
 msgid "Finished"
 msgstr ""
 
-#: src/atomix-window.c:265
+#: src/atomix-window.c:277
 msgid "Being played"
 msgstr ""
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:277
+#: src/atomix-window.c:289
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atomix-window.c:282
+#: src/atomix-window.c:294
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
 msgstr ""
 
-#: src/atomix-window.c:286
+#: src/atomix-window.c:298
 msgid "A level chosen here is played for practice and earns no points."
 msgstr ""
 
-#. Translators: tooltip of the Continue button: %d is the level
-#. * number the saved game continues at
-#: src/atomix-window.c:347
-#, c-format
-msgid "Continue the saved game at level %d"
-msgstr ""
-
-#: src/atomix-window.c:354
+#: src/atomix-window.c:366
 msgid "End Game"
 msgstr "Spiel beenden"
 
-#. Translators: shown in the statistics while no game is played
-#: src/atomix-window.c:380
+#. Translators: shown while no game is played
+#: src/atomix-window.c:401
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: shown in the statistics while no game is played;
-#. * %d is a level number, %u a score
-#: src/atomix-window.c:393
-#, c-format
-msgid "A saved game continues at level %d with %u point."
-msgid_plural "A saved game continues at level %d with %u points."
-msgstr[0] ""
-msgstr[1] ""
-
-#. Translators: shown in the statistics while no game is played
-#: src/atomix-window.c:400
+#. Translators: shown while no game is played
+#: src/atomix-window.c:407
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:421
+#: src/atomix-window.c:462
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:460
+#: src/atomix-window.c:501
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:464
+#: src/atomix-window.c:505
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -555,30 +544,30 @@ msgstr[1] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:472
+#: src/atomix-window.c:513
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:488
+#: src/atomix-window.c:529
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr ""
 "Glückwunsch! Sie haben erfolgreich alle Sancar-Spielstufen abgeschlossen."
 
-#: src/atomix-window.c:489
+#: src/atomix-window.c:530
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:491
+#: src/atomix-window.c:532
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:508
+#: src/atomix-window.c:549
 msgid "No hint found for this position"
 msgstr ""
 
-#: src/atomix-window.c:514
+#: src/atomix-window.c:555
 msgid "Time is up: this level earns no points"
 msgstr ""
 
