@@ -17,7 +17,6 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-
 #include "config.h"
 
 #include "level-manager.h"
@@ -314,23 +313,6 @@ gint level_manager_get_level_index (LevelManager *lm, Level *level)
     return -1;
 
   return g_list_position (lm->level_seq, result);
-}
-
-static void add_level_to_list (gchar *key, gpointer value, GList **list)
-{
-  *list =
-    g_list_insert_sorted (*list, key, (GCompareFunc) g_ascii_strcasecmp);
-}
-
-GList *level_manager_get_available_levels (LevelManager *lm)
-{
-  GList *list = NULL;
-
-  g_return_val_if_fail (IS_LEVEL_MANAGER (lm), NULL);
-
-  g_hash_table_foreach (lm->levels, (GHFunc) add_level_to_list, &list);
-
-  return list;
 }
 
 /*=================================================================

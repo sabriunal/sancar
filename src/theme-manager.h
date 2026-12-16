@@ -31,15 +31,11 @@ G_DECLARE_FINAL_TYPE (ThemeManager, theme_manager, ATOMIX, THEME_MANAGER, GObjec
 #define THEME_MANAGER(o) ATOMIX_THEME_MANAGER (o)
 #define IS_THEME_MANAGER(o) ATOMIX_IS_THEME_MANAGER (o)
 
-
-
 ThemeManager *theme_manager_new (void);
 
 void theme_manager_init_themes (ThemeManager * tm);
 
 Theme *theme_manager_get_theme (ThemeManager * tm, const gchar * theme_name);
-
-GList *theme_manager_get_available_themes (ThemeManager * tm);
 
 G_END_DECLS
 

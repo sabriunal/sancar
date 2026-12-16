@@ -28,7 +28,6 @@
  * that they stay sharp when the board is shown scaled up. */
 #define THEME_RENDER_SCALE 4
 
-
 G_BEGIN_DECLS
 
 #define THEME_TYPE (ATOMIX_TYPE_THEME)
@@ -37,15 +36,11 @@ G_DECLARE_FINAL_TYPE (Theme, theme, ATOMIX, THEME, GObject)
 #define THEME(o) ATOMIX_THEME (o)
 #define IS_THEME(o) ATOMIX_IS_THEME (o)
 
-
-
 /* This class can't be directyl instantiated. Use
  * ThemeManager to get an Theme object.
  */
 
 GdkTexture *theme_get_tile_texture (Theme * theme, Tile * tile);
-
-GdkRGBA *theme_get_background_color (Theme * theme);
 
 GdkTexture *theme_get_selector_texture (Theme * theme);
 

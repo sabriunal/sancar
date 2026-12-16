@@ -399,11 +399,6 @@ void theme_get_tile_size (Theme *theme, gint *width, gint *height)
   *height = theme->tile_height;
 }
 
-GdkRGBA *theme_get_background_color (Theme *theme)
-{
-  return &(theme->bg_color);
-}
-
 GQuark theme_add_image (Theme *theme, const gchar *src, gint alpha)
 {
   ThemeImage *ti;

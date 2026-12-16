@@ -133,15 +133,6 @@ static void clock_init (Clock *clock)
   gtk_widget_set_parent (clock->label, GTK_WIDGET (clock));
 }
 
-GtkWidget *clock_new (void)
-{
-  Clock *clock = g_object_new (TYPE_CLOCK, NULL);
-
-  clock_gen_str (clock);
-
-  return GTK_WIDGET (clock);
-}
-
 void clock_reset (Clock *clock)
 {
   g_return_if_fail (clock != NULL);

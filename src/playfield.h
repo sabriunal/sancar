@@ -34,18 +34,11 @@ G_DECLARE_FINAL_TYPE (PlayField, playfield, ATOMIX, PLAYFIELD, GObject)
 #define IS_PLAYFIELD(o) ATOMIX_IS_PLAYFIELD (o)
 #define PLAYFIELD_GET_CLASS(o)(G_TYPE_INSTANCE_GET_CLASS ((o), PLAYFIELD_TYPE, PlayFieldClass))
 
-
-
-
 PlayField *playfield_new (void);
 
 guint playfield_get_n_rows (PlayField * pf);
 
 guint playfield_get_n_cols (PlayField * pf);
-
-void playfield_add_row (PlayField * pf);
-
-void playfield_add_column (PlayField * pf);
 
 Tile *playfield_get_tile (PlayField * pf, guint row, guint col);
 
@@ -57,14 +50,10 @@ PlayField *playfield_strip (PlayField * pf);
 
 PlayField *playfield_copy (PlayField * pf);
 
-Tile *playfield_clear_tile (PlayField * pf, guint row, guint col);
-
 void playfield_swap_tiles (PlayField * pf, guint src_row, guint src_col,
 			   guint dest_row, guint dest_col);
 
 void playfield_print (PlayField * pf);
-
-void playfield_clear (PlayField * pf);
 
 PlayField *playfield_generate_environment (PlayField * pf, Theme * theme);
 

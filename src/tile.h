@@ -51,8 +51,6 @@ typedef enum
   TILE_SUB_UNDERLAY
 } TileSubType;
 
-
-
 Tile *tile_new (TileType type);
 
 Tile *tile_copy (Tile * tile);
@@ -65,13 +63,7 @@ TileType tile_get_tile_type (Tile * tile);
 
 void tile_add_sub_id (Tile * tile, GQuark id, TileSubType sub_type);
 
-void tile_remove_sub_id (Tile * tile, guint id, TileSubType sub_type);
-
-void tile_remove_all_sub_ids (Tile * tile, TileSubType sub_type);
-
 void tile_set_base_id (Tile * tile, GQuark id);
-
-void tile_set_tile_type (Tile * tile, TileType type);
 
 void tile_print (Tile * tile);
 

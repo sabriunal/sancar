@@ -30,16 +30,12 @@ G_DECLARE_FINAL_TYPE (LevelManager, level_manager, ATOMIX, LEVEL_MANAGER, GObjec
 #define LEVEL_MANAGER(o) ATOMIX_LEVEL_MANAGER (o)
 #define IS_LEVEL_MANAGER(o) ATOMIX_IS_LEVEL_MANAGER (o)
 
-
-
 LevelManager *level_manager_new (void);
 
 void level_manager_init_levels (LevelManager * lm);
 
 Level *level_manager_get_next_level (LevelManager * lm,
 				     Level * current_level);
-
-GList *level_manager_get_available_levels (LevelManager * lm);
 
 gboolean level_manager_is_last_level (LevelManager * lm, Level * level);
 

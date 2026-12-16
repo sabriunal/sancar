@@ -17,7 +17,6 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-
 #ifndef _ATOMIX_BOARD_GTK_H_
 #define _ATOMIX_BOARD_GTK_H_
 
@@ -42,8 +41,6 @@ void atomix_board_init_level (AtomixBoard * board, PlayField * env,
                               PlayField * sce, Goal * goal);
 
 void atomix_board_clear (AtomixBoard * board);
-
-void atomix_board_print (AtomixBoard * board);
 
 void atomix_board_hide (AtomixBoard * board);
 

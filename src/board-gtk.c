@@ -367,7 +367,6 @@ static void render (AtomixBoard *board)
   }
 }
 
-
 void atomix_board_init_level (AtomixBoard *board, PlayField *base_env,
                               PlayField *sce, Goal *goal)
 {
@@ -427,14 +426,6 @@ void atomix_board_clear (AtomixBoard *board)
   g_clear_object (&board->shadow);
 
   board_selector_hide (board);
-}
-
-void atomix_board_print (AtomixBoard *board)
-{
-  g_return_if_fail (ATOMIX_IS_BOARD (board));
-
-  g_print ("Board:\n");
-  playfield_print (board->env);
 }
 
 void atomix_board_hide (AtomixBoard *board)

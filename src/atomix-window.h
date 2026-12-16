@@ -30,8 +30,6 @@ G_DECLARE_FINAL_TYPE (AtomixWindow, atomix_window, ATOMIX, WINDOW, AdwApplicatio
 
 AtomixWindow *atomix_window_new (AtomixApplication * application);
 
-AtomixGame *atomix_window_get_game (AtomixWindow * window);
-
 void atomix_window_set_theme (AtomixWindow * window, Theme * theme);
 
 G_END_DECLS

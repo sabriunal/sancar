@@ -27,7 +27,6 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (Clock, clock, ATOMIX, CLOCK, GtkWidget)
 #define CLOCK(obj) ATOMIX_CLOCK (obj)
 
-GtkWidget *clock_new (void);
 void clock_reset (Clock *);
 void clock_start (Clock *);
 void clock_resume (Clock *);

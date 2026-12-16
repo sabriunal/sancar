@@ -50,8 +50,6 @@ AtomixGame *atomix_game_new (LevelManager * lm, Theme * theme, GSettings * setti
 
 void atomix_game_set_theme (AtomixGame * game, Theme * theme);
 
-AtomixBoard *atomix_game_get_board (AtomixGame * game);
-
 GameState atomix_game_get_state (AtomixGame * game);
 
 gboolean atomix_game_is_practice (AtomixGame * game);
@@ -94,10 +92,7 @@ void atomix_game_redo (AtomixGame * game);
 
 void atomix_game_restart_level (AtomixGame * game);
 
-void atomix_game_finish_level (AtomixGame * game);
-
 void atomix_game_save (AtomixGame * game);
-
 
 G_END_DECLS
 

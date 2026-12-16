@@ -575,14 +575,6 @@ void atomix_game_restart_level (AtomixGame *self)
   handle_action (self, GAME_ACTION_RESTART);
 }
 
-/* finishes the level being played, as if its molecule had been built */
-void atomix_game_finish_level (AtomixGame *self)
-{
-  g_return_if_fail (ATOMIX_IS_GAME (self));
-
-  handle_action (self, GAME_ACTION_FINISHED);
-}
-
 /* ===============================================================
 
              Board and clock events
@@ -635,13 +627,6 @@ void atomix_game_set_theme (AtomixGame *self, Theme *theme)
 
   atomix_board_set_theme (self->board, theme);
   goal_view_set_theme (self->goal_view, theme);
-}
-
-AtomixBoard *atomix_game_get_board (AtomixGame *self)
-{
-  g_return_val_if_fail (ATOMIX_IS_GAME (self), NULL);
-
-  return self->board;
 }
 
 GameState atomix_game_get_state (AtomixGame *self)

@@ -32,7 +32,6 @@
 
 static void search_themes_in_dir (ThemeManager *tm, GFile *dir);
 static void add_theme (ThemeManager *tm, gchar *themename, const gchar *dir_uri);
-static void add_theme_to_list (gchar *key, gpointer value, GList **list);
 static Theme *load_theme (const gchar *theme_dir);
 static gchar *lookup_theme_name (const gchar *theme_dir);
 
@@ -245,23 +244,6 @@ static void add_theme (ThemeManager *tm, gchar *themename, const gchar *dir_uri)
   /* don't add a theme twice */
   if (g_hash_table_lookup (tm->themes, themename) == NULL)
     g_hash_table_insert (tm->themes, g_strdup (themename), g_strdup (dir_uri));
-}
-
-GList *theme_manager_get_available_themes (ThemeManager *tm)
-{
-  GList *list = NULL;
-
-  g_return_val_if_fail (IS_THEME_MANAGER (tm), NULL);
-
-  g_hash_table_foreach (tm->themes, (GHFunc) add_theme_to_list, &list);
-
-  return list;
-}
-
-static void add_theme_to_list (gchar *key, gpointer value, GList **list)
-{
-  *list =
-    g_list_insert_sorted (*list, key, (GCompareFunc) g_ascii_strcasecmp);
 }
 
 /* =======================================================================

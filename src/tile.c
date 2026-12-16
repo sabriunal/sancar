@@ -136,28 +136,6 @@ void tile_add_sub_id (Tile *tile, guint id, TileSubType sub_type)
 			   GQUARK_TO_POINTER (id), list_compare_func);
 }
 
-void tile_remove_sub_id (Tile *tile, guint id, TileSubType sub_type)
-{
-  GSList *result;
-
-  g_return_if_fail (IS_TILE (tile));
-
-  result = g_slist_find (tile->sub_id_list[sub_type],
-			 GQUARK_TO_POINTER (id));
-
-  if (result != NULL)
-    tile->sub_id_list[sub_type] =
-      g_slist_delete_link (tile->sub_id_list[sub_type], result);
-}
-
-void tile_remove_all_sub_ids (Tile *tile, TileSubType sub_type)
-{
-  g_return_if_fail (IS_TILE (tile));
-
-  g_slist_free (tile->sub_id_list[sub_type]);
-  tile->sub_id_list[sub_type] = NULL;
-}
-
 void tile_set_base_id (Tile *tile, GQuark id)
 {
   g_return_if_fail (IS_TILE (tile));
@@ -197,13 +175,6 @@ gboolean tile_is_equal (Tile *tile, Tile *comp)
     }
 
   return TRUE;
-}
-
-void tile_set_tile_type (Tile *tile, TileType type)
-{
-  g_return_if_fail (IS_TILE (tile));
-
-  tile->type = type;
 }
 
 void tile_print (Tile *tile)

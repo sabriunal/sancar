@@ -671,13 +671,6 @@ void atomix_window_set_theme (AtomixWindow *self, Theme *theme)
     atomix_game_set_theme (self->game, theme);
 }
 
-AtomixGame *atomix_window_get_game (AtomixWindow *self)
-{
-  g_return_val_if_fail (ATOMIX_IS_WINDOW (self), NULL);
-
-  return self->game;
-}
-
 static void atomix_window_dispose (GObject *object)
 {
   AtomixWindow *self = ATOMIX_WINDOW (object);
