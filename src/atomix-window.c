@@ -424,10 +424,22 @@ static void update_statistics (AtomixWindow *self)
     }
 }
 
+/* In fullscreen the header bar hides while a level is played, and shows
+ * when the pointer reaches the top of the screen. While no game is
+ * played it stays, with the buttons to start one. */
+static gboolean header_may_hide (AtomixWindow *self)
+{
+  return gtk_window_is_fullscreen (GTK_WINDOW (self)) && self->game != NULL &&
+         atomix_game_get_state (self->game) != GAME_STATE_NOT_RUNNING;
+}
+
 static void on_game_changed (AtomixGame *game, AtomixWindow *self)
 {
   update_actions (self);
   update_statistics (self);
+
+  if (!header_may_hide (self))
+    adw_toolbar_view_set_reveal_top_bars (self->toolbar_view, TRUE);
 }
 
 /* tells the player how the level went, while the next one starts */
@@ -520,7 +532,7 @@ static void on_fullscreened_changed (AtomixWindow *self)
   /* over the content, the header bar needs a background of its own */
   adw_toolbar_view_set_top_bar_style (self->toolbar_view,
                                       fullscreened ? ADW_TOOLBAR_RAISED : ADW_TOOLBAR_FLAT);
-  adw_toolbar_view_set_reveal_top_bars (self->toolbar_view, !fullscreened);
+  adw_toolbar_view_set_reveal_top_bars (self->toolbar_view, !header_may_hide (self));
 }
 
 static void on_pointer_motion (GtkEventControllerMotion *controller,
@@ -528,7 +540,7 @@ static void on_pointer_motion (GtkEventControllerMotion *controller,
 {
   gboolean revealed;
 
-  if (!gtk_window_is_fullscreen (GTK_WINDOW (self)))
+  if (!header_may_hide (self))
     return;
 
   revealed = adw_toolbar_view_get_reveal_top_bars (self->toolbar_view);
