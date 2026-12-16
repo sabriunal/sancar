@@ -73,6 +73,7 @@ struct _AtomixBoard
   GObject parent_instance;
 
   GtkFixed *canvas;
+  GtkOverlay *overlay;          /* over the canvas, for the logo */
   Theme *theme;
   PlayField *env;               /* the walls and the floor */
   PlayField *sce;               /* the atoms, and the walls they stop at */

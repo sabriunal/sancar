@@ -224,6 +224,7 @@ static void atomix_play_area_init (AtomixPlayArea *self)
 }
 
 AtomixPlayArea *atomix_play_area_new (Theme *theme, GtkFixed *board_canvas,
+                                      GtkOverlay *board_overlay,
                                       GtkFixed *goal_fixed, Clock *clock)
 {
   AtomixPlayArea *self;
@@ -235,7 +236,7 @@ AtomixPlayArea *atomix_play_area_new (Theme *theme, GtkFixed *board_canvas,
   self = g_object_new (ATOMIX_TYPE_PLAY_AREA, NULL);
   self->clock = g_object_ref (clock);
 
-  self->board = atomix_board_new (theme, board_canvas);
+  self->board = atomix_board_new (theme, board_canvas, board_overlay);
   g_signal_connect_object (self->board, "moves-changed", G_CALLBACK (on_moves_changed), self, 0);
   g_signal_connect_object (self->board, "molecule-built", G_CALLBACK (on_molecule_built), self, 0);
   g_signal_connect_object (self->board, "level-finished", G_CALLBACK (on_level_finished), self, 0);

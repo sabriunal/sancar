@@ -31,6 +31,7 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (AtomixPlayArea, atomix_play_area, ATOMIX, PLAY_AREA, GObject)
 
 AtomixPlayArea *atomix_play_area_new (Theme * theme, GtkFixed * board_canvas,
+                                      GtkOverlay * board_overlay,
                                       GtkFixed * goal_fixed, Clock * clock);
 
 void atomix_play_area_set_theme (AtomixPlayArea * area, Theme * theme);

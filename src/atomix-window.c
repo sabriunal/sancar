@@ -50,6 +50,7 @@ struct _AtomixWindow
   GtkWidget *menu_button;
   AdwToastOverlay *toast_overlay;
   GtkWidget *game_fixed;
+  GtkWidget *game_overlay;
   GtkWidget *game_scale_bin;
   GtkWidget *paused_label;
   GtkWidget *idle_card;
@@ -611,6 +612,7 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
                                              G_STRUCT_OFFSET (AtomixWindow, menu_button));
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_fixed);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_overlay);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_scale_bin);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, paused_label);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, idle_card);
@@ -663,6 +665,7 @@ static void setup_game (AtomixWindow *self, AtomixApplication *app)
 
   self->play_area = atomix_play_area_new (atomix_application_get_theme (app),
                                           GTK_FIXED (self->game_fixed),
+                                          GTK_OVERLAY (self->game_overlay),
                                           GTK_FIXED (self->preview_fixed),
                                           CLOCK (self->clock));
   self->game = atomix_game_new (atomix_application_get_level_manager (app), self->settings,

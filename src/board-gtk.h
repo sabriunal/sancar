@@ -31,7 +31,9 @@ G_BEGIN_DECLS
 #define ATOMIX_TYPE_BOARD (atomix_board_get_type ())
 G_DECLARE_FINAL_TYPE (AtomixBoard, atomix_board, ATOMIX, BOARD, GObject)
 
-AtomixBoard *atomix_board_new (Theme * theme, GtkFixed * canvas);
+/* The atoms are put on the canvas, and the logo on the overlay, which
+ * has the canvas as its child. */
+AtomixBoard *atomix_board_new (Theme * theme, GtkFixed * canvas, GtkOverlay * overlay);
 
 void atomix_board_set_theme (AtomixBoard * board, Theme * theme);
 

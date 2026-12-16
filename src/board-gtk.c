@@ -182,10 +182,9 @@ static void create_logo (AtomixBoard *board)
   gtk_widget_set_vexpand (logo_image, TRUE);
   gtk_box_append (GTK_BOX (board->logo), logo_image);
 
-  /* the board's parent is an overlay: showing the logo on top of the board
-   * must not change the size of the board */
-  gtk_overlay_add_overlay (GTK_OVERLAY (gtk_widget_get_parent (GTK_WIDGET (board->canvas))),
-                           board->logo);
+  /* on the overlay, showing the logo on top of the board does not change
+   * the size of the board */
+  gtk_overlay_add_overlay (board->overlay, board->logo);
 }
 
 static void create_background_floor (AtomixBoard *board)
@@ -616,6 +615,12 @@ static void atomix_board_dispose (GObject *object)
   g_clear_object (&board->shadow);
   g_clear_object (&board->goal);
   g_clear_object (&board->theme);
+  if (board->logo != NULL)
+    {
+      gtk_overlay_remove_overlay (board->overlay, board->logo);
+      board->logo = NULL;
+    }
+  g_clear_object (&board->overlay);
   g_clear_object (&board->canvas);
 
   G_OBJECT_CLASS (atomix_board_parent_class)->dispose (object);
@@ -664,16 +669,19 @@ static void atomix_board_init (AtomixBoard *board)
 
 /* Creates the board, which shows the levels on the canvas, a GtkFixed
  * inside a GtkOverlay. */
-AtomixBoard *atomix_board_new (Theme *theme, GtkFixed *canvas)
+AtomixBoard *atomix_board_new (Theme *theme, GtkFixed *canvas, GtkOverlay *overlay)
 {
   AtomixBoard *board;
 
   g_return_val_if_fail (IS_THEME (theme), NULL);
   g_return_val_if_fail (GTK_IS_FIXED (canvas), NULL);
+  g_return_val_if_fail (GTK_IS_OVERLAY (overlay), NULL);
+  g_return_val_if_fail (gtk_overlay_get_child (overlay) == GTK_WIDGET (canvas), NULL);
 
   board = g_object_new (ATOMIX_TYPE_BOARD, NULL);
   board->theme = g_object_ref (theme);
   board->canvas = g_object_ref (canvas);
+  board->overlay = g_object_ref (overlay);
 
   create_background_floor (board);
   create_logo (board);

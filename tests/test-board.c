@@ -31,6 +31,7 @@ static ThemeManager *tm;
 typedef struct
 {
   GtkWidget *window;
+  GtkOverlay *overlay;
   GtkFixed *canvas;
   AtomixBoard *board;
   Level *level;
@@ -92,16 +93,17 @@ static void fixture_set_up (Fixture *f, gconstpointer data)
   g_autoptr (Theme) theme = NULL;
   GtkWidget *overlay = gtk_overlay_new ();
 
-  /* as in the window: the logo is an overlay of the canvas */
+  /* as in the window: the logo is shown on an overlay over the canvas */
   f->window = gtk_window_new ();
   f->canvas = GTK_FIXED (gtk_fixed_new ());
   gtk_overlay_set_child (GTK_OVERLAY (overlay), GTK_WIDGET (f->canvas));
   gtk_window_set_child (GTK_WINDOW (f->window), overlay);
+  f->overlay = GTK_OVERLAY (overlay);
   gtk_window_set_default_size (GTK_WINDOW (f->window), 800, 800);
   gtk_window_present (GTK_WINDOW (f->window));
 
   theme = theme_manager_get_theme (tm, "default");
-  f->board = atomix_board_new (theme, f->canvas);
+  f->board = atomix_board_new (theme, f->canvas, GTK_OVERLAY (overlay));
   g_signal_connect (f->board, "moves-changed", G_CALLBACK (on_moves_changed), f);
   g_signal_connect (f->board, "molecule-built", G_CALLBACK (on_molecule_built), f);
   g_signal_connect (f->board, "level-finished", G_CALLBACK (on_level_finished), f);
@@ -116,7 +118,9 @@ static void fixture_set_up (Fixture *f, gconstpointer data)
 
 static void fixture_tear_down (Fixture *f, gconstpointer data)
 {
-  atomix_board_clear (f->board);
+  /* a test may have let the board go already */
+  if (f->board != NULL)
+    atomix_board_clear (f->board);
   g_clear_object (&f->board);
   g_clear_object (&f->goal);
   g_clear_object (&f->sce);
@@ -422,6 +426,34 @@ static void test_not_playable (Fixture *f, gconstpointer data)
   g_assert_cmpuint (f->n_moves_changed, ==, 0);
 }
 
+/* the logo is on the overlay while there is a board */
+static void test_logo_on_overlay (Fixture *f, gconstpointer data)
+{
+  g_assert_true (gtk_widget_get_parent (f->board->logo) == GTK_WIDGET (f->overlay));
+
+  atomix_board_clear (f->board);
+  g_clear_object (&f->board);
+  g_assert_true (gtk_widget_get_first_child (GTK_WIDGET (f->overlay)) == GTK_WIDGET (f->canvas));
+  g_assert_true (gtk_widget_get_last_child (GTK_WIDGET (f->overlay)) == GTK_WIDGET (f->canvas));
+}
+
+/* a canvas that is not the child of the overlay is refused */
+static void test_canvas_outside_overlay (void)
+{
+  g_autoptr (Theme) theme = theme_manager_get_theme (tm, "default");
+  GtkWidget *overlay = g_object_ref_sink (gtk_overlay_new ());
+  GtkWidget *canvas = g_object_ref_sink (gtk_fixed_new ());
+  AtomixBoard *board;
+
+  g_test_expect_message (NULL, G_LOG_LEVEL_CRITICAL, "*gtk_overlay_get_child*");
+  board = atomix_board_new (theme, GTK_FIXED (canvas), GTK_OVERLAY (overlay));
+  g_test_assert_expected_messages ();
+  g_assert_null (board);
+
+  g_object_unref (canvas);
+  g_object_unref (overlay);
+}
+
 int main (int argc, char *argv[])
 {
   int result;
@@ -447,6 +479,8 @@ int main (int argc, char *argv[])
   ADD ("/board/restore-impossible", test_restore_impossible);
   ADD ("/board/molecule-built", test_molecule_built);
   ADD ("/board/not-playable", test_not_playable);
+  ADD ("/board/logo-on-overlay", test_logo_on_overlay);
+  g_test_add_func ("/board/canvas-outside-overlay", test_canvas_outside_overlay);
 
   result = g_test_run ();
   g_object_unref (tm);
