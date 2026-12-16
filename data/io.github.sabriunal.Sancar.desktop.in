@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=Atomix
+Name=Sancar
 GenericName=Molecule puzzle game
 Comment=A puzzle game about atoms and molecules
-Exec=claude-atomix
+Exec=sancar
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
-Icon=io.github.sabriunal.claude-atomix
+Icon=io.github.sabriunal.Sancar
 Terminal=false
 Type=Application
 Categories=GNOME;GTK;Game;LogicGame;

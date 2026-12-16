@@ -248,7 +248,7 @@ static void about_cb (GSimpleAction *action, GVariant *variant, gpointer data)
 
   AdwDialog *about = adw_about_dialog_new ();
 
-  adw_about_dialog_set_application_name (ADW_ABOUT_DIALOG (about), _("Atomix"));
+  adw_about_dialog_set_application_name (ADW_ABOUT_DIALOG (about), _("Sancar"));
   adw_about_dialog_set_application_icon (ADW_ABOUT_DIALOG (about), APP_ID);
   adw_about_dialog_set_developer_name (ADW_ABOUT_DIALOG (about), "Sabri Ünal");
   adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about), VERSION);
@@ -352,7 +352,7 @@ static void atomix_application_activate (GApplication *application)
       g_clear_object (&app->high_scores);
       g_clear_object (&app->current_category);
       app->current_category = games_scores_category_new ("atomix", "");
-      app->high_scores = games_scores_context_new ("claude-atomix", "Best scores",
+      app->high_scores = games_scores_context_new ("sancar", "Best scores",
                                                    GTK_WINDOW (app->mainwin),
                                                    get_scores_category, app,
                                                    GAMES_SCORES_STYLE_POINTS_GREATER_IS_BETTER,

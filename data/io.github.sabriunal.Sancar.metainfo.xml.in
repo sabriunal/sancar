@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2015 Robert Roth -->
 <component type="desktop-application">
-  <id>io.github.sabriunal.claude-atomix</id>
+  <id>io.github.sabriunal.Sancar</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
-  <name>Atomix</name>
+  <name>Sancar</name>
   <summary>Build molecules out of single atoms</summary>
   <description>
     <p>
-      Atomix is a puzzle game where your goal is to assemble molecules from
+      Sancar is a puzzle game where your goal is to assemble molecules from
       compound atoms by moving them on the playfield.
       However, atoms don’t just move wherever you want to move them to, they
       slide until they hit either a wall or another atom.
@@ -27,14 +27,14 @@
       <caption>Building a molecule of methanol</caption>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">io.github.sabriunal.claude-atomix.desktop</launchable>
+  <launchable type="desktop-id">io.github.sabriunal.Sancar.desktop</launchable>
   <developer id="io.github.sabriunal">
     <name translate="no">Sabri Ünal</name>
   </developer>
   <url type="homepage">https://github.com/sabriunal/claude-atomix</url>
   <url type="bugtracker">https://github.com/sabriunal/claude-atomix/issues</url>
   <url type="vcs-browser">https://github.com/sabriunal/claude-atomix</url>
-  <translation type="gettext">claude-atomix</translation>
+  <translation type="gettext">sancar</translation>
   <branding>
     <color type="primary" scheme_preference="light">#c0bfbc</color>
     <color type="primary" scheme_preference="dark">#3d3846</color>

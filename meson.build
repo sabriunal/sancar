@@ -1,4 +1,4 @@
-project('claude-atomix', ['c'],
+project('sancar', ['c'],
   version: '49.0',
   meson_version: '>= 1.1',
   license: 'GPL-2.0-or-later',
@@ -7,8 +7,8 @@ project('claude-atomix', ['c'],
 gnome = import('gnome')
 i18n = import('i18n')
 
-app_id = 'io.github.sabriunal.claude-atomix'
-resource_path = '/io/github/sabriunal/claude-atomix'
+app_id = 'io.github.sabriunal.Sancar'
+resource_path = '/io/github/sabriunal/Sancar'
 
 localedir = get_option('prefix') / get_option('localedir')
 datadir = get_option('prefix') / get_option('datadir')

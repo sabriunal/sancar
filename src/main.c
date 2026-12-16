@@ -31,7 +31,7 @@ int main (int argc, char *argv[])
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  g_set_application_name (_("Atomix"));
+  g_set_application_name (_("Sancar"));
 
   app = atomix_application_new ();
 

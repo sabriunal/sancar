@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="claude-atomix">
+<interface domain="sancar">
   <requires lib="libadwaita" version="1.8"/>
   <object class="AdwShortcutsDialog" id="shortcuts_dialog">
     <child>

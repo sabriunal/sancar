@@ -1,8 +1,8 @@
 49.0 - December 16, 2026
 ========================
 
-Unofficial GTK 4 port, with a new application ID
-(io.github.sabriunal.claude-atomix).
+Unofficial GTK 4 port, renamed Sancar, with a new application ID
+(io.github.sabriunal.Sancar).
 
 Playing
 - Port to GTK 4 and libadwaita (header bar with New Game/End Game, undo,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<interface domain="claude-atomix">
+<interface domain="sancar">
   <requires lib="gtk" version="4.0"/>
   <requires lib="libadwaita" version="1.8"/>
   <menu id="primary-menu">
@@ -47,13 +47,13 @@
         <attribute name="action">app.shortcuts</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">About Atomix</attribute>
+        <attribute name="label" translatable="yes">About Sancar</attribute>
         <attribute name="action">app.GameAbout</attribute>
       </item>
     </section>
   </menu>
   <template class="AtomixWindow" parent="AdwApplicationWindow">
-    <property name="title" translatable="yes">Atomix</property>
+    <property name="title" translatable="yes">Sancar</property>
     <property name="default-width">1000</property>
     <property name="default-height">760</property>
     <property name="content">

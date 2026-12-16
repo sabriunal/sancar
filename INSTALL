@@ -9,8 +9,8 @@ With Meson
 * run the build using `meson compile -C build` and `meson install -C build`
 * run the tests using `meson test -C build`
 * if a dependency is missing, install it and rerun the build
-* run the application using `build/src/claude-atomix`
+* run the application using `build/src/sancar`
 
 With Flatpak
-* build and install the flatpak using `flatpak run org.flatpak.Builder --install --user --force-clean build-dir io.github.sabriunal.claude-atomix.yaml`
-* run the flatpak application using `flatpak run io.github.sabriunal.claude-atomix`
+* build and install the flatpak using `flatpak run org.flatpak.Builder --install --user --force-clean build-dir io.github.sabriunal.Sancar.yaml`
+* run the flatpak application using `flatpak run io.github.sabriunal.Sancar`

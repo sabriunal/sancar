@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="io.github.sabriunal.claude-atomix" path="/io/github/sabriunal/claude-atomix/">
+  <schema id="io.github.sabriunal.Sancar" path="/io/github/sabriunal/Sancar/">
     <key name="saved-level" type="i">
       <default>-1</default>
       <summary>Level of the saved game</summary>

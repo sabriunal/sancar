@@ -1,4 +1,4 @@
-# Atomix (GTK 4)
+# Sancar (GTK 4)
 
 **WARNING: Do not publish!**
 
@@ -8,11 +8,11 @@
 
 ---
 
-An unofficial GTK 4 and libadwaita port of GNOME Atomix, a puzzle game in
-which you build molecules out of single atoms. Once you push an atom in a
+Sancar is an unofficial GTK 4 and libadwaita port of GNOME Atomix, a
+puzzle game in which you build molecules out of single atoms. Once you push an atom in a
 direction, it keeps moving until it hits a wall or another atom.
 
-Application ID: `io.github.sabriunal.claude-atomix`
+Application ID: `io.github.sabriunal.Sancar`
 
 This port is not affiliated with the GNOME project and is maintained
 separately from the upstream repository.
@@ -56,14 +56,14 @@ right to finish the level.
 | Tab, Shift+Tab | Go to the next or the previous atom |
 | Escape | Release the selected atom, or leave fullscreen |
 | Ctrl+Q | Quit; a scored game is saved |
-| Shift+F1 | About Atomix |
+| Shift+F1 | About Sancar |
 
 ## Building
 
 With Flatpak:
 
-    flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.sabriunal.claude-atomix.yaml
-    flatpak run io.github.sabriunal.claude-atomix
+    flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.sabriunal.Sancar.yaml
+    flatpak run io.github.sabriunal.Sancar
 
 With Meson (requires GTK ≥ 4.18, libadwaita ≥ 1.8,
 librsvg ≥ 2.52, libgee and Vala; libgnome-games-support is bundled as a
@@ -85,7 +85,7 @@ and high contrast variants (`default-dark`, `default-hc` and
 The script also writes `data/themes/themes.gresource.xml`, which builds the
 themes into the application, as the levels are. Levels and themes in
 `~/.atomix/level` and `~/.atomix/themes` are used too, and take the place
-of those of Atomix with the same name.
+of those of Sancar with the same name.
 
 ## Source layout
 

@@ -482,7 +482,7 @@ static void on_all_levels_finished (AtomixGame *game, guint score, AtomixWindow 
   AdwDialog *dialog;
   g_autofree gchar *body = NULL;
 
-  dialog = adw_alert_dialog_new (_("Congratulations! You have finished all Atomix levels."), NULL);
+  dialog = adw_alert_dialog_new (_("Congratulations! You have finished all Sancar levels."), NULL);
   body = g_strdup_printf (_("Your score is %u."), score);
   adw_alert_dialog_set_body (ADW_ALERT_DIALOG (dialog), body);
   adw_alert_dialog_add_response (ADW_ALERT_DIALOG (dialog), "close", _("_Close"));

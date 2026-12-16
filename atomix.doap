@@ -4,7 +4,7 @@
          xmlns:gnome="http://api.gnome.org/doap-extensions#"
          xmlns="http://usefulinc.com/ns/doap#">
 
-  <name xml:lang="en">claude-atomix</name>
+  <name xml:lang="en">sancar</name>
   <shortdesc xml:lang="en">Build molecules out of single atoms</shortdesc>
   <description xml:lang="en">Unofficial GTK 4 and libadwaita port of GNOME Atomix, a puzzle game in which you build molecules out of single atoms</description>
   <homepage rdf:resource="https://github.com/sabriunal/claude-atomix" />
