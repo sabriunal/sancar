@@ -1,0 +1,23 @@
+# Builds the Flatpak and runs the tests on every push and pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  flatpak:
+    name: Flatpak
+    runs-on: ubuntu-latest
+    container:
+      # the image follows the runtime-version of the manifest
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v7
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: io.github.sabriunal.Sancar.yaml
+          bundle: sancar.flatpak
+          cache-key: flatpak-builder-${{ github.sha }}
+          run-tests: true
