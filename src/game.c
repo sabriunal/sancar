@@ -25,7 +25,6 @@
 #include "goal.h"
 #include "goal-view.h"
 #include "level.h"
-#include "solver.h"
 
 struct _AtomixGame
 {
@@ -45,11 +44,6 @@ struct _AtomixGame
   gboolean practice;		/* a game started from a chosen level: not scored */
   gboolean celebrating;		/* the molecule is built, the level ends soon */
   guint last_score;		/* score of the last scored game */
-  GCancellable *hint_search;	/* non-NULL while a hint is searched */
-  GArray *hint_path;		/* the way to the molecule found for a hint */
-  GVariant *hint_moves;		/* the moves made when it was found */
-  guint hints_given;		/* on this level */
-  guint hint_path_limit;	/* the hints a way found allows on it */
   gboolean has_last_score;
 };
 
@@ -62,7 +56,6 @@ enum
   ALL_LEVELS_FINISHED,
   GAME_ENDED,
   TIME_UP,
-  HINT,
   N_SIGNALS
 };
 
@@ -141,8 +134,6 @@ static void setup_level (AtomixGame *self)
   PlayField *sce_pf;
 
   self->celebrating = FALSE;
-  self->hints_given = 0;
-  self->hint_path_limit = G_MAXUINT;
 
   if (self->level == NULL)
     return;
@@ -169,13 +160,8 @@ static void setup_level (AtomixGame *self)
   clock_start (self->clock);
 }
 
-static void forget_hint_path (AtomixGame *self);
-
 static void level_cleanup_view (AtomixGame *self)
 {
-  atomix_game_cancel_hint (self);
-  forget_hint_path (self);
-
   atomix_board_clear (self->board);
   goal_view_clear (self->goal_view);
 
@@ -599,229 +585,6 @@ void atomix_game_finish_level (AtomixGame *self)
 
 /* ===============================================================
 
-             Hints
-
--------------------------------------------------------------- */
-
-/* the player tries a little alone before a hint is given */
-#define MOVES_BEFORE_HINT 5
-
-/* how many moves the player still has to make before a hint is given */
-guint atomix_game_get_moves_before_hint (AtomixGame *self)
-{
-  g_autoptr (GVariant) moves = NULL;
-  gsize n_moves;
-
-  g_return_val_if_fail (ATOMIX_IS_GAME (self), 0);
-
-  moves = g_variant_ref_sink (atomix_board_save_moves (self->board));
-  n_moves = g_variant_n_children (moves);
-
-  return n_moves < MOVES_BEFORE_HINT ? MOVES_BEFORE_HINT - n_moves : 0;
-}
-
-/* Hints are few: more on the later levels, which are harder, but never so
- * many that they build a good part of the molecule. The first way found
- * on a level allows a hint for every fourth of its moves at most: as
- * the way found may be longer than the shortest one, that keeps them
- * well under half of the moves the molecule needs. */
-#define HINTS_ON_FIRST_LEVEL 3
-#define LEVELS_FOR_ONE_MORE_HINT 3
-#define MOVES_FOR_ONE_HINT 4
-
-static guint hint_limit (AtomixGame *self)
-{
-  guint limit = HINTS_ON_FIRST_LEVEL + (MAX (self->level_no, 1) - 1) / LEVELS_FOR_ONE_MORE_HINT;
-
-  return MIN (limit, self->hint_path_limit);
-}
-
-/* how many hints are left on this level */
-guint atomix_game_get_hints_left (AtomixGame *self)
-{
-  guint limit;
-
-  g_return_val_if_fail (ATOMIX_IS_GAME (self), 0);
-
-  limit = hint_limit (self);
-  return self->hints_given < limit ? limit - self->hints_given : 0;
-}
-
-/* hints are for practice: a scored game is played without them */
-gboolean atomix_game_can_hint (AtomixGame *self)
-{
-  g_return_val_if_fail (ATOMIX_IS_GAME (self), FALSE);
-
-  return self->practice && !self->celebrating && self->hint_search == NULL &&
-         (self->state == GAME_STATE_RUNNING || self->state == GAME_STATE_RUNNING_UNMOVED);
-}
-
-static void forget_hint_path (AtomixGame *self)
-{
-  g_clear_pointer (&self->hint_path, g_array_unref);
-  g_clear_pointer (&self->hint_moves, g_variant_unref);
-}
-
-/* whether the board's move went from one cell in the direction */
-static gboolean is_move (guint src_row, guint src_col, guint dest_row, guint dest_col,
-                         const SolverMove *move)
-{
-  if (src_row != move->row || src_col != move->col)
-    return FALSE;
-
-  switch (move->direction)
-    {
-    case SOLVER_UP:
-      return dest_col == src_col && dest_row < src_row;
-    case SOLVER_DOWN:
-      return dest_col == src_col && dest_row > src_row;
-    case SOLVER_LEFT:
-      return dest_row == src_row && dest_col < src_col;
-    case SOLVER_RIGHT:
-      return dest_row == src_row && dest_col > src_col;
-    default:
-      return FALSE;
-    }
-}
-
-/* The next move of the way found for an earlier hint, while the player
- * has followed it: the moves made since are the first moves of the way,
- * after the same moves as then. Undone moves are only fewer of them. */
-static gboolean next_path_move (AtomixGame *self, SolverMove *next)
-{
-  g_autoptr (GVariant) moves = NULL;
-  gsize n_before, n_now, i;
-
-  if (self->hint_path == NULL)
-    return FALSE;
-
-  moves = g_variant_ref_sink (atomix_board_save_moves (self->board));
-  n_before = g_variant_n_children (self->hint_moves);
-  n_now = g_variant_n_children (moves);
-  if (n_now < n_before || n_now - n_before >= self->hint_path->len)
-    return FALSE;
-
-  for (i = 0; i < n_now; i++)
-    {
-      guint src_row, src_col, dest_row, dest_col;
-
-      g_variant_get_child (moves, i, "(uuuu)", &src_row, &src_col, &dest_row, &dest_col);
-      if (i < n_before)
-        {
-          guint row, col, to_row, to_col;
-
-          g_variant_get_child (self->hint_moves, i, "(uuuu)", &row, &col, &to_row, &to_col);
-          if (row != src_row || col != src_col || to_row != dest_row || to_col != dest_col)
-            return FALSE;
-        }
-      else if (!is_move (src_row, src_col, dest_row, dest_col,
-                         &g_array_index (self->hint_path, SolverMove, i - n_before)))
-        return FALSE;
-    }
-
-  *next = g_array_index (self->hint_path, SolverMove, n_now - n_before);
-  return TRUE;
-}
-
-static void find_hint (GTask *task, gpointer source, gpointer task_data,
-                       GCancellable *cancellable)
-{
-  GArray *path = solver_problem_find_path (task_data, cancellable);
-
-  g_task_return_pointer (task, path, path != NULL ? (GDestroyNotify) g_array_unref : NULL);
-}
-
-static void show_hint (AtomixGame *self, const SolverMove *move)
-{
-  if (move != NULL)
-    {
-      atomix_board_show_hint (self->board, move->row, move->col, move->direction);
-      self->hints_given++;
-    }
-
-  g_signal_emit (self, signals[HINT], 0, move != NULL);
-  changed (self);
-}
-
-static void hint_found (GObject *source, GAsyncResult *result, gpointer data)
-{
-  AtomixGame *self = ATOMIX_GAME (source);
-  GCancellable *cancellable = g_task_get_cancellable (G_TASK (result));
-  GArray *path = g_task_propagate_pointer (G_TASK (result), NULL);
-
-  /* the search was given up, as the position changed */
-  if (g_cancellable_is_cancelled (cancellable))
-    {
-      g_clear_pointer (&path, g_array_unref);
-      return;
-    }
-
-  g_clear_object (&self->hint_search);
-
-  /* kept for the next hints, as long as the player follows it */
-  forget_hint_path (self);
-  if (path != NULL && path->len > 0)
-    {
-      self->hint_path = path;
-      self->hint_moves = g_variant_ref_sink (atomix_board_save_moves (self->board));
-      if (self->hint_path_limit == G_MAXUINT)
-        self->hint_path_limit = self->hints_given + MAX (path->len / MOVES_FOR_ONE_HINT, 1);
-      show_hint (self, &g_array_index (path, SolverMove, 0));
-    }
-  else
-    {
-      g_clear_pointer (&path, g_array_unref);
-      show_hint (self, NULL);
-    }
-}
-
-/* shows the next move towards the molecule: the next one of the way found
- * before, if the player followed it, or else the first one of a way
- * searched in another thread */
-void atomix_game_hint (AtomixGame *self)
-{
-  g_autoptr (GTask) task = NULL;
-  g_autoptr (PlayField) goal = NULL;
-  SolverProblem *problem;
-  SolverMove next;
-
-  g_return_if_fail (ATOMIX_IS_GAME (self));
-
-  if (!atomix_game_can_hint (self) || atomix_board_get_scenario (self->board) == NULL ||
-      atomix_game_get_moves_before_hint (self) > 0 || atomix_game_get_hints_left (self) == 0)
-    return;
-
-  if (next_path_move (self, &next))
-    {
-      show_hint (self, &next);
-      return;
-    }
-  forget_hint_path (self);
-
-  goal = goal_get_playfield (self->goal);
-  problem = solver_problem_new (atomix_board_get_scenario (self->board), goal);
-
-  self->hint_search = g_cancellable_new ();
-  task = g_task_new (self, self->hint_search, hint_found, NULL);
-  g_task_set_task_data (task, problem, (GDestroyNotify) solver_problem_free);
-  g_task_run_in_thread (task, find_hint);
-
-  changed (self);
-}
-
-void atomix_game_cancel_hint (AtomixGame *self)
-{
-  g_return_if_fail (ATOMIX_IS_GAME (self));
-
-  if (self->hint_search == NULL)
-    return;
-
-  g_cancellable_cancel (self->hint_search);
-  g_clear_object (&self->hint_search);
-}
-
-/* ===============================================================
-
              Board and clock events
 
 -------------------------------------------------------------- */
@@ -844,9 +607,6 @@ static void on_level_finished (AtomixBoard *board, AtomixGame *self)
 /* a move was made, undone or made again */
 static void on_moves_changed (AtomixBoard *board, AtomixGame *self)
 {
-  /* a hint searched for the position before is of no use */
-  atomix_game_cancel_hint (self);
-
   if (self->state != GAME_STATE_RUNNING && self->state != GAME_STATE_RUNNING_UNMOVED)
     return;
 
@@ -963,9 +723,6 @@ static void atomix_game_dispose (GObject *object)
 {
   AtomixGame *self = ATOMIX_GAME (object);
 
-  atomix_game_cancel_hint (self);
-  forget_hint_path (self);
-
   if (self->clock != NULL)
     {
       clock_stop (self->clock);
@@ -1044,16 +801,6 @@ static void atomix_game_class_init (AtomixGameClass *klass)
   signals[TIME_UP] =
     g_signal_new ("time-up", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
                   0, NULL, NULL, NULL, G_TYPE_NONE, 0);
-
-  /**
-   * AtomixGame::hint:
-   * @found: whether a move was found and shown
-   *
-   * Emitted when the search for a hint ends.
-   */
-  signals[HINT] =
-    g_signal_new ("hint", G_TYPE_FROM_CLASS (klass), G_SIGNAL_RUN_LAST,
-                  0, NULL, NULL, NULL, G_TYPE_NONE, 1, G_TYPE_BOOLEAN);
 }
 
 static void atomix_game_init (AtomixGame *self)

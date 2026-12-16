@@ -26,10 +26,6 @@
         <attribute name="label" translatable="yes">Redo Move</attribute>
         <attribute name="action">win.GameRedo</attribute>
       </item>
-      <item>
-        <attribute name="label" translatable="yes">Show _Hint</attribute>
-        <attribute name="action">win.GameHint</attribute>
-      </item>
     </section>
     <section>
       <submenu>

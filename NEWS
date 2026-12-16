@@ -19,8 +19,7 @@ Playing
 - The game in progress is saved and continues where it was left: the
   level, its moves and the time spent
 - Undone moves can be made again (Ctrl+Shift+Z, Ctrl+Y)
-- A hint shows the next move in practice games (Ctrl+H), and the level
-  list keeps the best time of each level
+- The level list keeps the best time of each level
 - Tab and Shift+Tab go from atom to atom; the arrows show at once when
   an atom is chosen with the keyboard
 - Faster and smoother atom movement, and a celebration when the molecule

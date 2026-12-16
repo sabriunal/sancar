@@ -289,7 +289,7 @@ static void about_cb (GSimpleAction *action, GVariant *variant, gpointer data)
       N_("A layout for phones, with atoms pushed by a swipe"),
       N_("Light, dark and high contrast styles"),
       N_("Sharp SVG tiles, and a board that grows with the window"),
-      N_("Practice of any level, with hints"),
+      N_("Practice of any level"),
       N_("Saved games that can be continued"),
       N_("Statistics in a side panel"),
       N_("A new icon and logo"),
@@ -377,7 +377,6 @@ static void atomix_application_startup (GApplication *application)
   const char *undo_move_accels[] = { "<Control>z", NULL };
   const char *redo_move_accels[] = { "<Control><Shift>z", "<Control>y", NULL };
   const char *quit_accels[] = { "<Control>q", NULL };
-  const char *hint_accels[] = { "<Control>h", NULL };
   const char *about_accels[] = { "<Shift>F1", NULL };
   const char *fullscreen_accels[] = { "F11", NULL };
 
@@ -423,7 +422,6 @@ static void atomix_application_startup (GApplication *application)
   gtk_application_set_accels_for_action (gtk_app, "win.LevelSelect", select_level_accels);
   gtk_application_set_accels_for_action (gtk_app, "win.GameUndo", undo_move_accels);
   gtk_application_set_accels_for_action (gtk_app, "win.GameRedo", redo_move_accels);
-  gtk_application_set_accels_for_action (gtk_app, "win.GameHint", hint_accels);
   gtk_application_set_accels_for_action (gtk_app, "app.GameQuit", quit_accels);
   gtk_application_set_accels_for_action (gtk_app, "app.GameAbout", about_accels);
   gtk_application_set_accels_for_action (gtk_app, "win.Fullscreen", fullscreen_accels);

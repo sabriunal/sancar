@@ -51,11 +51,6 @@ separately from the upstream repository.
   panel shown with a button, the molecule stays beside or below the
   board, and the move buttons go to a bar at the bottom. An atom can be
   pushed with a swipe, on a touch screen or with the mouse
-- A hint shows the next move in practice games (Ctrl+H), after the first
-  five moves. Hints are few: from three on the first level to nine on the
-  last, and never more than a fourth of the moves of the way found. They
-  are searched in the background, the next hints follow the way found at
-  once, and they may not be found for the hardest positions
 - Follows the system setting to reduce animations
 - The window opens with the size it had when it was closed
 
@@ -101,7 +96,6 @@ are still read after them. The Flatpak keeps its own data directory, in
 | `src/game.c` | `AtomixGame`: the game state, scoring and the saved game |
 | `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
 | `src/tile-picture.c` | Widgets that show theme images |
-| `src/solver.c` | Searching a way to the molecule for the hints |
 | `src/undo.c`, `src/goal-view.c`, `src/clock.c` | Move history, the molecule preview and the level clock |
 | `src/level*.c`, `src/theme*.c`, `src/playfield.c`, `src/tile.c` | Loading levels and themes, and the board model |
 

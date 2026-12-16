@@ -5,13 +5,3 @@
 .stats {
   padding: 12px;
 }
-
-/* the arrow of a hint blinks a few times */
-.hint {
-  animation: hint-blink 450ms ease-in-out 6 alternate;
-}
-
-@keyframes hint-blink {
-  from { opacity: 1; }
-  to { opacity: 0.15; }
-}
