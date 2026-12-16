@@ -105,19 +105,6 @@ static void test_swap (void)
   g_assert_cmpint (type_at (pf, 3, 2), ==, TILE_TYPE_ATOM);
 }
 
-static void test_strip (void)
-{
-  const gchar *map[] = { "....", ".H..", "..O.", "....", NULL };
-  g_autoptr (PlayField) pf = field_from_map (map);
-  g_autoptr (PlayField) stripped = playfield_strip (pf);
-
-  g_assert_cmpuint (playfield_get_n_rows (stripped), ==, 2);
-  g_assert_cmpuint (playfield_get_n_cols (stripped), ==, 2);
-  g_assert_cmpint (type_at (stripped, 0, 0), ==, TILE_TYPE_ATOM);
-  g_assert_cmpint (type_at (stripped, 1, 1), ==, TILE_TYPE_ATOM);
-  g_assert_cmpint (type_at (stripped, 0, 1), ==, TILE_TYPE_NONE);
-}
-
 static void test_slide (void)
 {
   const gchar *map[] = {
@@ -207,7 +194,6 @@ int main (int argc, char *argv[])
   g_test_add_func ("/playfield/set-get", test_set_get);
   g_test_add_func ("/playfield/copy", test_copy);
   g_test_add_func ("/playfield/swap", test_swap);
-  g_test_add_func ("/playfield/strip", test_strip);
   g_test_add_func ("/playfield/slide", test_slide);
   g_test_add_func ("/playfield/slide-edge", test_slide_edge);
   g_test_add_func ("/playfield/can-move", test_can_move);

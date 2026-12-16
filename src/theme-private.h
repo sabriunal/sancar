@@ -43,7 +43,6 @@ struct _Theme
 
   gint tile_width;              /* width of each tile */
   gint tile_height;             /* height of each tile */
-  GdkRGBA bg_color;             /* background color */
 
   GData *images;                /* key/data list for all the images */
 };

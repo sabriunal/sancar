@@ -70,9 +70,6 @@ static void playfield_finalize (GObject *object)
   guint row, col;
   PlayField *pf = PLAYFIELD (object);
 
-#ifdef DEBUG
-  g_message ("Finalize Playfield.");
-#endif
 
   for (row = 0; row < pf->n_rows; row++)
     for (col = 0; col < pf->n_cols; col++)
@@ -316,56 +313,6 @@ void playfield_swap_tiles (PlayField *pf, guint src_row, guint src_col,
     g_object_unref (dest_tile);
 }
 
-PlayField *playfield_strip (PlayField *pf)
-{
-  PlayField *stripped_pf;
-  guint row, col;
-  guint n_rows, n_cols;
-  guint max_row = 0;
-  guint min_row = 10000;
-  guint max_col = 0;
-  guint min_col = 10000;
-
-  g_return_val_if_fail (IS_PLAYFIELD (pf), NULL);
-
-  /* determine the really used playfield size */
-  for (row = 0; row < pf->n_rows; row++)
-    {
-      for (col = 0; col < pf->n_cols; col++)
-        {
-          Tile *tile = get_tile (pf, row, col);
-          if (tile != NULL)
-            {
-              max_row = MAX (max_row, row);
-              min_row = MIN (min_row, row);
-              max_col = MAX (max_col, col);
-              min_col = MIN (min_col, col);
-            }
-        }
-    }
-
-  /* number of columns and rows in the stripped playfield */
-  n_rows = max_row - min_row + 1;
-  n_cols = max_col - min_col + 1;
-
-  if (pf->n_rows == n_rows && pf->n_cols == n_cols)
-    return g_object_ref (pf);
-
-  stripped_pf = playfield_new ();
-  playfield_set_matrix_size (stripped_pf, n_rows, n_cols);
-
-  for (row = min_row; row <= max_row; row++)
-    for (col = min_col; col <= max_col; col++)
-      {
-        Tile *tile;
-        tile = get_tile (pf, row, col);
-
-        playfield_set_tile (stripped_pf, row - min_row, col - min_col, tile);
-      }
-
-  return stripped_pf;
-}
-
 Tile *playfield_get_tile (PlayField *pf, guint row, guint col)
 {
   Tile *tile;
@@ -390,31 +337,6 @@ void playfield_set_tile (PlayField *pf, guint row, guint col, Tile *tile)
     g_object_ref (tile);
 
   set_tile (pf, row, col, tile);
-}
-
-void playfield_print (PlayField *pf)
-{
-  guint row, col;
-  Tile *tile;
-
-  g_return_if_fail (IS_PLAYFIELD (pf));
-
-  g_print ("N_ROWS: %d\n", pf->n_rows);
-  g_print ("N_COLS: %d\n", pf->n_cols);
-
-  for (row = 0; row < pf->n_rows; row++)
-    {
-      for (col = 0; col < pf->n_cols; col++)
-        {
-          tile = get_tile (pf, row, col);
-          if (tile)
-            tile_print (tile);
-          else
-            g_print ("NULL ");
-        }
-      g_print ("\n");
-    }
-  g_print ("\n");
 }
 
 /*=================================================================
@@ -771,7 +693,7 @@ position_parser_start_element (GMarkupParseContext  *context,
     g_markup_parse_context_push (context, &tile_parser, tile);
   } else
   {
-    printf ("position: starting %s\n", element_name);
+    g_debug ("position: unexpected starting %s", element_name);
   }
 }
 
@@ -788,7 +710,7 @@ position_parser_end_element (GMarkupParseContext  *context,
     tile_data->tile = g_markup_parse_context_pop (context);
   } else
   {
-    printf ("position: ending %s\n", element_name);
+    g_debug ("position: unexpected ending %s", element_name);
   }
 }
 
@@ -820,7 +742,7 @@ playfield_parser_start_element (GMarkupParseContext  *context,
     g_markup_parse_context_push (context, &position_parser, tile_data);
   } else
   {
-    printf ("playfield: starting %s\n", element_name);
+    g_debug ("playfield: unexpected starting %s", element_name);
   }
 }
 
@@ -831,7 +753,6 @@ playfield_parser_text (GMarkupParseContext  *context,
                        gpointer              user_data,
                        GError              **error)
 {
-  //printf ("playfield: text %s\n", text);
 }
 
 void
@@ -852,6 +773,6 @@ playfield_parser_end_element (GMarkupParseContext  *context,
     g_slice_free (TileData, tile_data);
   } else
   {
-    printf ("playfield: ending %s\n", element_name);
+    g_debug ("playfield: unexpected ending %s", element_name);
   }
 }

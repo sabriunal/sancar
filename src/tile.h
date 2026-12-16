@@ -65,8 +65,6 @@ void tile_add_sub_id (Tile * tile, GQuark id, TileSubType sub_type);
 
 void tile_set_base_id (Tile * tile, GQuark id);
 
-void tile_print (Tile * tile);
-
 gboolean tile_is_equal (Tile * tile, Tile * comp);
 
 TileType tile_type_from_string (const gchar *str);

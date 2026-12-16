@@ -1,7 +1,5 @@
 <?xml version="1.0"?>
 <theme name="default-hc-dark">
-  <bgcolor_rgb red="139" green="139" blue="139"/>
-
   <icon src="floor.svg"/>
   <icon src="../default/shadow-top.svg"           alpha="230"/>
   <icon src="../default/shadow-top-left.svg"      alpha="230"/>

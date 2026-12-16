@@ -94,18 +94,6 @@ theme_parser_start_element (GMarkupParseContext  *context,
     theme_add_image (theme, src, alpha);
 
     g_free (src);
-  } else if (!g_strcmp0 (element_name, "bgcolor")) {
-    /* handle background color */
-    prop_value = get_attribute_value ("color", attribute_names, attribute_values);
-    gdk_rgba_parse (&(theme->bg_color), prop_value);
-  } else if (!g_strcmp0 (element_name, "bgcolor_rgb")) {
-    /* handle rgb color node */
-    prop_value = get_attribute_value ("red", attribute_names, attribute_values);
-    theme->bg_color.red = (atof (prop_value) / 255.0) * 65536;
-    prop_value = get_attribute_value ("blue", attribute_names, attribute_values);
-    theme->bg_color.blue = (atof (prop_value) / 255.0) * 65536;
-    prop_value = get_attribute_value ("green", attribute_names, attribute_values);
-    theme->bg_color.green = (atof (prop_value) / 255.0) * 65536;
   } else if (!g_strcmp0 (element_name, "decor")) {
     gchar *src;
     const gchar *base;

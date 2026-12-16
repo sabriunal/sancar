@@ -39,5 +39,6 @@ void xml_parser_log_error (GMarkupParseContext *context,
                            GError *error,
                            gpointer user_data)
 {
-  g_print ("Error while parsing XML: %s with user data of type %s\n", error->message, G_OBJECT_TYPE_NAME (user_data));
+  g_warning ("Error while parsing XML: %s, with user data of type %s",
+             error->message, G_OBJECT_TYPE_NAME (user_data));
 }

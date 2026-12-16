@@ -177,42 +177,6 @@ gboolean tile_is_equal (Tile *tile, Tile *comp)
   return TRUE;
 }
 
-void tile_print (Tile *tile)
-{
-  const gchar *type_str;
-
-  g_return_if_fail (IS_TILE (tile));
-
-  switch (tile->type)
-    {
-    case TILE_TYPE_NONE:
-      type_str = "NONE";
-      break;
-
-    case TILE_TYPE_ATOM:
-      type_str = "ATOM";
-      break;
-
-    case TILE_TYPE_WALL:
-      type_str = "WALL";
-      break;
-
-    case TILE_TYPE_FLOOR:
-      type_str = "FLOR";
-      break;
-
-    case TILE_TYPE_SHADOW:
-    case TILE_TYPE_UNKNOWN:
-    case TILE_TYPE_LAST:
-    default:
-      type_str = "UKWN";
-      break;
-    }
-
-  g_print ("%s ", type_str);
-
-}
-
 /*=================================================================
 
   Tile load/parse functions
@@ -258,7 +222,6 @@ single_tag_parser_text (GMarkupParseContext  *context,
                         gpointer              user_data,
                         GError              **error)
 {
-//  printf ("tile: text %s\n", text);
   TextData *text_data = user_data;
   text_data->text = g_strdup(text);
 }
@@ -288,7 +251,7 @@ tile_parser_start_element (GMarkupParseContext  *context,
     text_data = g_slice_new (TextData);
     g_markup_parse_context_push(context, &text_parser, text_data);
   } else
-    g_print ("tile: starting %s\n", element_name);
+    g_debug ("tile: unexpected starting %s", element_name);
 }
 
 void
@@ -314,5 +277,5 @@ tile_parser_end_element (GMarkupParseContext  *context,
     else
       tile_add_sub_id (tile, sub_id, TILE_SUB_OVERLAY);
   } else
-    g_print ("tile: ending %s\n", element_name);
+    g_debug ("tile: unexpected ending %s", element_name);
 }

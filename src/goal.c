@@ -31,7 +31,6 @@ struct _Goal
   GSList *index;
 };
 
-void goal_print_offset (gpointer ptr, gpointer data);
 static gboolean compare_playfield_with_goal (Goal *goal, PlayField *pf,
                                              guint start_row,
                                              guint start_col);
@@ -66,9 +65,6 @@ static void goal_finalize (GObject *object)
   TileData *td;
   Goal *goal = GOAL (object);
 
-#ifdef DEBUG
-  g_message ("Finalize Goal");
-#endif
 
   if (goal->pf)
     g_object_unref (goal->pf);

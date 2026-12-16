@@ -41,8 +41,6 @@ PlayField *goal_get_playfield (Goal * goal);
 gboolean goal_reached (Goal * goal, PlayField * pf,
                        guint row_anchor, guint col_anchor);
 
-void goal_print (Goal * goal);
-
 G_END_DECLS
 
 #endif /* _ATOMIX_GOAL_H_ */

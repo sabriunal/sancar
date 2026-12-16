@@ -57,9 +57,6 @@ static void theme_finalize (GObject *object)
 
   g_return_if_fail (theme != NULL);
 
-#ifdef DEBUG
-  g_message ("Finalize theme");
-#endif
 
   if (theme->name)
     g_free (theme->name);
