@@ -23,6 +23,8 @@ gtk_dep = dependency('gtk4', version: '>= 4.18')
 adw_dep = dependency('libadwaita-1', version: '>= 1.8')
 rsvg_dep = dependency('librsvg-2.0', version: '>= 2.52')
 glib_dep = dependency('glib-2.0', version: '>= 2.80')
+# Sancar does not use libgee, but the header of libgnome-games-support
+# includes it, and its dependency does not carry it
 gee_dep = dependency('gee-0.8', version: '>= 0.14.0')
 
 libgnome_games_support = subproject('libgnome-games-support',
