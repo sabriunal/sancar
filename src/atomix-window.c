@@ -24,6 +24,7 @@
 #include "clock.h"
 #include "level.h"
 #include "level-dialog.h"
+#include "play-area.h"
 #include "scale-bin.h"
 
 /* the height at the top of the screen that shows the header bar in
@@ -35,6 +36,7 @@ struct _AtomixWindow
   AdwApplicationWindow parent_instance;
 
   AtomixGame *game;
+  AtomixPlayArea *play_area;    /* the board, the goal and the clock */
   GSettings *settings;
 
   /* from the template */
@@ -556,8 +558,8 @@ void atomix_window_set_theme (AtomixWindow *self, Theme *theme)
 {
   g_return_if_fail (ATOMIX_IS_WINDOW (self));
 
-  if (self->game != NULL)
-    atomix_game_set_theme (self->game, theme);
+  if (self->play_area != NULL)
+    atomix_play_area_set_theme (self->play_area, theme);
 }
 
 static void atomix_window_dispose (GObject *object)
@@ -565,6 +567,7 @@ static void atomix_window_dispose (GObject *object)
   AtomixWindow *self = ATOMIX_WINDOW (object);
 
   g_clear_object (&self->game);
+  g_clear_object (&self->play_area);
   g_clear_object (&self->settings);
 
   gtk_widget_dispose_template (GTK_WIDGET (self), ATOMIX_TYPE_WINDOW);
@@ -658,11 +661,12 @@ static void setup_game (AtomixWindow *self, AtomixApplication *app)
   self->settings = g_object_ref (atomix_application_get_settings (app));
   restore_window_state (self);
 
-  self->game = atomix_game_new (atomix_application_get_level_manager (app),
-                                atomix_application_get_theme (app),
-                                self->settings,
-                                GTK_FIXED (self->game_fixed), GTK_FIXED (self->preview_fixed),
-                                CLOCK (self->clock));
+  self->play_area = atomix_play_area_new (atomix_application_get_theme (app),
+                                          GTK_FIXED (self->game_fixed),
+                                          GTK_FIXED (self->preview_fixed),
+                                          CLOCK (self->clock));
+  self->game = atomix_game_new (atomix_application_get_level_manager (app), self->settings,
+                                ATOMIX_GAME_VIEW (self->play_area));
   g_signal_connect (self->game, "changed", G_CALLBACK (on_game_changed), self);
   g_signal_connect (self->game, "level-finished", G_CALLBACK (on_level_finished), self);
   g_signal_connect (self->game, "all-levels-finished", G_CALLBACK (on_all_levels_finished), self);

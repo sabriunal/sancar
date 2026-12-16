@@ -19,11 +19,8 @@
 
 #include "config.h"
 
-#include <glib/gi18n.h>
-
 #include "game.h"
 #include "goal.h"
-#include "goal-view.h"
 #include "level.h"
 
 struct _AtomixGame
@@ -32,9 +29,7 @@ struct _AtomixGame
 
   LevelManager *lm;
   GSettings *settings;
-  AtomixBoard *board;
-  GoalView *goal_view;
-  Clock *clock;
+  AtomixGameView *view;
 
   GameState state;
   Level *level;
@@ -75,10 +70,10 @@ typedef enum
 static void changed (AtomixGame *self)
 {
   /* atoms can be moved while a level is played, and not while paused */
-  atomix_board_set_playable (self->board,
-                             (self->state == GAME_STATE_RUNNING ||
-                              self->state == GAME_STATE_RUNNING_UNMOVED) &&
-                             !self->celebrating);
+  atomix_game_view_set_playable (self->view,
+                                 (self->state == GAME_STATE_RUNNING ||
+                                  self->state == GAME_STATE_RUNNING_UNMOVED) &&
+                                 !self->celebrating);
 
   g_signal_emit (self, signals[CHANGED], 0);
 }
@@ -140,32 +135,18 @@ static void setup_level (AtomixGame *self)
 
   g_return_if_fail (self->goal != NULL);
 
-  /* init board */
+  /* only a scored game has a time limit */
   env_pf = level_get_environment (self->level);
   sce_pf = level_get_scenario (self->level);
-  atomix_board_show_logo (self->board, FALSE);
-  atomix_board_init_level (self->board, env_pf, sce_pf, self->goal);
+  atomix_game_view_start_level (self->view, env_pf, sce_pf, self->goal,
+                                self->practice ? 0 : LEVEL_TIME_LIMIT);
   g_object_unref (env_pf);
   g_object_unref (sce_pf);
-
-  /* init goal */
-  goal_view_render (self->goal_view, self->goal);
-
-  /* init clock: only a scored game has a time limit */
-  clock_set_limit (self->clock, self->practice ? 0 : LEVEL_TIME_LIMIT);
-  gtk_widget_set_tooltip_text (GTK_WIDGET (self->clock),
-                               self->practice ? NULL
-                                              : _("Finish the level within five minutes to earn points"));
-  clock_reset (self->clock);
-  clock_start (self->clock);
 }
 
 static void level_cleanup_view (AtomixGame *self)
 {
-  atomix_board_clear (self->board);
-  goal_view_clear (self->goal_view);
-
-  clock_stop (self->clock);
+  atomix_game_view_clear_level (self->view);
 }
 
 /* whether the level has been finished at least once */
@@ -272,6 +253,7 @@ guint atomix_game_get_saved_score (AtomixGame *self)
  * was left: the level, the moves made on it and the time spent on it */
 static void save_progress (AtomixGame *self)
 {
+  g_autoptr (GVariant) moves = NULL;
   gint index;
 
   if (self->level == NULL || self->practice)
@@ -283,8 +265,9 @@ static void save_progress (AtomixGame *self)
 
   g_settings_set_int (self->settings, "saved-level", index);
   g_settings_set_uint (self->settings, "saved-score", self->score);
-  g_settings_set_value (self->settings, "saved-moves", atomix_board_save_moves (self->board));
-  g_settings_set_int (self->settings, "saved-time", clock_get_elapsed (self->clock));
+  moves = g_variant_ref_sink (atomix_game_view_save_moves (self->view));
+  g_settings_set_value (self->settings, "saved-moves", moves);
+  g_settings_set_int (self->settings, "saved-time", atomix_game_view_get_elapsed (self->view));
 }
 
 static void clear_progress (AtomixGame *self)
@@ -315,7 +298,7 @@ static void set_game_not_running_state (AtomixGame *self)
 {
   gboolean scored = !self->practice && self->state != GAME_STATE_NOT_RUNNING;
 
-  atomix_board_show_logo (self->board, TRUE);
+  atomix_game_view_show_logo (self->view, TRUE);
 
   /* a scored game has ended: it can no longer be continued */
   if (!self->practice)
@@ -352,7 +335,7 @@ static guint calculate_score (AtomixGame *self, gint seconds)
 
 static void level_finished (AtomixGame *self)
 {
-  gint seconds = clock_get_elapsed (self->clock);
+  gint seconds = atomix_game_view_get_elapsed (self->view);
   guint points = calculate_score (self, seconds);
   gboolean practice = self->practice;
   g_autofree gchar *name = g_strdup (level_get_name (self->level));
@@ -411,8 +394,7 @@ static void handle_action (AtomixGame *self, GameAction action)
         case GAME_ACTION_PAUSE:
           if (self->celebrating)
             break;
-          clock_stop (self->clock);
-          atomix_board_hide (self->board);
+          atomix_game_view_pause (self->view);
           self->state = GAME_STATE_PAUSED;
           break;
 
@@ -429,7 +411,7 @@ static void handle_action (AtomixGame *self, GameAction action)
           break;
 
         case GAME_ACTION_UNDO:
-          atomix_board_undo_move (self->board);
+          atomix_game_view_undo (self->view);
           break;
 
         case GAME_ACTION_NEW:
@@ -442,10 +424,9 @@ static void handle_action (AtomixGame *self, GameAction action)
     case GAME_STATE_PAUSED:
       if (action == GAME_ACTION_CONTINUE)
         {
-          clock_resume (self->clock);
-          atomix_board_show (self->board);
-          self->state = atomix_board_can_undo (self->board) ? GAME_STATE_RUNNING
-                                                            : GAME_STATE_RUNNING_UNMOVED;
+          atomix_game_view_resume (self->view);
+          self->state = atomix_game_view_can_undo (self->view) ? GAME_STATE_RUNNING
+                                                               : GAME_STATE_RUNNING_UNMOVED;
         }
       else if (action == GAME_ACTION_END)
         {
@@ -494,11 +475,11 @@ void atomix_game_resume (AtomixGame *self)
 
   /* continue the level where it was left */
   moves = g_settings_get_value (self->settings, "saved-moves");
-  if (!atomix_board_restore_moves (self->board, moves))
+  if (!atomix_game_view_restore_moves (self->view, moves))
     g_warning ("Some moves of the saved game could not be made again");
-  clock_add_time (self->clock, g_settings_get_int (self->settings, "saved-time"));
-  self->state = atomix_board_can_undo (self->board) ? GAME_STATE_RUNNING
-                                                    : GAME_STATE_RUNNING_UNMOVED;
+  atomix_game_view_add_time (self->view, g_settings_get_int (self->settings, "saved-time"));
+  self->state = atomix_game_view_can_undo (self->view) ? GAME_STATE_RUNNING
+                                                       : GAME_STATE_RUNNING_UNMOVED;
 
   changed (self);
 }
@@ -565,7 +546,7 @@ void atomix_game_redo (AtomixGame *self)
   g_return_if_fail (ATOMIX_IS_GAME (self));
 
   if (self->state == GAME_STATE_RUNNING || self->state == GAME_STATE_RUNNING_UNMOVED)
-    atomix_board_redo_move (self->board);
+    atomix_game_view_redo (self->view);
 }
 
 void atomix_game_restart_level (AtomixGame *self)
@@ -577,37 +558,35 @@ void atomix_game_restart_level (AtomixGame *self)
 
 /* ===============================================================
 
-             Board and clock events
+             Events of the view
 
 -------------------------------------------------------------- */
 
-/* the time stops when the molecule is built, while its atoms are
- * celebrated; meanwhile the level cannot be changed */
-static void on_molecule_built (AtomixBoard *board, AtomixGame *self)
+/* while the built molecule is celebrated, the level cannot be changed */
+static void on_molecule_built (AtomixGameView *view, AtomixGame *self)
 {
-  clock_stop (self->clock);
   self->celebrating = TRUE;
   changed (self);
 }
 
-static void on_level_finished (AtomixBoard *board, AtomixGame *self)
+static void on_level_done (AtomixGameView *view, AtomixGame *self)
 {
   self->celebrating = FALSE;
   handle_action (self, GAME_ACTION_FINISHED);
 }
 
 /* a move was made, undone or made again */
-static void on_moves_changed (AtomixBoard *board, AtomixGame *self)
+static void on_moves_changed (AtomixGameView *view, AtomixGame *self)
 {
   if (self->state != GAME_STATE_RUNNING && self->state != GAME_STATE_RUNNING_UNMOVED)
     return;
 
-  self->state = atomix_board_can_undo (board) ? GAME_STATE_RUNNING
-                                              : GAME_STATE_RUNNING_UNMOVED;
+  self->state = atomix_game_view_can_undo (view) ? GAME_STATE_RUNNING
+                                                 : GAME_STATE_RUNNING_UNMOVED;
   changed (self);
 }
 
-static void on_time_limit_reached (Clock *clock, AtomixGame *self)
+static void on_time_limit_reached (AtomixGameView *view, AtomixGame *self)
 {
   if (self->state == GAME_STATE_NOT_RUNNING || self->practice)
     return;
@@ -620,14 +599,6 @@ static void on_time_limit_reached (Clock *clock, AtomixGame *self)
              Properties
 
 -------------------------------------------------------------- */
-
-void atomix_game_set_theme (AtomixGame *self, Theme *theme)
-{
-  g_return_if_fail (ATOMIX_IS_GAME (self));
-
-  atomix_board_set_theme (self->board, theme);
-  goal_view_set_theme (self->goal_view, theme);
-}
 
 GameState atomix_game_get_state (AtomixGame *self)
 {
@@ -687,7 +658,7 @@ gboolean atomix_game_can_undo (AtomixGame *self)
   g_return_val_if_fail (ATOMIX_IS_GAME (self), FALSE);
 
   return self->state == GAME_STATE_RUNNING && !self->celebrating &&
-         atomix_board_can_undo (self->board);
+         atomix_game_view_can_undo (self->view);
 }
 
 gboolean atomix_game_can_redo (AtomixGame *self)
@@ -695,7 +666,7 @@ gboolean atomix_game_can_redo (AtomixGame *self)
   g_return_val_if_fail (ATOMIX_IS_GAME (self), FALSE);
 
   return (self->state == GAME_STATE_RUNNING || self->state == GAME_STATE_RUNNING_UNMOVED) &&
-         !self->celebrating && atomix_board_can_redo (self->board);
+         !self->celebrating && atomix_game_view_can_redo (self->view);
 }
 
 /* ===============================================================
@@ -708,15 +679,10 @@ static void atomix_game_dispose (GObject *object)
 {
   AtomixGame *self = ATOMIX_GAME (object);
 
-  if (self->clock != NULL)
-    {
-      clock_stop (self->clock);
-      g_signal_handlers_disconnect_by_data (self->clock, self);
-    }
+  if (self->view != NULL)
+    g_signal_handlers_disconnect_by_data (self->view, self);
 
-  g_clear_object (&self->board);
-  g_clear_pointer (&self->goal_view, goal_view_free);
-  g_clear_object (&self->clock);
+  g_clear_object (&self->view);
   g_clear_object (&self->level);
   g_clear_object (&self->goal);
   g_clear_object (&self->lm);
@@ -793,30 +759,25 @@ static void atomix_game_init (AtomixGame *self)
   self->state = GAME_STATE_NOT_RUNNING;
 }
 
-AtomixGame *atomix_game_new (LevelManager *lm, Theme *theme, GSettings *settings,
-                             GtkFixed *board_canvas, GtkFixed *goal_fixed,
-                             Clock *clock)
+/* a game of the levels of the level manager, which keeps its progress
+ * in the settings and is played on the view */
+AtomixGame *atomix_game_new (LevelManager *lm, GSettings *settings, AtomixGameView *view)
 {
   AtomixGame *self;
 
   g_return_val_if_fail (IS_LEVEL_MANAGER (lm), NULL);
-  g_return_val_if_fail (IS_THEME (theme), NULL);
   g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
+  g_return_val_if_fail (ATOMIX_IS_GAME_VIEW (view), NULL);
 
   self = g_object_new (ATOMIX_TYPE_GAME, NULL);
   self->lm = g_object_ref (lm);
   self->settings = g_object_ref (settings);
-  self->clock = g_object_ref (clock);
+  self->view = g_object_ref (view);
 
-  self->board = atomix_board_new (theme, board_canvas);
-  g_signal_connect_object (self->board, "moves-changed", G_CALLBACK (on_moves_changed), self, 0);
-  g_signal_connect_object (self->board, "molecule-built", G_CALLBACK (on_molecule_built), self, 0);
-  g_signal_connect_object (self->board, "level-finished", G_CALLBACK (on_level_finished), self, 0);
-
-  self->goal_view = goal_view_new (theme, goal_fixed);
-
-  g_signal_connect (self->clock, "limit-reached", G_CALLBACK (on_time_limit_reached), self);
-  clock_reset (self->clock);
+  g_signal_connect (view, "moves-changed", G_CALLBACK (on_moves_changed), self);
+  g_signal_connect (view, "molecule-built", G_CALLBACK (on_molecule_built), self);
+  g_signal_connect (view, "level-done", G_CALLBACK (on_level_done), self);
+  g_signal_connect (view, "time-limit-reached", G_CALLBACK (on_time_limit_reached), self);
 
   changed (self);
 

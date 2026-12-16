@@ -4,7 +4,7 @@ app_sources = [
     'about.c', 'about.h',
     'atomix-window.c', 'atomix-window.h',
     'level-dialog.c', 'level-dialog.h',
-    'game.c', 'game.h',
+    'play-area.c', 'play-area.h',
     'board-gtk.c', 'board-gtk.h', 'board-private.h',
     'board-animation.c', 'board-selector.c',
     'goal-view.c', 'goal-view.h',
@@ -31,6 +31,8 @@ library_sources = [
     'tile-picture.c', 'tile-picture.h',
     'playfield.c','playfield.h',
     'rules.h',
+    'game.c', 'game.h',
+    'game-view.c', 'game-view.h',
     'goal.c', 'goal.h',
     'undo.c', 'undo.h',
 ]

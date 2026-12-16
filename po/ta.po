@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 00:55+0300\n"
+"POT-Creation-Date: 2026-12-17 00:59+0300\n"
 "PO-Revision-Date: 2002-11-03 05:31+0100\n"
 "Last-Translator: Elango Sundaram <esundara@yahoo.com>\n"
 "Language-Team: Tamil <tamilinix@yahoogroups.com>\n"
@@ -391,7 +391,7 @@ msgstr ""
 msgid "About Sancar"
 msgstr ""
 
-#: data/ui/window.ui:90 src/atomix-window.c:246
+#: data/ui/window.ui:90 src/atomix-window.c:248
 msgid "New Game"
 msgstr ""
 
@@ -517,12 +517,12 @@ msgstr ""
 msgid "Best scores"
 msgstr ""
 
-#: src/atomix-window.c:246
+#: src/atomix-window.c:248
 msgid "End Game"
 msgstr ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:281
+#: src/atomix-window.c:283
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
@@ -530,26 +530,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:287
+#: src/atomix-window.c:289
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:343
+#: src/atomix-window.c:345
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:382
+#: src/atomix-window.c:384
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:386
+#: src/atomix-window.c:388
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -558,31 +558,27 @@ msgstr[1] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:394
+#: src/atomix-window.c:396
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:410
+#: src/atomix-window.c:412
 #, fuzzy
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "பாராட்டுக்கள் ! அட்டாமிக்ச் ஆட்டத்தின் அனைத்து நிலைகளையும் முடித்து விட்டீர்கள் "
 
-#: src/atomix-window.c:411
+#: src/atomix-window.c:413
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:413
+#: src/atomix-window.c:415
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:429
+#: src/atomix-window.c:431
 msgid "Time is up: this level earns no points"
-msgstr ""
-
-#: src/game.c:158
-msgid "Finish the level within five minutes to earn points"
 msgstr ""
 
 #: src/level-dialog.c:99
@@ -613,4 +609,8 @@ msgstr ""
 
 #: src/level-dialog.c:185
 msgid "A level chosen here is played for practice and earns no points."
+msgstr ""
+
+#: src/play-area.c:58
+msgid "Finish the level within five minutes to earn points"
 msgstr ""

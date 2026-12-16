@@ -20,12 +20,10 @@
 #ifndef _ATOMIX_GAME_H_
 #define _ATOMIX_GAME_H_
 
-#include <gtk/gtk.h>
-#include "board-gtk.h"
-#include "clock.h"
+#include <gio/gio.h>
+#include "game-view.h"
 #include "level-manager.h"
 #include "rules.h"
-#include "theme.h"
 
 G_BEGIN_DECLS
 
@@ -38,15 +36,11 @@ typedef enum
 } GameState;
 
 /* A game: the levels played one after the other, the score, and the
- * saved game. It shows the level on a board, the goal and a clock. */
+ * saved game. It is played on a view: the board, the goal and a clock. */
 #define ATOMIX_TYPE_GAME (atomix_game_get_type ())
 G_DECLARE_FINAL_TYPE (AtomixGame, atomix_game, ATOMIX, GAME, GObject)
 
-AtomixGame *atomix_game_new (LevelManager * lm, Theme * theme, GSettings * settings,
-                             GtkFixed * board_canvas, GtkFixed * goal_fixed,
-                             Clock * clock);
-
-void atomix_game_set_theme (AtomixGame * game, Theme * theme);
+AtomixGame *atomix_game_new (LevelManager * lm, GSettings * settings, AtomixGameView * view);
 
 GameState atomix_game_get_state (AtomixGame * game);
 

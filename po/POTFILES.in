@@ -25,6 +25,6 @@ data/ui/window.ui
 src/about.c
 src/atomix-application.c
 src/atomix-window.c
-src/game.c
 src/level-dialog.c
 src/main.c
+src/play-area.c
