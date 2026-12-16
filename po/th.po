@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:33+0300\n"
+"POT-Creation-Date: 2026-12-16 22:41+0300\n"
 "PO-Revision-Date: 2007-01-11 00:06+0700\n"
 "Last-Translator: Neutron Soutmun <neo.neutron@gmail.com>\n"
 "Language-Team: Thai <l10n@opentle.org>\n"
@@ -398,7 +398,7 @@ msgstr ""
 msgid "About Sancar"
 msgstr ""
 
-#: data/ui/window.ui:94 src/atomix-window.c:366
+#: data/ui/window.ui:94 src/atomix-window.c:367
 msgid "New Game"
 msgstr ""
 
@@ -406,7 +406,7 @@ msgstr ""
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.ui:155 data/ui/window.ui:387
+#: data/ui/window.ui:155 data/ui/window.ui:400
 msgid "Statistics"
 msgstr "สถิติ"
 
@@ -414,32 +414,39 @@ msgstr "สถิติ"
 msgid "Paused"
 msgstr ""
 
-#: data/ui/window.ui:253
+#: data/ui/window.ui:251
+msgid ""
+"Guide the atoms through the maze to form molecules. Click, or use the arrow "
+"keys and Enter, to select an atom and move it; on a touch screen, swipe it. "
+"Be careful, though: an atom keeps moving until it hits a wall."
+msgstr ""
+
+#: data/ui/window.ui:266
 #, fuzzy
 msgid "Saved Game"
 msgstr "_จบเกม"
 
-#: data/ui/window.ui:267 data/ui/window.ui:401
+#: data/ui/window.ui:280 data/ui/window.ui:414
 msgid "Level:"
 msgstr "ระดับ:"
 
-#: data/ui/window.ui:289 data/ui/window.ui:414
+#: data/ui/window.ui:302 data/ui/window.ui:427
 msgid "Molecule:"
 msgstr "โมเลกุล:"
 
-#: data/ui/window.ui:313 data/ui/window.ui:440
+#: data/ui/window.ui:326 data/ui/window.ui:453
 msgid "Score:"
 msgstr "คะแนน:"
 
-#: data/ui/window.ui:335 data/ui/window.ui:453
+#: data/ui/window.ui:348 data/ui/window.ui:466
 msgid "Time:"
 msgstr "เวลา:"
 
-#: data/ui/window.ui:358
+#: data/ui/window.ui:371
 msgid "Continue"
 msgstr ""
 
-#: data/ui/window.ui:427
+#: data/ui/window.ui:440
 msgid "Formula:"
 msgstr "สูตรเคมี:"
 
@@ -453,46 +460,46 @@ msgstr ""
 msgid "translator-credits"
 msgstr "Neutron Soutmun <neo.neutron@gmail.com>"
 
-#: src/atomix-window.c:223
+#: src/atomix-window.c:224
 msgid "Select Level"
 msgstr ""
 
-#: src/atomix-window.c:265
+#: src/atomix-window.c:266
 msgid "Best time"
 msgstr ""
 
-#: src/atomix-window.c:271
+#: src/atomix-window.c:272
 msgid "Finished"
 msgstr ""
 
-#: src/atomix-window.c:277
+#: src/atomix-window.c:278
 msgid "Being played"
 msgstr ""
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:289
+#: src/atomix-window.c:290
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atomix-window.c:294
+#: src/atomix-window.c:295
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
 msgstr ""
 
-#: src/atomix-window.c:298
+#: src/atomix-window.c:299
 msgid "A level chosen here is played for practice and earns no points."
 msgstr ""
 
-#: src/atomix-window.c:366
+#: src/atomix-window.c:367
 msgid "End Game"
 msgstr ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:401
+#: src/atomix-window.c:402
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
@@ -500,26 +507,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:407
+#: src/atomix-window.c:408
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:462
+#: src/atomix-window.c:464
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:501
+#: src/atomix-window.c:503
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:505
+#: src/atomix-window.c:507
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -528,38 +535,31 @@ msgstr[1] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:513
+#: src/atomix-window.c:515
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:529
+#: src/atomix-window.c:531
 #, fuzzy
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "ยินดีด้วย! คุณผ่านอะตอมมิกซ์หมดทุกระดับแล้ว"
 
-#: src/atomix-window.c:530
+#: src/atomix-window.c:532
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:532
+#: src/atomix-window.c:534
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:549
+#: src/atomix-window.c:551
 msgid "No hint found for this position"
 msgstr ""
 
-#: src/atomix-window.c:555
+#: src/atomix-window.c:557
 msgid "Time is up: this level earns no points"
-msgstr ""
-
-#: src/board-gtk.c:207
-msgid ""
-"Guide the atoms through the maze to form molecules. Click, or use the arrow "
-"keys and Enter, to select an atom and move it; on a touch screen, swipe it. "
-"Be careful, though: an atom keeps moving until it hits a wall."
 msgstr ""
 
 #: src/game.c:161

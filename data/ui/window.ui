@@ -245,6 +245,19 @@
                       </object>
                     </child>
                     <child>
+                      <!-- how to play, for a new player: shown while there
+                           is no saved game -->
+                      <object class="GtkLabel" id="tips_label">
+                        <property name="label" translatable="yes">Guide the atoms through the maze to form molecules. Click, or use the arrow keys and Enter, to select an atom and move it; on a touch screen, swipe it. Be careful, though: an atom keeps moving until it hits a wall.</property>
+                        <property name="wrap">True</property>
+                        <property name="xalign">0</property>
+                        <property name="max-width-chars">28</property>
+                        <style>
+                          <class name="dim-label"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
                       <object class="GtkBox" id="resume_box">
                         <property name="orientation">vertical</property>
                         <property name="spacing">12</property>

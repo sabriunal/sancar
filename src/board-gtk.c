@@ -187,10 +187,11 @@ void board_move_item (AtomixBoard *board, GtkWidget *item, ItemDirection direc)
 static void create_logo (AtomixBoard *board)
 {
   GtkWidget *logo_image;
-  GtkWidget *tips_label;
   GdkPaintable *logo_paintable;
 
-  board->logo = gtk_box_new (GTK_ORIENTATION_VERTICAL, 24);
+  /* the tips for playing are shown by the window, beside the board: here
+   * they would be scaled down with it, too small to read on a phone */
+  board->logo = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_widget_add_css_class (board->logo, "logo-overlay");
   gtk_widget_set_can_target (board->logo, FALSE);
 
@@ -200,19 +201,9 @@ static void create_logo (AtomixBoard *board)
   logo_image = gtk_picture_new_for_paintable (logo_paintable);
   g_clear_object (&logo_paintable);
   gtk_picture_set_can_shrink (GTK_PICTURE (logo_image), FALSE);
-  gtk_widget_set_valign (logo_image, GTK_ALIGN_END);
+  gtk_widget_set_valign (logo_image, GTK_ALIGN_CENTER);
   gtk_widget_set_vexpand (logo_image, TRUE);
   gtk_box_append (GTK_BOX (board->logo), logo_image);
-
-  tips_label = gtk_label_new (_("Guide the atoms through the maze to form molecules. "
-                                "Click, or use the arrow keys and Enter, to select an atom and move it; "
-                                "on a touch screen, swipe it. "
-                                "Be careful, though: an atom keeps moving until it hits a wall."));
-  gtk_widget_set_valign (tips_label, GTK_ALIGN_START);
-  gtk_widget_set_vexpand (tips_label, TRUE);
-  gtk_label_set_justify (GTK_LABEL (tips_label), GTK_JUSTIFY_CENTER);
-  gtk_label_set_wrap (GTK_LABEL (tips_label), TRUE);
-  gtk_box_append (GTK_BOX (board->logo), tips_label);
 
   /* the board's parent is an overlay: showing the logo on top of the board
    * must not change the size of the board */

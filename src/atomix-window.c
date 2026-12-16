@@ -51,6 +51,7 @@ struct _AtomixWindow
   GtkWidget *paused_label;
   GtkWidget *idle_card;
   GtkWidget *idle_label;
+  GtkWidget *tips_label;
   GtkWidget *resume_box;
   GtkWidget *resume_level;
   GtkWidget *resume_molecule;
@@ -410,6 +411,7 @@ static void update_idle_card (AtomixWindow *self)
   gtk_widget_set_visible (self->idle_label, idle->len > 0);
   g_string_free (idle, TRUE);
 
+  gtk_widget_set_visible (self->tips_label, saved_level < 0);
   gtk_widget_set_visible (self->resume_box, saved_level >= 0);
   if (saved_level >= 0)
     {
@@ -746,6 +748,7 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, paused_label);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, idle_card);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, idle_label);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, tips_label);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_box);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_level);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_molecule);
