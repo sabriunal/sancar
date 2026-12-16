@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:44+0300\n"
+"POT-Creation-Date: 2026-12-16 23:21+0300\n"
 "PO-Revision-Date: 2026-08-12 08:53+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: data/io.github.sabriunal.Sancar.desktop.in:2
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:82
-#: src/atomix-application.c:309 src/main.c:34
+#: src/atomix-application.c:310 src/main.c:34
 #, fuzzy
 msgid "Sancar"
 msgstr "原子结合"
@@ -31,7 +31,7 @@ msgstr "原子结合"
 msgid "Molecule puzzle game"
 msgstr "分子智力游戏"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:300
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:301
 msgid "A puzzle game about atoms and molecules"
 msgstr "一款智力游戏，将原子合成为分子"
 
@@ -484,50 +484,54 @@ msgid "Formula:"
 msgstr "分子式："
 
 #: src/atomix-application.c:287
-msgid "Port to GTK 4 and libadwaita"
+msgid "Made with the Claude Opus 5.5 model"
 msgstr ""
 
 #: src/atomix-application.c:288
-msgid "A layout for phones, with atoms pushed by a swipe"
+msgid "Port to GTK 4 and libadwaita"
 msgstr ""
 
 #: src/atomix-application.c:289
-msgid "Light, dark and high contrast styles"
+msgid "A layout for phones, with atoms pushed by a swipe"
 msgstr ""
 
 #: src/atomix-application.c:290
-msgid "Sharp SVG tiles, and a board that grows with the window"
+msgid "Light, dark and high contrast styles"
 msgstr ""
 
 #: src/atomix-application.c:291
-msgid "Practice of any level, with hints"
+msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr ""
 
 #: src/atomix-application.c:292
-msgid "Saved games that can be continued"
+msgid "Practice of any level, with hints"
 msgstr ""
 
 #: src/atomix-application.c:293
-msgid "Statistics in a side panel"
+msgid "Saved games that can be continued"
 msgstr ""
 
 #: src/atomix-application.c:294
+msgid "Statistics in a side panel"
+msgstr ""
+
+#: src/atomix-application.c:295
 msgid "A new icon and logo"
 msgstr ""
 
-#: src/atomix-application.c:301
+#: src/atomix-application.c:302
 msgid ""
 "Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
 "an official GNOME application."
 msgstr ""
 
-#: src/atomix-application.c:302
+#: src/atomix-application.c:303
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
 msgstr ""
 
-#: src/atomix-application.c:322
+#: src/atomix-application.c:323
 msgid "translator-credits"
 msgstr ""
 "Wang Li <charlesw1234@163.com>, 2002.\n"
@@ -537,20 +541,20 @@ msgstr ""
 "lumingzh <lumingzh@qq.com>, 2022-2026."
 
 #. where the game comes from
-#: src/atomix-application.c:325 src/atomix-application.c:335
+#: src/atomix-application.c:326 src/atomix-application.c:336
 msgid "GNOME Atomix"
 msgstr ""
 
-#: src/atomix-application.c:327
+#: src/atomix-application.c:328
 msgid "GNOME Atomix by"
 msgstr ""
 
-#: src/atomix-application.c:329
+#: src/atomix-application.c:330
 msgid "Ported to GTK 4 by"
 msgstr ""
 
-#: src/atomix-application.c:332
-msgid "Improvements Made with Claude Code, Using the Claude Opus 5.5 Model"
+#: src/atomix-application.c:333
+msgid "Improvements with Claude Code"
 msgstr ""
 
 #: src/atomix-window.c:224

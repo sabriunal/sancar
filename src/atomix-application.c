@@ -284,6 +284,7 @@ static void about_cb (GSimpleAction *action, GVariant *variant, gpointer data)
    * About dialog */
   const char *improvements[] =
     {
+      N_("Made with the Claude Opus 5.5 model"),
       N_("Port to GTK 4 and libadwaita"),
       N_("A layout for phones, with atoms pushed by a swipe"),
       N_("Light, dark and high contrast styles"),
@@ -329,7 +330,7 @@ static void about_cb (GSimpleAction *action, GVariant *variant, gpointer data)
   adw_about_dialog_add_credit_section (ADW_ABOUT_DIALOG (about), _("Ported to GTK 4 by"),
                                        porters);
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (about),
-                                                _("Improvements Made with Claude Code, Using the Claude Opus 5.5 Model"),
+                                                _("Improvements with Claude Code"),
                                                 translated);
 
   adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about), _("GNOME Atomix"),

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:44+0300\n"
+"POT-Creation-Date: 2026-12-16 23:21+0300\n"
 "PO-Revision-Date: 2026-09-20 01:33+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -27,7 +27,7 @@ msgstr ""
 # editor/interface.c:225
 #: data/io.github.sabriunal.Sancar.desktop.in:2
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 data/ui/window.ui:82
-#: src/atomix-application.c:309 src/main.c:34
+#: src/atomix-application.c:310 src/main.c:34
 msgid "Sancar"
 msgstr "Sancar"
 
@@ -36,7 +36,7 @@ msgstr "Sancar"
 msgid "Molecule puzzle game"
 msgstr "Molekül yapboz oyunu"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:300
+#: data/io.github.sabriunal.Sancar.desktop.in:4 src/atomix-application.c:301
 msgid "A puzzle game about atoms and molecules"
 msgstr "Atomlar ve moleküller hakkında bir yapboz oyunu"
 
@@ -502,44 +502,50 @@ msgid "Formula:"
 msgstr "Formül:"
 
 #: src/atomix-application.c:287
+msgid "Made with the Claude Opus 5.5 model"
+msgstr "Claude Opus 5.5 modeliyle yapıldı"
+
+#: src/atomix-application.c:288
 msgid "Port to GTK 4 and libadwaita"
 msgstr "GTK 4 ve libadwaita'ya geçiş"
 
-#: src/atomix-application.c:288
+#: src/atomix-application.c:289
 msgid "A layout for phones, with atoms pushed by a swipe"
 msgstr "Telefonlar için, atomların kaydırarak itildiği bir yerleşim"
 
-#: src/atomix-application.c:289
+#: src/atomix-application.c:290
 msgid "Light, dark and high contrast styles"
 msgstr "Açık, koyu ve yüksek karşıtlık görünümleri"
 
-#: src/atomix-application.c:290
+#: src/atomix-application.c:291
 msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr "Keskin SVG karolar ve pencereyle büyüyen bir oyun alanı"
 
-#: src/atomix-application.c:291
+#: src/atomix-application.c:292
 msgid "Practice of any level, with hints"
 msgstr "İpuçlarıyla, istenen seviyede alıştırma"
 
-#: src/atomix-application.c:292
+#: src/atomix-application.c:293
 msgid "Saved games that can be continued"
 msgstr "Kaldığı yerden sürdürülebilen kayıtlı oyunlar"
 
-#: src/atomix-application.c:293
+#: src/atomix-application.c:294
 msgid "Statistics in a side panel"
 msgstr "Yan panelde istatistikler"
 
-#: src/atomix-application.c:294
+#: src/atomix-application.c:295
 msgid "A new icon and logo"
 msgstr "Yeni simge ve logo"
 
-#: src/atomix-application.c:301
+#: src/atomix-application.c:302
 msgid ""
 "Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
 "an official GNOME application."
-msgstr "Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Resmi bir GNOME uygulaması değildir."
+msgstr ""
+"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Resmi "
+"bir GNOME uygulaması değildir."
 
-#: src/atomix-application.c:302
+#: src/atomix-application.c:303
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
@@ -547,28 +553,28 @@ msgstr ""
 "DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü'nü paylaşan Aziz "
 "Sancar'ın onuruna adlandırılmıştır."
 
-#: src/atomix-application.c:322
+#: src/atomix-application.c:323
 msgid "translator-credits"
 msgstr ""
 "Muhammet Kara <muhammetk@gmail.com>\n"
 "Kaan Özdinçer <kaanozdincer@gmail.com>"
 
 #. where the game comes from
-#: src/atomix-application.c:325 src/atomix-application.c:335
+#: src/atomix-application.c:326 src/atomix-application.c:336
 msgid "GNOME Atomix"
 msgstr "GNOME Atomix"
 
-#: src/atomix-application.c:327
+#: src/atomix-application.c:328
 msgid "GNOME Atomix by"
 msgstr "GNOME Atomix'i Yapanlar"
 
-#: src/atomix-application.c:329
+#: src/atomix-application.c:330
 msgid "Ported to GTK 4 by"
 msgstr "GTK 4'e Taşıyanlar"
 
-#: src/atomix-application.c:332
-msgid "Improvements Made with Claude Code, Using the Claude Opus 5.5 Model"
-msgstr "Claude Opus 5.5 Modeliyle, Claude Code Kullanılarak Yapılan İyileştirmeler"
+#: src/atomix-application.c:333
+msgid "Improvements with Claude Code"
+msgstr "Claude Code ile İyileştirmeler"
 
 #: src/atomix-window.c:224
 msgid "Select Level"
