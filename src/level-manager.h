@@ -35,7 +35,7 @@ LevelManager *level_manager_new (void);
 void level_manager_init_levels (LevelManager * lm);
 
 Level *level_manager_get_next_level (LevelManager * lm,
-				     Level * current_level);
+                                     Level * current_level);
 
 gboolean level_manager_is_last_level (LevelManager * lm, Level * level);
 

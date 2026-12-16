@@ -26,11 +26,11 @@ struct _Level
 {
   GObject parent_instance;
 
-  gchar *name;			/* name of the level */
-  gchar *formula;		/* formula of the compound */
+  gchar *name;                  /* name of the level */
+  gchar *formula;               /* formula of the compound */
   PlayField *environment;
-  PlayField *scenario;		/* starting situation */
-  PlayField *goal;		/* determines the end of the level */
+  PlayField *scenario;          /* starting situation */
+  PlayField *goal;              /* determines the end of the level */
 };
 
 Level *level_new (void);

@@ -25,7 +25,7 @@
 #include <librsvg/rsvg.h>
 
 /*=================================================================
- 
+
   Declaration of internal functions
 
   ---------------------------------------------------------------*/
@@ -36,7 +36,7 @@ static void destroy_theme_image (gpointer data);
 G_DEFINE_FINAL_TYPE (Theme, theme, G_TYPE_OBJECT)
 
 /*=================================================================
- 
+
   Theme creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -83,7 +83,7 @@ Theme *theme_new (void)
 }
 
 /*=================================================================
- 
+
   Theme functions
 
   ---------------------------------------------------------------*/
@@ -203,26 +203,26 @@ cairo_surface_t *theme_load_image_file (const gchar *uri, gint width, gint heigh
     {
       handle = rsvg_handle_new_from_gfile_sync (file, RSVG_HANDLE_FLAGS_NONE, NULL, &error);
       if (handle == NULL)
-	goto out;
+        goto out;
     }
 
   if (width <= 0 || height <= 0)
     {
       if (is_svg)
-	{
-	  gdouble w, h;
+        {
+          gdouble w, h;
 
-	  if (!rsvg_handle_get_intrinsic_size_in_pixels (handle, &w, &h))
-	    {
-	      g_set_error (&error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
-			   "image has no size of its own");
-	      goto out;
-	    }
-	  width = (gint) ceil (w);
-	  height = (gint) ceil (h);
-	}
+          if (!rsvg_handle_get_intrinsic_size_in_pixels (handle, &w, &h))
+            {
+              g_set_error (&error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
+                           "image has no size of its own");
+              goto out;
+            }
+          width = (gint) ceil (w);
+          height = (gint) ceil (h);
+        }
       else if (!get_bitmap_size (file, &width, &height, &error))
-	goto out;
+        goto out;
     }
 
   surface = create_surface (width, height);
@@ -235,7 +235,7 @@ cairo_surface_t *theme_load_image_file (const gchar *uri, gint width, gint heigh
 
       cairo_destroy (cr);
       if (!drawn)
-	g_clear_pointer (&surface, cairo_surface_destroy);
+        g_clear_pointer (&surface, cairo_surface_destroy);
     }
   else if (!draw_bitmap (file, surface, &error))
     g_clear_pointer (&surface, cairo_surface_destroy);
@@ -264,19 +264,19 @@ static cairo_surface_t *get_theme_image (Theme *theme, ThemeImage *ti)
                                          tw * THEME_RENDER_SCALE,
                                          th * THEME_RENDER_SCALE);
       if (ti->image == NULL)
-	ti->loading_failed = TRUE;
+        ti->loading_failed = TRUE;
       else if (ti->alpha < 255)
-	{
-	  cairo_surface_t *faded = create_surface (cairo_image_surface_get_width (ti->image),
-						   cairo_image_surface_get_height (ti->image));
-	  cairo_t *cr = cairo_create (faded);
+        {
+          cairo_surface_t *faded = create_surface (cairo_image_surface_get_width (ti->image),
+                                                   cairo_image_surface_get_height (ti->image));
+          cairo_t *cr = cairo_create (faded);
 
-	  cairo_set_source_surface (cr, ti->image, 0, 0);
-	  cairo_paint_with_alpha (cr, ti->alpha / 255.0);
-	  cairo_destroy (cr);
-	  cairo_surface_destroy (ti->image);
-	  ti->image = faded;
-	}
+          cairo_set_source_surface (cr, ti->image, 0, 0);
+          cairo_paint_with_alpha (cr, ti->alpha / 255.0);
+          cairo_destroy (cr);
+          cairo_surface_destroy (ti->image);
+          ti->image = faded;
+        }
     }
 
   return ti->image;
@@ -293,7 +293,7 @@ static void draw_sub_images (Theme *theme, Tile *tile, TileSubType sub_type, cai
       cairo_surface_t *image = get_theme_image (theme, ti);
 
       if (image == NULL)
-	continue;
+        continue;
 
       cairo_set_source_surface (cr, image, 0, 0);
       cairo_paint (cr);
@@ -319,7 +319,7 @@ gboolean theme_apply_decoration (Theme *theme, Tile *tile)
 
   n_decorations = g_slist_length (ti->decorations);
   decor_id = GPOINTER_TO_QUARK (g_slist_nth_data (ti->decorations,
-					counter++ % n_decorations));
+                                        counter++ % n_decorations));
   tile_add_sub_id (tile, decor_id, TILE_SUB_OVERLAY);
 
   return TRUE;
@@ -424,7 +424,7 @@ GQuark theme_add_image (Theme *theme, const gchar *src, gint alpha)
   ti->id = g_quark_from_string (filename);
 
   g_datalist_id_set_data_full (&theme->images,
-			       ti->id, ti, destroy_theme_image);
+                               ti->id, ti, destroy_theme_image);
 
   g_free (filename);
 

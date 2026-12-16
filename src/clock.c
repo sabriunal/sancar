@@ -25,8 +25,8 @@ struct _Clock
   GtkWidget *label;
   GTimer *timer;
   guint timer_id;
-  gint limit;			/* seconds, 0 for none */
-  gint offset;			/* seconds counted before the timer started */
+  gint limit;                   /* seconds, 0 for none */
+  gint offset;                  /* seconds counted before the timer started */
   gboolean limit_reached;
 };
 

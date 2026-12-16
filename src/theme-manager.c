@@ -144,7 +144,7 @@ static GMarkupParser theme_parser =
 G_DEFINE_FINAL_TYPE (ThemeManager, theme_manager, G_TYPE_OBJECT)
 
 /*=================================================================
- 
+
   Theme_Manager creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -157,9 +157,9 @@ static void theme_manager_class_init (ThemeManagerClass *klass)
 static void theme_manager_init (ThemeManager *tm)
 {
   tm->themes = g_hash_table_new_full ((GHashFunc) g_str_hash,
-					(GCompareFunc) g_str_equal,
-					(GDestroyNotify) g_free,
-					(GDestroyNotify) g_free);
+                                        (GCompareFunc) g_str_equal,
+                                        (GDestroyNotify) g_free,
+                                        (GDestroyNotify) g_free);
 }
 
 static void theme_manager_finalize (GObject *object)
@@ -247,7 +247,7 @@ static void add_theme (ThemeManager *tm, gchar *themename, const gchar *dir_uri)
 }
 
 /* =======================================================================
-  
+
                       Theme loading stuff
 
   ======================================================================== */

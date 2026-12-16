@@ -29,7 +29,7 @@
 
 /* how long the application waits for the scores to be written when it
  * closes, so that it does not hang if writing never ends */
-#define SCORE_WRITE_TIMEOUT 5	/* seconds */
+#define SCORE_WRITE_TIMEOUT 5   /* seconds */
 
 struct _AtomixApplication
 {
@@ -44,7 +44,7 @@ struct _AtomixApplication
 
   GamesScoresContext *high_scores;
   GamesScoresCategory *current_category;
-  guint pending_scores;		/* scores being written */
+  guint pending_scores;         /* scores being written */
   guint score_timeout_id;
 };
 

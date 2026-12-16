@@ -51,7 +51,7 @@ PlayField *playfield_strip (PlayField * pf);
 PlayField *playfield_copy (PlayField * pf);
 
 void playfield_swap_tiles (PlayField * pf, guint src_row, guint src_col,
-			   guint dest_row, guint dest_col);
+                           guint dest_row, guint dest_col);
 
 void playfield_print (PlayField * pf);
 

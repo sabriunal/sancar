@@ -39,7 +39,7 @@ Goal *goal_new (PlayField * pf);
 PlayField *goal_get_playfield (Goal * goal);
 
 gboolean goal_reached (Goal * goal, PlayField * pf,
-		       guint row_anchor, guint col_anchor);
+                       guint row_anchor, guint col_anchor);
 
 void goal_print (Goal * goal);
 

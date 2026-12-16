@@ -20,8 +20,8 @@
 
 struct _UndoHistory
 {
-  GSList *done;			/* the moves made, the last one first */
-  GSList *undone;		/* the moves undone, the last one first */
+  GSList *done;                 /* the moves made, the last one first */
+  GSList *undone;               /* the moves undone, the last one first */
 };
 
 UndoHistory *undo_history_new (void)

@@ -28,7 +28,7 @@ struct _AtomixScaleBin
   GtkWidget parent_instance;
   GtkWidget *child;
   double min_scale;
-  double max_scale;	/* 0 when the child may grow without limit */
+  double max_scale;     /* 0 when the child may grow without limit */
 };
 
 G_DEFINE_FINAL_TYPE (AtomixScaleBin, atomix_scale_bin, GTK_TYPE_WIDGET)

@@ -26,7 +26,7 @@
 static void level_finalize (GObject *object);
 
 /*=================================================================
- 
+
   Level creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -34,7 +34,7 @@ static void level_finalize (GObject *object);
 G_DEFINE_FINAL_TYPE (Level, level, G_TYPE_OBJECT)
 
 /*=================================================================
- 
+
   Level creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -145,7 +145,7 @@ level_parser_start_element (GMarkupParseContext  *context,
     level->name = g_strdup (prop_value);
 
     prop_value = get_attribute_value ("formula", attribute_names, attribute_values);
-    level->formula = g_strdup (prop_value); 
+    level->formula = g_strdup (prop_value);
   } else if (!g_strcmp0 (element_name, "environment") ||
              !g_strcmp0 (element_name, "goal") ||
              !g_strcmp0 (element_name, "scenario"))
@@ -160,7 +160,7 @@ level_parser_start_element (GMarkupParseContext  *context,
 
     g_markup_parse_context_push (context, &playfield_parser, playfield);
   }
-  
+
 }
 
 void

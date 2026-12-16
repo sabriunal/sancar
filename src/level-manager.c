@@ -45,7 +45,7 @@ struct _LevelManager
 G_DEFINE_FINAL_TYPE (LevelManager, level_manager, G_TYPE_OBJECT)
 
 /*=================================================================
- 
+
   Level_Manager creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -58,9 +58,9 @@ static void level_manager_class_init (LevelManagerClass *klass)
 static void level_manager_init (LevelManager *tm)
 {
   tm->levels = g_hash_table_new_full ((GHashFunc) g_str_hash,
-					(GCompareFunc) g_str_equal,
-					(GDestroyNotify) g_free,
-					(GDestroyNotify) g_free);
+                                        (GCompareFunc) g_str_equal,
+                                        (GDestroyNotify) g_free,
+                                        (GDestroyNotify) g_free);
 }
 
 static void level_manager_finalize (GObject *object)
@@ -80,7 +80,7 @@ LevelManager *level_manager_new (void)
 }
 
 /*=================================================================
- 
+
   Level_Manager level sequence parsing
 
   ---------------------------------------------------------------*/
@@ -97,9 +97,9 @@ sequence_parser_start_element (GMarkupParseContext  *context,
 
   if (!g_strcmp0 (element_name, "level")) {
     prop_value = get_attribute_value ("name", attribute_names, attribute_values);
-    lm->level_seq = g_list_append (lm->level_seq, 
+    lm->level_seq = g_list_append (lm->level_seq,
                                      g_strdup (prop_value));
-  } else if (g_strcmp0 (element_name, "levelsequence") && 
+  } else if (g_strcmp0 (element_name, "levelsequence") &&
              g_strcmp0 (element_name, "text")) {
     g_warning ("Ignoring sequence xml tag: %s", element_name);
   }
@@ -155,9 +155,9 @@ void level_manager_init_levels (LevelManager *lm)
       create_level_sequence (lm, sequence_file);
 
       if (g_list_length (lm->level_seq) == 0)
-	{
-	  g_warning ("Couldn’t find level sequence description.");
-	}
+        {
+          g_warning ("Couldn’t find level sequence description.");
+        }
     }
 
   /* search for all levels: those of the user come first, and take the
@@ -254,14 +254,14 @@ Level *level_manager_get_next_level (LevelManager *lm, Level *current_level)
     {
       GList *result;
       result =
-	g_list_find_custom (lm->level_seq, level_get_name (current_level),
-			    (GCompareFunc) g_ascii_strcasecmp);
+        g_list_find_custom (lm->level_seq, level_get_name (current_level),
+                            (GCompareFunc) g_ascii_strcasecmp);
       if (result != NULL)
-	{
-	  result = result->next;
-	  if (result != NULL)
-	    levelname = (gchar *) result->data;
-	}
+        {
+          result = result->next;
+          if (result != NULL)
+            levelname = (gchar *) result->data;
+        }
     }
 
   if (levelname != NULL)

@@ -26,26 +26,26 @@
 
 typedef struct
 {
-  GQuark id;			/* the id */
-  gchar *file;			/* URI of the image file */
-  gboolean loading_failed;	/* if once the image loading failed. */
-  cairo_surface_t *image;	/* the image at the size tiles are rendered */
-  gint alpha;			/* alpha value to use for overy-/underlay */
-  GSList *decorations;		/* possible decoration images */
+  GQuark id;                    /* the id */
+  gchar *file;                  /* URI of the image file */
+  gboolean loading_failed;      /* if once the image loading failed. */
+  cairo_surface_t *image;       /* the image at the size tiles are rendered */
+  gint alpha;                   /* alpha value to use for overy-/underlay */
+  GSList *decorations;          /* possible decoration images */
 } ThemeImage;
 
 struct _Theme
 {
   GObject parent_instance;
 
-  gchar *name;			/* name of the theme */
-  gchar *path;			/* URI of the theme directory */
+  gchar *name;                  /* name of the theme */
+  gchar *path;                  /* URI of the theme directory */
 
-  gint tile_width;		/* width of each tile */
-  gint tile_height;		/* height of each tile */
-  GdkRGBA bg_color;		/* background color */
+  gint tile_width;              /* width of each tile */
+  gint tile_height;             /* height of each tile */
+  GdkRGBA bg_color;             /* background color */
 
-  GData *images;		/* key/data list for all the images */
+  GData *images;                /* key/data list for all the images */
 };
 
 

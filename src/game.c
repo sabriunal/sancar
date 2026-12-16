@@ -41,9 +41,9 @@ struct _AtomixGame
   Goal *goal;
   gint level_no;
   guint score;
-  gboolean practice;		/* a game started from a chosen level: not scored */
-  gboolean celebrating;		/* the molecule is built, the level ends soon */
-  guint last_score;		/* score of the last scored game */
+  gboolean practice;            /* a game started from a chosen level: not scored */
+  gboolean celebrating;         /* the molecule is built, the level ends soon */
+  guint last_score;             /* score of the last scored game */
   gboolean has_last_score;
 };
 

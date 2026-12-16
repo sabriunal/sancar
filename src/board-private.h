@@ -35,14 +35,14 @@ G_BEGIN_DECLS
 
 typedef struct
 {
-  guint tick_id;		/* non-zero while an atom is moving */
-  GtkWidget *item;		/* the moving atom */
+  guint tick_id;                /* non-zero while an atom is moving */
+  GtkWidget *item;              /* the moving atom */
   gint dest_row;
   gint dest_col;
-  gint start_x, start_y;	/* positions on the canvas */
+  gint start_x, start_y;        /* positions on the canvas */
   gint end_x, end_y;
-  gint64 start_time;		/* frame time of the first frame, 0 before it */
-  gint64 duration;		/* in microseconds */
+  gint64 start_time;            /* frame time of the first frame, 0 before it */
+  gint64 duration;              /* in microseconds */
 } AnimData;
 
 typedef struct
@@ -74,19 +74,19 @@ struct _AtomixBoard
 
   GtkFixed *canvas;
   Theme *theme;
-  PlayField *env;		/* the walls and the floor */
-  PlayField *sce;		/* the atoms, and the walls they stop at */
-  PlayField *shadow;		/* the shadows of the walls */
-  Goal *goal;			/* the molecule to build */
-  gboolean playable;		/* whether the player may move atoms */
+  PlayField *env;               /* the walls and the floor */
+  PlayField *sce;               /* the atoms, and the walls they stop at */
+  PlayField *shadow;            /* the shadows of the walls */
+  Goal *goal;                   /* the molecule to build */
+  gboolean playable;            /* whether the player may move atoms */
 
   AnimData anim;
-  guint celebration_id;		/* non-zero while the molecule is celebrated */
-  gint64 celebration_start;	/* frame time of its first frame */
-  GSList *celebrated;		/* its atoms, in the order they bounce */
+  guint celebration_id;         /* non-zero while the molecule is celebrated */
+  gint64 celebration_start;     /* frame time of its first frame */
+  GSList *celebrated;           /* its atoms, in the order they bounce */
   SelectorData selector;
-  GSList *moveables;		/* the widgets of the atoms */
-  GSList *items;		/* the widgets of the level */
+  GSList *moveables;            /* the widgets of the atoms */
+  GSList *items;                /* the widgets of the level */
   GtkWidget *logo;
   GtkEventController *key_controller;
   UndoHistory *history;

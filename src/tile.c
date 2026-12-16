@@ -36,7 +36,7 @@ struct _Tile
 G_DEFINE_FINAL_TYPE (Tile, tile, G_TYPE_OBJECT)
 
 /*=================================================================
- 
+
   Tile creation, initialisation and clean up
 
   ---------------------------------------------------------------*/
@@ -71,7 +71,7 @@ Tile *tile_new (TileType type)
 }
 
 /*=================================================================
- 
+
   Tile functions
 
   ---------------------------------------------------------------*/
@@ -90,12 +90,12 @@ Tile *tile_copy (Tile *tile)
     {
       sub_id = tile->sub_id_list[i];
       for (; sub_id != NULL; sub_id = sub_id->next)
-	{
-	  id = GPOINTER_TO_QUARK (sub_id->data);
-	  tile_copy->sub_id_list[i] =
-	    g_slist_append (tile_copy->sub_id_list[i],
-			    GQUARK_TO_POINTER (id));
-	}
+        {
+          id = GPOINTER_TO_QUARK (sub_id->data);
+          tile_copy->sub_id_list[i] =
+            g_slist_append (tile_copy->sub_id_list[i],
+                            GQUARK_TO_POINTER (id));
+        }
     }
 
   return tile_copy;
@@ -133,7 +133,7 @@ void tile_add_sub_id (Tile *tile, guint id, TileSubType sub_type)
 
   tile->sub_id_list[sub_type] =
     g_slist_insert_sorted (tile->sub_id_list[sub_type],
-			   GQUARK_TO_POINTER (id), list_compare_func);
+                           GQUARK_TO_POINTER (id), list_compare_func);
 }
 
 void tile_set_base_id (Tile *tile, GQuark id)
@@ -163,15 +163,15 @@ gboolean tile_is_equal (Tile *tile, Tile *comp)
       elem = tile->sub_id_list[i];
       comp_elem = comp->sub_id_list[i];
       for (; elem != NULL && comp_elem != NULL;
-	   elem = elem->next, comp_elem = comp_elem->next)
-	{
-	  if (GPOINTER_TO_QUARK (elem->data) !=
-	      GPOINTER_TO_QUARK (comp_elem->data))
-	    return FALSE;
-	}
+           elem = elem->next, comp_elem = comp_elem->next)
+        {
+          if (GPOINTER_TO_QUARK (elem->data) !=
+              GPOINTER_TO_QUARK (comp_elem->data))
+            return FALSE;
+        }
 
       if (elem != NULL || comp_elem != NULL)
-	return FALSE;
+        return FALSE;
     }
 
   return TRUE;
@@ -214,7 +214,7 @@ void tile_print (Tile *tile)
 }
 
 /*=================================================================
- 
+
   Tile load/parse functions
 
   ---------------------------------------------------------------*/
@@ -282,7 +282,7 @@ tile_parser_start_element (GMarkupParseContext  *context,
 {
   TextData *text_data = NULL;
 
-  if (!g_strcmp0 (element_name, "underlay") || 
+  if (!g_strcmp0 (element_name, "underlay") ||
       !g_strcmp0 (element_name, "overlay"))
   {
     text_data = g_slice_new (TextData);
@@ -301,7 +301,7 @@ tile_parser_end_element (GMarkupParseContext  *context,
   GQuark sub_id;
   Tile *tile = user_data;
 
-  if (!g_strcmp0 (element_name, "underlay") || 
+  if (!g_strcmp0 (element_name, "underlay") ||
       !g_strcmp0 (element_name, "overlay"))
   {
     text_data = g_markup_parse_context_pop (context);

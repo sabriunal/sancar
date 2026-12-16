@@ -77,10 +77,10 @@ static void playfield_finalize (GObject *object)
   for (row = 0; row < pf->n_rows; row++)
     for (col = 0; col < pf->n_cols; col++)
       {
-	Tile *tile = get_tile (pf, row, col);
+        Tile *tile = get_tile (pf, row, col);
 
-	if (tile)
-	  g_object_unref (tile);
+        if (tile)
+          g_object_unref (tile);
       }
   g_free (pf->matrix);
 
@@ -201,7 +201,7 @@ PlayField *playfield_copy (PlayField *pf)
 }
 
 void playfield_swap_tiles (PlayField *pf, guint src_row, guint src_col,
-			   guint dest_row, guint dest_col)
+                           guint dest_row, guint dest_col)
 {
   Tile *src_tile;
   Tile *dest_tile;
@@ -213,7 +213,7 @@ void playfield_swap_tiles (PlayField *pf, guint src_row, guint src_col,
   n_cols = pf->n_cols;
 
   g_return_if_fail (src_row < n_rows && dest_row < n_cols &&
-		    src_col < n_cols && dest_col < n_cols);
+                    src_col < n_cols && dest_col < n_cols);
 
   src_tile = get_tile (pf, src_row, src_col);
   if (src_tile)
@@ -248,16 +248,16 @@ PlayField *playfield_strip (PlayField *pf)
   for (row = 0; row < pf->n_rows; row++)
     {
       for (col = 0; col < pf->n_cols; col++)
-	{
-	  Tile *tile = get_tile (pf, row, col);
-	  if (tile != NULL)
-	    {
-	      max_row = MAX (max_row, row);
-	      min_row = MIN (min_row, row);
-	      max_col = MAX (max_col, col);
-	      min_col = MIN (min_col, col);
-	    }
-	}
+        {
+          Tile *tile = get_tile (pf, row, col);
+          if (tile != NULL)
+            {
+              max_row = MAX (max_row, row);
+              min_row = MIN (min_row, row);
+              max_col = MAX (max_col, col);
+              min_col = MIN (min_col, col);
+            }
+        }
     }
 
   /* number of columns and rows in the stripped playfield */
@@ -273,10 +273,10 @@ PlayField *playfield_strip (PlayField *pf)
   for (row = min_row; row <= max_row; row++)
     for (col = min_col; col <= max_col; col++)
       {
-	Tile *tile;
-	tile = get_tile (pf, row, col);
+        Tile *tile;
+        tile = get_tile (pf, row, col);
 
-	playfield_set_tile (stripped_pf, row - min_row, col - min_col, tile);
+        playfield_set_tile (stripped_pf, row - min_row, col - min_col, tile);
       }
 
   return stripped_pf;
@@ -288,7 +288,7 @@ Tile *playfield_get_tile (PlayField *pf, guint row, guint col)
 
   g_return_val_if_fail (IS_PLAYFIELD (pf), NULL);
   g_return_val_if_fail (row < pf->n_rows
-			&& col < pf->n_cols, NULL);
+                        && col < pf->n_cols, NULL);
 
   tile = get_tile (pf, row, col);
   if (tile)
@@ -321,13 +321,13 @@ void playfield_print (PlayField *pf)
   for (row = 0; row < pf->n_rows; row++)
     {
       for (col = 0; col < pf->n_cols; col++)
-	{
-	  tile = get_tile (pf, row, col);
-	  if (tile)
-	    tile_print (tile);
-	  else
-	    g_print ("NULL ");
-	}
+        {
+          tile = get_tile (pf, row, col);
+          if (tile)
+            tile_print (tile);
+          else
+            g_print ("NULL ");
+        }
       g_print ("\n");
     }
   g_print ("\n");
@@ -395,14 +395,14 @@ typedef struct
 
 static const offset env_offset[8] =
   {
-    {-1, 0},			/* ENV_TOP */
-    {0, 1},			/* ENV_RIGHT */
-    {1, 0},			/* ENV_BOTTOM */
-    {0, -1},			/* ENV_LEFT */
-    {-1, 1},			/* ENV_TOP_RIGHT */
-    {1, 1},			/* ENV_BOTTOM_RIGHT */
-    {1, -1},			/* ENV_BOTTOM_LEFT */
-    {-1, -1}			/* ENV_TOP_LEFT */
+    {-1, 0},                    /* ENV_TOP */
+    {0, 1},                     /* ENV_RIGHT */
+    {1, 0},                     /* ENV_BOTTOM */
+    {0, -1},                    /* ENV_LEFT */
+    {-1, 1},                    /* ENV_TOP_RIGHT */
+    {1, 1},                     /* ENV_BOTTOM_RIGHT */
+    {1, -1},                    /* ENV_BOTTOM_LEFT */
+    {-1, -1}                    /* ENV_TOP_LEFT */
   };
 
 static TileType get_env_tile_type (PlayField *pf, guint row, guint col)
@@ -435,7 +435,7 @@ static void create_tile_env (PlayField *pf, gint row, gint col, int tile_env[])
   for (i = ENV_TOP; i < ENV_LAST; i++)
     {
       type = get_env_tile_type (pf, row + env_offset[i].row,
-				col + env_offset[i].col);
+                                col + env_offset[i].col);
       tile_env[i] = (int) type;
     }
 }
@@ -457,10 +457,10 @@ static Tile *convert_wall_tiles (Tile *tile, int tile_env[])
   for (i = ENV_LEFT; i >= ENV_TOP; i--)
     {
       if (tile_env[i] == TILE_TYPE_WALL)
-	wall_id = wall_id + 1;
+        wall_id = wall_id + 1;
 
       if (i != ENV_TOP)
-	wall_id = wall_id << 1;
+        wall_id = wall_id << 1;
     }
   tile_set_base_id (new_tile, wall_map[wall_id].id);
 
@@ -486,8 +486,8 @@ PlayField *playfield_generate_environment (PlayField *pf, Theme *theme)
 
   env_pf = playfield_new ();
   playfield_set_matrix_size (env_pf,
-			     playfield_get_n_rows (pf),
-			     playfield_get_n_cols (pf));
+                             playfield_get_n_rows (pf),
+                             playfield_get_n_cols (pf));
 
   min_wall[0] = 10000;
   min_wall[1] = 10000;
@@ -498,26 +498,26 @@ PlayField *playfield_generate_environment (PlayField *pf, Theme *theme)
   for (row = 0; row < pf->n_rows; row++)
     {
       for (col = 0; col < pf->n_cols; col++)
-	{
-	  create_tile_env (pf, row, col, tile_env);
-	  tile = get_tile (pf, row, col);
+        {
+          create_tile_env (pf, row, col, tile_env);
+          tile = get_tile (pf, row, col);
 
-	  env_tile = convert_wall_tiles (tile, tile_env);
+          env_tile = convert_wall_tiles (tile, tile_env);
 
-	  playfield_set_tile (env_pf, row, col, env_tile);
+          playfield_set_tile (env_pf, row, col, env_tile);
 
-	  if (env_tile)
-	    {
-	      if (tile_get_tile_type (env_tile) == TILE_TYPE_WALL)
-		{
-		  min_wall[0] = MIN (min_wall[0], row);
-		  min_wall[1] = MIN (min_wall[1], col);
-		  max_wall[0] = MAX (max_wall[0], row);
-		  max_wall[1] = MAX (max_wall[1], col);
-		}
-	      g_object_unref (env_tile);
-	    }
-	}
+          if (env_tile)
+            {
+              if (tile_get_tile_type (env_tile) == TILE_TYPE_WALL)
+                {
+                  min_wall[0] = MIN (min_wall[0], row);
+                  min_wall[1] = MIN (min_wall[1], col);
+                  max_wall[0] = MAX (max_wall[0], row);
+                  max_wall[1] = MAX (max_wall[1], col);
+                }
+              g_object_unref (env_tile);
+            }
+        }
     }
 
   /* apply decoration to some of the tiles */
@@ -525,14 +525,14 @@ PlayField *playfield_generate_environment (PlayField *pf, Theme *theme)
     (max_wall[0] - min_wall[0]) * (max_wall[1] - min_wall[1]) * 0.03;
   while (n_decor_tiles--)
     {
-      max_try = 4;		/* maximum number of tries */
+      max_try = 4;              /* maximum number of tries */
 
       do
-	{
-	  row = g_random_int_range (min_wall[0], max_wall[0]);
-	  col = g_random_int_range (min_wall[1], max_wall[1]);
-	  tile = get_tile (env_pf, row, col);
-	}
+        {
+          row = g_random_int_range (min_wall[0], max_wall[0]);
+          col = g_random_int_range (min_wall[1], max_wall[1]);
+          tile = get_tile (env_pf, row, col);
+        }
       while (!theme_apply_decoration (theme, tile) && max_try--);
     }
 
@@ -552,36 +552,36 @@ static Tile *convert_shadow_tiles (Tile *tile, int tile_env[])
       type = tile_get_tile_type (tile);
 
       if (type != TILE_TYPE_FLOOR)
-	return NULL;
+        return NULL;
     }
 
   if (tile_env[ENV_LEFT] == TILE_TYPE_WALL &&
       tile_env[ENV_TOP] == TILE_TYPE_WALL)
-    base_id = 6;		/* top-left */
+    base_id = 6;                /* top-left */
 
   else if (tile_env[ENV_TOP_LEFT] != TILE_TYPE_WALL &&
-	   tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
-	   tile_env[ENV_TOP] == TILE_TYPE_WALL)
+           tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
+           tile_env[ENV_TOP] == TILE_TYPE_WALL)
     base_id = 2;
 
   else if (tile_env[ENV_TOP_LEFT] != TILE_TYPE_WALL &&
-	   tile_env[ENV_LEFT] == TILE_TYPE_WALL &&
-	   tile_env[ENV_TOP] != TILE_TYPE_WALL)
+           tile_env[ENV_LEFT] == TILE_TYPE_WALL &&
+           tile_env[ENV_TOP] != TILE_TYPE_WALL)
     base_id = 5;
 
   else if (tile_env[ENV_TOP_LEFT] == TILE_TYPE_WALL &&
-	   tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
-	   tile_env[ENV_TOP] != TILE_TYPE_WALL)
+           tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
+           tile_env[ENV_TOP] != TILE_TYPE_WALL)
     base_id = 4;
 
   else if (tile_env[ENV_TOP_LEFT] == TILE_TYPE_WALL &&
-	   tile_env[ENV_LEFT] == TILE_TYPE_WALL &&
-	   tile_env[ENV_TOP] != TILE_TYPE_WALL)
+           tile_env[ENV_LEFT] == TILE_TYPE_WALL &&
+           tile_env[ENV_TOP] != TILE_TYPE_WALL)
     base_id = 3;
 
   else if (tile_env[ENV_TOP_LEFT] == TILE_TYPE_WALL &&
-	   tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
-	   tile_env[ENV_TOP] == TILE_TYPE_WALL)
+           tile_env[ENV_LEFT] != TILE_TYPE_WALL &&
+           tile_env[ENV_TOP] == TILE_TYPE_WALL)
     base_id = 1;
 
   if (base_id)
@@ -615,28 +615,28 @@ PlayField *playfield_generate_shadow (PlayField *pf)
 
   env_pf = playfield_new ();
   playfield_set_matrix_size (env_pf,
-			     playfield_get_n_rows (pf) + 1,
-			     playfield_get_n_cols (pf) + 1);
+                             playfield_get_n_rows (pf) + 1,
+                             playfield_get_n_cols (pf) + 1);
 
   /* determine the really used playfield size */
   for (row = 0; row <= pf->n_rows; row++)
     {
       for (col = 0; col <= pf->n_cols; col++)
-	{
-	  create_tile_env (pf, row, col, tile_env);
+        {
+          create_tile_env (pf, row, col, tile_env);
 
-	  if (row != pf->n_rows && col != pf->n_cols)
-	    tile = get_tile (pf, row, col);
-	  else
-	    tile = NULL;
+          if (row != pf->n_rows && col != pf->n_cols)
+            tile = get_tile (pf, row, col);
+          else
+            tile = NULL;
 
-	  env_tile = convert_shadow_tiles (tile, tile_env);
+          env_tile = convert_shadow_tiles (tile, tile_env);
 
-	  playfield_set_tile (env_pf, row, col, env_tile);
+          playfield_set_tile (env_pf, row, col, env_tile);
 
-	  if (env_tile)
-	    g_object_unref (env_tile);
-	}
+          if (env_tile)
+            g_object_unref (env_tile);
+        }
     }
 
   return env_pf;
@@ -730,7 +730,7 @@ playfield_parser_start_element (GMarkupParseContext  *context,
 
     current = get_attribute_value ("col", attribute_names, attribute_values);
     number = atoi (current);
-    
+
     tile_data->col = (guint) number;
     tile_data->tile = NULL;
     g_markup_parse_context_push (context, &position_parser, tile_data);

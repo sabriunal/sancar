@@ -28,8 +28,8 @@ struct _GoalView
 {
   GtkFixed *fixed;
   Theme *theme;
-  Goal *goal;			/* the goal shown, if any */
-  GSList *items;		/* the widgets of the atoms */
+  Goal *goal;                   /* the goal shown, if any */
+  GSList *items;                /* the widgets of the atoms */
 };
 
 GoalView *goal_view_new (Theme *theme, GtkFixed *fixed)
