@@ -48,6 +48,8 @@ struct _AtomixGame
   GCancellable *hint_search;	/* non-NULL while a hint is searched */
   GArray *hint_path;		/* the way to the molecule found for a hint */
   GVariant *hint_moves;		/* the moves made when it was found */
+  guint hints_given;		/* on this level */
+  guint hint_path_limit;	/* the hints a way found allows on it */
   gboolean has_last_score;
 };
 
@@ -139,6 +141,8 @@ static void setup_level (AtomixGame *self)
   PlayField *sce_pf;
 
   self->celebrating = FALSE;
+  self->hints_given = 0;
+  self->hint_path_limit = G_MAXUINT;
 
   if (self->level == NULL)
     return;
@@ -616,6 +620,33 @@ guint atomix_game_get_moves_before_hint (AtomixGame *self)
   return n_moves < MOVES_BEFORE_HINT ? MOVES_BEFORE_HINT - n_moves : 0;
 }
 
+/* Hints are few: more on the later levels, which are harder, but never so
+ * many that they build a good part of the molecule. The first way found
+ * on a level allows a hint for every fourth of its moves at most: as
+ * the way found may be longer than the shortest one, that keeps them
+ * well under half of the moves the molecule needs. */
+#define HINTS_ON_FIRST_LEVEL 3
+#define LEVELS_FOR_ONE_MORE_HINT 3
+#define MOVES_FOR_ONE_HINT 4
+
+static guint hint_limit (AtomixGame *self)
+{
+  guint limit = HINTS_ON_FIRST_LEVEL + (MAX (self->level_no, 1) - 1) / LEVELS_FOR_ONE_MORE_HINT;
+
+  return MIN (limit, self->hint_path_limit);
+}
+
+/* how many hints are left on this level */
+guint atomix_game_get_hints_left (AtomixGame *self)
+{
+  guint limit;
+
+  g_return_val_if_fail (ATOMIX_IS_GAME (self), 0);
+
+  limit = hint_limit (self);
+  return self->hints_given < limit ? limit - self->hints_given : 0;
+}
+
 /* hints are for practice: a scored game is played without them */
 gboolean atomix_game_can_hint (AtomixGame *self)
 {
@@ -703,7 +734,10 @@ static void find_hint (GTask *task, gpointer source, gpointer task_data,
 static void show_hint (AtomixGame *self, const SolverMove *move)
 {
   if (move != NULL)
-    atomix_board_show_hint (self->board, move->row, move->col, move->direction);
+    {
+      atomix_board_show_hint (self->board, move->row, move->col, move->direction);
+      self->hints_given++;
+    }
 
   g_signal_emit (self, signals[HINT], 0, move != NULL);
   changed (self);
@@ -730,6 +764,8 @@ static void hint_found (GObject *source, GAsyncResult *result, gpointer data)
     {
       self->hint_path = path;
       self->hint_moves = g_variant_ref_sink (atomix_board_save_moves (self->board));
+      if (self->hint_path_limit == G_MAXUINT)
+        self->hint_path_limit = self->hints_given + MAX (path->len / MOVES_FOR_ONE_HINT, 1);
       show_hint (self, &g_array_index (path, SolverMove, 0));
     }
   else
@@ -752,7 +788,7 @@ void atomix_game_hint (AtomixGame *self)
   g_return_if_fail (ATOMIX_IS_GAME (self));
 
   if (!atomix_game_can_hint (self) || atomix_board_get_scenario (self->board) == NULL ||
-      atomix_game_get_moves_before_hint (self) > 0)
+      atomix_game_get_moves_before_hint (self) > 0 || atomix_game_get_hints_left (self) == 0)
     return;
 
   if (next_path_move (self, &next))

@@ -46,6 +46,7 @@ struct _AtomixWindow
   GtkWidget *bottom_pause_button;
   GtkWidget *menu_button;
   AdwToastOverlay *toast_overlay;
+  AdwToast *hint_toast;		/* the last one about hints, while shown */
   GtkWidget *game_fixed;
   GtkWidget *game_scale_bin;
   GtkWidget *paused_label;
@@ -155,6 +156,26 @@ static void game_redo_cb (GSimpleAction *action, GVariant *parameter, gpointer d
   focus_board (self);
 }
 
+static void on_hint_toast_dismissed (AdwToast *toast, AtomixWindow *self)
+{
+  if (self->hint_toast == toast)
+    self->hint_toast = NULL;
+}
+
+/* a toast about hints takes the place of the one before, so that they
+ * do not wait in turn while hints are asked for one after the other */
+static void show_hint_toast (AtomixWindow *self, const gchar *title)
+{
+  AdwToast *toast = adw_toast_new (title);
+
+  if (self->hint_toast != NULL)
+    adw_toast_dismiss (self->hint_toast);
+
+  self->hint_toast = toast;
+  g_signal_connect_object (toast, "dismissed", G_CALLBACK (on_hint_toast_dismissed), self, 0);
+  adw_toast_overlay_add_toast (self->toast_overlay, toast);
+}
+
 static void game_hint_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
 {
   AtomixWindow *self = data;
@@ -168,8 +189,10 @@ static void game_hint_cb (GSimpleAction *action, GVariant *parameter, gpointer d
                                    "Try a little alone first: a hint is given after %u more moves",
                                    moves), moves);
 
-      adw_toast_overlay_add_toast (self->toast_overlay, adw_toast_new (title));
+      show_hint_toast (self, title);
     }
+  else if (atomix_game_get_hints_left (self->game) == 0)
+    show_hint_toast (self, _("No hints are left on this level"));
   else
     atomix_game_hint (self->game);
 
@@ -559,9 +582,19 @@ static void on_game_ended (AtomixGame *game, guint score, AtomixWindow *self)
 
 static void on_hint (AtomixGame *game, gboolean found, AtomixWindow *self)
 {
+  guint left = atomix_game_get_hints_left (game);
+  g_autofree gchar *title = NULL;
+
   if (!found)
-    adw_toast_overlay_add_toast (self->toast_overlay,
-                                 adw_toast_new (_("No hint found for this position")));
+    title = g_strdup (_("No hint found for this position"));
+  else if (left == 0)
+    title = g_strdup (_("That was the last hint on this level"));
+  else
+    /* Translators: shown with a hint: how many more can be asked for */
+    title = g_strdup_printf (ngettext ("%u hint left on this level",
+                                       "%u hints left on this level", left), left);
+
+  show_hint_toast (self, title);
 }
 
 static void on_time_up (AtomixGame *game, AtomixWindow *self)

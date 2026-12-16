@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 23:25+0300\n"
+"POT-Creation-Date: 2026-12-16 23:42+0300\n"
 "PO-Revision-Date: 2026-09-20 01:33+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -442,7 +442,7 @@ msgid "About Sancar"
 msgstr "Sancar Hakkında"
 
 # editor/interface.c:2030
-#: data/ui/window.ui:94 src/atomix-window.c:380
+#: data/ui/window.ui:94 src/atomix-window.c:403
 msgid "New Game"
 msgstr "Yeni Oyun"
 
@@ -577,77 +577,81 @@ msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
 #. Translators: shown when a hint is asked for too early
-#: src/atomix-window.c:167
+#: src/atomix-window.c:188
 #, c-format
 msgid "Try a little alone first: a hint is given after %u more move"
 msgid_plural "Try a little alone first: a hint is given after %u more moves"
 msgstr[0] "Önce biraz kendin dene: %u hamle daha yaptıktan sonra ipucu verilir"
 
-#: src/atomix-window.c:237
+#: src/atomix-window.c:195
+msgid "No hints are left on this level"
+msgstr "Bu seviyede ipucu hakkın kalmadı"
+
+#: src/atomix-window.c:260
 msgid "Select Level"
 msgstr ""
 
-#: src/atomix-window.c:279
+#: src/atomix-window.c:302
 msgid "Best time"
 msgstr ""
 
-#: src/atomix-window.c:285
+#: src/atomix-window.c:308
 msgid "Finished"
 msgstr ""
 
-#: src/atomix-window.c:291
+#: src/atomix-window.c:314
 msgid "Being played"
 msgstr ""
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:303
+#: src/atomix-window.c:326
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] ""
 
-#: src/atomix-window.c:308
+#: src/atomix-window.c:331
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
 msgstr ""
 
-#: src/atomix-window.c:312
+#: src/atomix-window.c:335
 msgid "A level chosen here is played for practice and earns no points."
 msgstr ""
 
-#: src/atomix-window.c:380
+#: src/atomix-window.c:403
 msgid "End Game"
 msgstr "Oyunu Bitir"
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:415
+#: src/atomix-window.c:438
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] ""
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:421
+#: src/atomix-window.c:444
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:477
+#: src/atomix-window.c:500
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:516
+#: src/atomix-window.c:539
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:520
+#: src/atomix-window.c:543
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -655,34 +659,45 @@ msgstr[0] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:528
+#: src/atomix-window.c:551
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
 # src/interface.c:616
-#: src/atomix-window.c:544
+#: src/atomix-window.c:567
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/atomix-window.c:545
+#: src/atomix-window.c:568
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:547
+#: src/atomix-window.c:570
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:564
+#: src/atomix-window.c:589
 msgid "No hint found for this position"
 msgstr ""
 
-#: src/atomix-window.c:570
+#: src/atomix-window.c:591
+msgid "That was the last hint on this level"
+msgstr "Bu, bu seviyedeki son ipucuydu"
+
+#. Translators: shown with a hint: how many more can be asked for
+#: src/atomix-window.c:594
+#, c-format
+msgid "%u hint left on this level"
+msgid_plural "%u hints left on this level"
+msgstr[0] "Bu seviyede %u ipucu hakkın kaldı"
+
+#: src/atomix-window.c:603
 msgid "Time is up: this level earns no points"
 msgstr ""
 
-#: src/game.c:163
+#: src/game.c:167
 msgid "Finish the level within five minutes to earn points"
 msgstr ""
 

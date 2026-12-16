@@ -52,8 +52,10 @@ separately from the upstream repository.
   board, and the move buttons go to a bar at the bottom. An atom can be
   pushed with a swipe, on a touch screen or with the mouse
 - A hint shows the next move in practice games (Ctrl+H), after the first
-  five moves; it is searched in the background, the next hints follow the
-  way found at once, and it may not be found for the hardest positions
+  five moves. Hints are few: from three on the first level to nine on the
+  last, and never more than a fourth of the moves of the way found. They
+  are searched in the background, the next hints follow the way found at
+  once, and they may not be found for the hardest positions
 - Follows the system setting to reduce animations
 - The window opens with the size it had when it was closed
 
