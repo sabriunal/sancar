@@ -19,6 +19,14 @@ install_data(app_id + '.gschema.xml',
   install_dir: datadir / 'glib-2.0' / 'schemas',
 )
 
+glib_compile_schemas = find_program('glib-compile-schemas', required: false)
+if glib_compile_schemas.found()
+  test('validate-schema',
+    glib_compile_schemas,
+    args: ['--strict', '--dry-run', meson.current_source_dir()],
+  )
+endif
+
 # Resources
 resources = gnome.compile_resources('atomix-resources',
   app_id + '.gresource.xml',
