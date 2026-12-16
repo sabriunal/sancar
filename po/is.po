@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-16 22:01+0300\n"
+"POT-Creation-Date: 2026-12-16 22:08+0300\n"
 "PO-Revision-Date: 2004-05-12 21:45-0000\n"
 "Last-Translator: Samuel Jon Gunnarsson <sammi@techattack.nu>\n"
 "Language-Team: Icelandic <gnome@techattack.nu>\n"
@@ -69,80 +69,84 @@ msgstr ""
 msgid "Building a molecule of methanol"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:59
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:60
 msgid "Port to GTK 4 and libadwaita:"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:61
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:62
 msgid "The game is now called Sancar, in honor of Aziz Sancar"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:62
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:63
+msgid "Fits the screen of a phone, and atoms can be pushed with a swipe"
+msgstr ""
+
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:64
 msgid ""
 "New header bar, About, Shortcuts and alert dialogs built with libadwaita"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:63
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:65
 msgid "Scores dialog from libgnome-games-support 3"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:64
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:66
 msgid "A “Paused” label covers the playfield while the game is paused"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:65
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:67
 msgid "New application icon"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:66
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:68
 msgid "Sharp tiles drawn as SVG, and a board that grows with the window"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:67
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
 msgid "A dark theme that follows the system style"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:68
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
 msgid "Fullscreen mode, with a header bar that shows at the top edge"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:69
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:71
 msgid "Smoother atom moves"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:70
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:72
 msgid "Any level can be chosen and played for practice"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:71
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:73
 msgid "The game in progress is saved and can be continued later"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:72
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:74
 msgid "A notification tells how long a level took and the points earned"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:73
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:75
 msgid "The time a level takes counts for the score on every level"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:79
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:81
 msgid "Overview of changes in atomix 44.0"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:81
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:83
 msgid "Stable release version bump"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:87
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
 msgid "Overview of changes in atomix 44.rc"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:89
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:91
 msgid "Updated translations"
 msgstr ""
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:90
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:92
 msgid "Fixed build issues"
 msgstr ""
 
@@ -330,7 +334,7 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr ""
 
-#: data/ui/window.ui:8 data/ui/window.ui:96
+#: data/ui/window.ui:8 data/ui/window.ui:99 data/ui/window.ui:132
 msgid "Pause/Continue Game"
 msgstr ""
 
@@ -342,11 +346,11 @@ msgstr ""
 msgid "Reset Level"
 msgstr ""
 
-#: data/ui/window.ui:22 data/ui/window.ui:82
+#: data/ui/window.ui:22 data/ui/window.ui:85 data/ui/window.ui:125
 msgid "Undo Move"
 msgstr ""
 
-#: data/ui/window.ui:26 data/ui/window.ui:89
+#: data/ui/window.ui:26 data/ui/window.ui:92 data/ui/window.ui:139
 msgid "Redo Move"
 msgstr ""
 
@@ -370,43 +374,43 @@ msgstr ""
 msgid "About Sancar"
 msgstr ""
 
-#: data/ui/window.ui:65 src/atomix-window.c:352
+#: data/ui/window.ui:68 src/atomix-window.c:354
 msgid "New Game"
 msgstr ""
 
-#: data/ui/window.ui:71
+#: data/ui/window.ui:74
 msgid "Continue"
 msgstr ""
 
-#: data/ui/window.ui:105
+#: data/ui/window.ui:108
 msgid "Main Menu"
 msgstr ""
 
-#: data/ui/window.ui:134
+#: data/ui/window.ui:171
 msgid "Paused"
 msgstr ""
 
-#: data/ui/window.ui:153
+#: data/ui/window.ui:190
 msgid "Statistics"
 msgstr "Tölfræði"
 
-#: data/ui/window.ui:189
+#: data/ui/window.ui:226
 msgid "Level:"
 msgstr "Leikborð:"
 
-#: data/ui/window.ui:202
+#: data/ui/window.ui:239
 msgid "Molecule:"
 msgstr "Sameind:"
 
-#: data/ui/window.ui:215
+#: data/ui/window.ui:252
 msgid "Formula:"
 msgstr ""
 
-#: data/ui/window.ui:228
+#: data/ui/window.ui:265
 msgid "Score:"
 msgstr "Stig:"
 
-#: data/ui/window.ui:241
+#: data/ui/window.ui:278
 msgid "Time:"
 msgstr "Tími:"
 
@@ -420,53 +424,53 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#: src/atomix-window.c:210
+#: src/atomix-window.c:211
 msgid "Select Level"
 msgstr ""
 
-#: src/atomix-window.c:252
+#: src/atomix-window.c:253
 msgid "Best time"
 msgstr ""
 
-#: src/atomix-window.c:258
+#: src/atomix-window.c:259
 msgid "Finished"
 msgstr ""
 
-#: src/atomix-window.c:264
+#: src/atomix-window.c:265
 msgid "Being played"
 msgstr ""
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/atomix-window.c:276
+#: src/atomix-window.c:277
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/atomix-window.c:281
+#: src/atomix-window.c:282
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
 msgstr ""
 
-#: src/atomix-window.c:285
+#: src/atomix-window.c:286
 msgid "A level chosen here is played for practice and earns no points."
 msgstr ""
 
 #. Translators: tooltip of the Continue button: %d is the level
 #. * number the saved game continues at
-#: src/atomix-window.c:345
+#: src/atomix-window.c:347
 #, c-format
 msgid "Continue the saved game at level %d"
 msgstr ""
 
-#: src/atomix-window.c:352
+#: src/atomix-window.c:354
 msgid "End Game"
 msgstr ""
 
 #. Translators: shown in the statistics while no game is played
-#: src/atomix-window.c:377
+#: src/atomix-window.c:380
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
@@ -475,7 +479,7 @@ msgstr[1] ""
 
 #. Translators: shown in the statistics while no game is played;
 #. * %d is a level number, %u a score
-#: src/atomix-window.c:390
+#: src/atomix-window.c:393
 #, c-format
 msgid "A saved game continues at level %d with %u point."
 msgid_plural "A saved game continues at level %d with %u points."
@@ -483,26 +487,26 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: shown in the statistics while no game is played
-#: src/atomix-window.c:397
+#: src/atomix-window.c:400
 msgid "Start a new game, or choose a level to practice."
 msgstr ""
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:418
+#: src/atomix-window.c:421
 msgid "Practice"
 msgstr ""
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:457
+#: src/atomix-window.c:460
 #, c-format
 msgid "%s built in %s"
 msgstr ""
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:461
+#: src/atomix-window.c:464
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -511,37 +515,37 @@ msgstr[1] ""
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:469
+#: src/atomix-window.c:472
 #, c-format
 msgid "%s, a new best time"
 msgstr ""
 
-#: src/atomix-window.c:485
+#: src/atomix-window.c:488
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Til hamingju! Þú kláraðir öll Sancar leikborðin."
 
-#: src/atomix-window.c:486
+#: src/atomix-window.c:489
 #, c-format
 msgid "Your score is %u."
 msgstr ""
 
-#: src/atomix-window.c:488
+#: src/atomix-window.c:491
 msgid "_Close"
 msgstr ""
 
-#: src/atomix-window.c:505
+#: src/atomix-window.c:508
 msgid "No hint found for this position"
 msgstr ""
 
-#: src/atomix-window.c:511
+#: src/atomix-window.c:514
 msgid "Time is up: this level earns no points"
 msgstr ""
 
 #: src/board-gtk.c:207
 msgid ""
 "Guide the atoms through the maze to form molecules. Click, or use the arrow "
-"keys and Enter, to select an atom and move it. Be careful, though: an atom "
-"keeps moving until it hits a wall."
+"keys and Enter, to select an atom and move it; on a touch screen, swipe it. "
+"Be careful, though: an atom keeps moving until it hits a wall."
 msgstr ""
 
 #: src/game.c:161

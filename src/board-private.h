@@ -132,6 +132,10 @@ void board_selector_arrows_show (AtomixBoard *board);
 void board_selector_arrows_hide (AtomixBoard *board);
 void board_on_atom_pressed (GtkGestureClick *gesture, gint n_press,
                             gdouble x, gdouble y, AtomixBoard *board);
+void board_on_atom_drag_begin (GtkGestureDrag *gesture, gdouble x, gdouble y,
+                               AtomixBoard *board);
+void board_on_atom_drag_update (GtkGestureDrag *gesture, gdouble offset_x,
+                                gdouble offset_y, AtomixBoard *board);
 gboolean board_on_key_pressed (GtkEventControllerKey *controller, guint keyval,
                                guint keycode, GdkModifierType state, AtomixBoard *board);
 

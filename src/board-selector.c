@@ -18,9 +18,11 @@
  */
 
 /* Choosing an atom and pushing it: the selector, its arrows, and the
- * mouse and keyboard controls of the board. */
+ * mouse, touch and keyboard controls of the board. */
 
 #include "config.h"
+
+#include <math.h>
 
 #include "board-private.h"
 #include "tile-picture.h"
@@ -119,6 +121,67 @@ void board_on_atom_pressed (GtkGestureClick *gesture,
     board_selector_move_to (board, new_row, new_col);
     board_selector_select (board, item);
   }
+}
+
+/* how far, in parts of a tile, a finger or the pointer has to travel on
+ * an atom before it is pushed */
+#define SWIPE_THRESHOLD 0.3
+
+void board_on_atom_drag_begin (GtkGestureDrag *gesture,
+                               gdouble         x,
+                               gdouble         y,
+                               AtomixBoard    *board)
+{
+  g_object_set_data (G_OBJECT (gesture), "pushed", NULL);
+}
+
+/* An atom swiped in a direction is chosen and pushed that way, once the
+ * swipe is long enough: on a touch screen, the atom needs no arrow. */
+void board_on_atom_drag_update (GtkGestureDrag *gesture,
+                                gdouble         offset_x,
+                                gdouble         offset_y,
+                                AtomixBoard    *board)
+{
+  SelectorData *selector = &board->selector;
+  GtkWidget *item = gtk_event_controller_get_widget (GTK_EVENT_CONTROLLER (gesture));
+  ItemDirection direction;
+  int tile_width, tile_height;
+  guint row, col;
+
+  /* an atom is pushed once a swipe */
+  if (g_object_get_data (G_OBJECT (gesture), "pushed") != NULL)
+    return;
+
+  /* the offsets are those of the board as it is drawn before it is
+   * scaled, as are the tiles */
+  theme_get_tile_size (board->theme, &tile_width, &tile_height);
+  if (MAX (fabs (offset_x), fabs (offset_y)) < SWIPE_THRESHOLD * MIN (tile_width, tile_height))
+    return;
+
+  g_object_set_data (G_OBJECT (gesture), "pushed", GINT_TO_POINTER (TRUE));
+  gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+
+  if (atomix_board_is_busy (board) || !board->playable)
+    return;
+
+  if (fabs (offset_x) > fabs (offset_y))
+    direction = offset_x > 0 ? RIGHT : LEFT;
+  else
+    direction = offset_y > 0 ? DOWN : UP;
+
+  selector->mouse_steering = TRUE;
+
+  /* pressing the atom may have released it, if it was chosen already */
+  if (selector->sel_item != item)
+    {
+      if (selector->selected)
+        board_selector_unselect (board);
+      board_get_item_row_col (board, item, &row, &col);
+      board_selector_move_to (board, row, col);
+      board_selector_select (board, item);
+    }
+
+  board_move_item (board, item, direction);
 }
 
 static void show_sensitive (gpointer widget, gpointer data)

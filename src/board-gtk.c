@@ -205,7 +205,8 @@ static void create_logo (AtomixBoard *board)
   gtk_box_append (GTK_BOX (board->logo), logo_image);
 
   tips_label = gtk_label_new (_("Guide the atoms through the maze to form molecules. "
-                                "Click, or use the arrow keys and Enter, to select an atom and move it. "
+                                "Click, or use the arrow keys and Enter, to select an atom and move it; "
+                                "on a touch screen, swipe it. "
                                 "Be careful, though: an atom keeps moving until it hits a wall."));
   gtk_widget_set_valign (tips_label, GTK_ALIGN_START);
   gtk_widget_set_vexpand (tips_label, TRUE);
@@ -293,9 +294,15 @@ static GtkWidget *create_tile (AtomixBoard *board, double x, double y, Tile *til
 
   if (tile_get_tile_type (tile) == TILE_TYPE_ATOM) {
     GtkGesture *click = gtk_gesture_click_new ();
+    GtkGesture *drag = gtk_gesture_drag_new ();
 
     g_signal_connect_object (click, "pressed", G_CALLBACK (board_on_atom_pressed), board, 0);
     gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (click));
+
+    /* an atom can be swiped as well as clicked */
+    g_signal_connect_object (drag, "drag-begin", G_CALLBACK (board_on_atom_drag_begin), board, 0);
+    g_signal_connect_object (drag, "drag-update", G_CALLBACK (board_on_atom_drag_update), board, 0);
+    gtk_widget_add_controller (item, GTK_EVENT_CONTROLLER (drag));
     gtk_widget_set_cursor_from_name (item, "pointer");
     board->moveables = g_slist_prepend (board->moveables, item);
   } else {

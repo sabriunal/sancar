@@ -37,6 +37,10 @@ separately from the upstream repository.
   practice games earn no points. The list marks the levels finished at
   least once, with the best time of each
 - Keyboard and mouse controls, undo and redo, pause and a scores dialog
+- Fits the screen of a phone: on a narrow window, the statistics and the
+  molecule go below the board and the move buttons to a bar at the
+  bottom. An atom can be pushed with a swipe, on a touch screen or with
+  the mouse
 - A hint shows the next move in practice games (Ctrl+H); it is searched
   in the background, and may not be found for the hardest positions
 - Follows the system setting to reduce animations

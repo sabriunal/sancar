@@ -42,6 +42,7 @@ struct _AtomixWindow
   GtkWidget *game_button;
   GtkWidget *continue_button;
   GtkWidget *pause_button;
+  GtkWidget *bottom_pause_button;
   GtkWidget *menu_button;
   AdwToastOverlay *toast_overlay;
   GtkWidget *game_fixed;
@@ -325,6 +326,7 @@ static void update_actions (AtomixWindow *self)
   gboolean celebrating = atomix_game_is_celebrating (self->game);
   gint saved_level = atomix_game_get_saved_level (self->game);
   gboolean can_resume = !running && saved_level >= 0;
+  const gchar *pause_icon;
 
   enable_action (self, "GameNew", !running);
   enable_action (self, "GameEnd", running);
@@ -353,9 +355,10 @@ static void update_actions (AtomixWindow *self)
   gtk_actionable_set_action_name (GTK_ACTIONABLE (self->game_button),
                                   running ? "win.GameEnd" : "win.GameNew");
 
-  gtk_button_set_icon_name (GTK_BUTTON (self->pause_button),
-                            state == GAME_STATE_PAUSED ? "media-playback-start-symbolic"
-                                                       : "media-playback-pause-symbolic");
+  pause_icon = state == GAME_STATE_PAUSED ? "media-playback-start-symbolic"
+                                          : "media-playback-pause-symbolic";
+  gtk_button_set_icon_name (GTK_BUTTON (self->pause_button), pause_icon);
+  gtk_button_set_icon_name (GTK_BUTTON (self->bottom_pause_button), pause_icon);
   gtk_widget_set_visible (self->paused_label, state == GAME_STATE_PAUSED);
 }
 
@@ -664,6 +667,7 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, continue_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, pause_button);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_pause_button);
   gtk_widget_class_bind_template_child_full (widget_class, "primary-menu-button", FALSE,
                                              G_STRUCT_OFFSET (AtomixWindow, menu_button));
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, toast_overlay);

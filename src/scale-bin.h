@@ -35,6 +35,8 @@ GtkWidget *atomix_scale_bin_get_child (AtomixScaleBin *self);
 
 void atomix_scale_bin_set_child (AtomixScaleBin *self, GtkWidget *child);
 
+void atomix_scale_bin_set_max_scale (AtomixScaleBin *self, double max_scale);
+
 G_END_DECLS
 
 #endif /* _ATOMIX_SCALE_BIN_H_ */
