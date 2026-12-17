@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 22:52+0300\n"
+"POT-Creation-Date: 2026-12-17 22:54+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -26,34 +26,35 @@ msgstr ""
 
 # editor/interface.c:225
 #. the size of the window, under the title
-#: data/io.github.sabriunal.Sancar.desktop.in:2 data/ui/window.ui:90
+#: data/io.github.sabriunal.Sancar.desktop.in:2
+#: data/io.github.sabriunal.Sancar-qt.desktop.in:2 data/ui/window.ui:90
 #: src/gtk/about.c:85 src/gtk/atomix-window.c:743 src/gtk/main.c:34
-#: qt/io.github.sabriunal.Sancar-qt.desktop.in:2 qt/main.cpp:74
-#: qt/qml/GamePage.qml:29 qt/qml/Main.qml:15
+#: src/qt/main.cpp:74 src/qt/qml/GamePage.qml:29 src/qt/qml/Main.qml:15
 msgid "Sancar"
 msgstr "Sancar"
 
 # src/interface.c:459
 #: data/io.github.sabriunal.Sancar.desktop.in:3
-#: qt/io.github.sabriunal.Sancar-qt.desktop.in:3
+#: data/io.github.sabriunal.Sancar-qt.desktop.in:3
 msgid "Molecule Puzzle"
 msgstr "Molekül Bulmacası"
 
 #: data/io.github.sabriunal.Sancar.desktop.in:4
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8 src/gtk/about.c:76
-#: qt/io.github.sabriunal.Sancar-qt.desktop.in:4
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:8 qt/main.cpp:75
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8
+#: data/io.github.sabriunal.Sancar-qt.desktop.in:4
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:8 src/gtk/about.c:76
+#: src/qt/main.cpp:75
 msgid "Slide atoms into place to build molecules"
 msgstr "Molekül oluşturmak için atomları yerlerine kaydırın"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/io.github.sabriunal.Sancar.desktop.in:12
-#: qt/io.github.sabriunal.Sancar-qt.desktop.in:12
+#: data/io.github.sabriunal.Sancar-qt.desktop.in:12
 msgid "game;logic;puzzle;atoms;molecules;chemistry;science;sliding;sokoban;atomix;aziz;sancar;"
 msgstr "game;logic;puzzle;atoms;molecules;chemistry;science;sliding;sokoban;atomix;aziz;sancar;oyun;mantık;bulmaca;atomlar;moleküller;kimya;bilim;kaydırma;"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:10
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:10
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:10
 msgid ""
 "Sancar is a puzzle game in which you build molecules, from water to "
 "glycerin, out of single atoms. Atoms don’t stop wherever you want them to: "
@@ -66,44 +67,44 @@ msgstr ""
 "önceden planlanması gerekir."
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:16
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:16
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:16
 msgid "Features:"
 msgstr "Özellikler:"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:18
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:18
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:18
 msgid "19 levels, each with a molecule to assemble"
 msgstr "Her birinde oluşturulacak bir molekül bulunan 19 seviye"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:19
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:19
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:19
 msgid ""
 "A time limit of five minutes per level, with points for every second left"
 msgstr ""
 "Her seviye için beş dakikalık süre sınırı ve kalan her saniye için puan"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:20
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:20
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:20
 msgid "Best times kept for every level"
 msgstr "Her seviyenin en iyi süresinin saklanması"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:21
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:21
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:21
 msgid "A practice mode to play any level, without a clock"
 msgstr "İstenen seviyeyi süre sınırı olmadan oynamak için alıştırma kipi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:22
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:22
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:22
 msgid "Undo and redo of moves"
 msgstr "Hareketleri geri alma ve yineleme"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:23
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:23
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:23
 msgid "A game in progress is saved and can be continued later"
 msgstr "Süren oyunun kaydedilmesi ve daha sonra sürdürülebilmesi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:24
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:24
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:24
 msgid ""
 "Played with the mouse, the keyboard or a swipe on a touch screen, on a "
 "desktop or a phone"
@@ -112,12 +113,12 @@ msgstr ""
 "kaydırarak oynanabilmesi"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:25
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:25
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:25
 msgid "Light, dark and high contrast themes"
 msgstr "Açık, koyu ve yüksek karşıtlıklı temalar"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:27
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:27
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:27
 msgid ""
 "The game is named in honor of Aziz Sancar, the Turkish biochemist who shared "
 "the 2015 Nobel Prize in Chemistry for his studies of how cells repair their "
@@ -138,34 +139,44 @@ msgstr ""
 "uygulaması değildir."
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:41
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:41
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:41
 msgid "Building a molecule of methanol"
 msgstr "Metanol molekülü oluşturuluyor"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:45
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:45
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:45
 msgid "The game with the dark style"
 msgstr "Koyu görünümle oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:49
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:49
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:49
 msgid "The game with high contrast"
 msgstr "Yüksek karşıtlıkla oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:53
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:53
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:53
 msgid "The game on a phone"
 msgstr "Telefonda oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:57
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:57
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:57
 msgid "The game on a phone, with the dark style"
 msgstr "Telefonda, koyu görünümle oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:61
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:61
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:61
 msgid "The game on a phone, with high contrast"
 msgstr "Telefonda, yüksek karşıtlıkla oyun"
+
+#: data/io.github.sabriunal.Sancar-qt.metainfo.xml.in:32 src/qt/main.cpp:59
+msgid ""
+"Sancar is a fork of GNOME Atomix. This is its interface made with Qt and "
+"Kirigami; it can be played with an interface made with GTK 4 and libadwaita "
+"as well. It is not an official GNOME application."
+msgstr ""
+"Sancar, bir GNOME Atomix çatalıdır. Bu, onun Qt ve Kirigami ile yapılmış "
+"arayüzüdür; GTK 4 ve libadwaita ile yapılmış bir arayüzle de oynanabilir. "
+"Resmi bir GNOME uygulaması değildir."
 
 #: data/level/aceticacid.atomix.xml.in:2
 msgid "Acetic Acid"
@@ -243,78 +254,78 @@ msgstr "Trans Bütilen"
 msgid "Water"
 msgstr "Su"
 
-#: data/ui/level-dialog.ui:5 qt/qml/LevelsPage.qml:20
+#: data/ui/level-dialog.ui:5 src/qt/qml/LevelsPage.qml:20
 msgid "Select Level"
 msgstr "Seviye Seç"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:8 qt/qml/ShortcutsDialog.qml:22
+#: data/ui/shortcuts-dialog.ui:8 src/qt/qml/ShortcutsDialog.qml:22
 msgctxt "shortcut window"
 msgid "Game"
 msgstr "Oyun"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:12 qt/qml/ShortcutsDialog.qml:24
+#: data/ui/shortcuts-dialog.ui:12 src/qt/qml/ShortcutsDialog.qml:24
 msgctxt "shortcut window"
 msgid "New game"
 msgstr "Yeni oyun"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:19 qt/qml/ShortcutsDialog.qml:25
+#: data/ui/shortcuts-dialog.ui:19 src/qt/qml/ShortcutsDialog.qml:25
 msgctxt "shortcut window"
 msgid "Pause or continue the game"
 msgstr "Oyunu duraklat ya da sürdür"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:26 qt/qml/ShortcutsDialog.qml:26
+#: data/ui/shortcuts-dialog.ui:26 src/qt/qml/ShortcutsDialog.qml:26
 msgctxt "shortcut window"
 msgid "Select level"
 msgstr "Seviye seç"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:33 qt/qml/ShortcutsDialog.qml:27
+#: data/ui/shortcuts-dialog.ui:33 src/qt/qml/ShortcutsDialog.qml:27
 msgctxt "shortcut window"
 msgid "Undo move"
 msgstr "Hareketi geri al"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Game"
-#: data/ui/shortcuts-dialog.ui:40 qt/qml/ShortcutsDialog.qml:28
+#: data/ui/shortcuts-dialog.ui:40 src/qt/qml/ShortcutsDialog.qml:28
 msgctxt "shortcut window"
 msgid "Redo move"
 msgstr "Hareketi yinele"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:49 qt/qml/ShortcutsDialog.qml:32
+#: data/ui/shortcuts-dialog.ui:49 src/qt/qml/ShortcutsDialog.qml:32
 msgctxt "shortcut window"
 msgid "Play with keyboard"
 msgstr "Klavyeyle oyna"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:53 qt/qml/ShortcutsDialog.qml:34
+#: data/ui/shortcuts-dialog.ui:53 src/qt/qml/ShortcutsDialog.qml:34
 msgctxt "shortcut window"
 msgid "Move the cursor or the selected atom"
 msgstr "İmleci ya da seçili atomu taşı"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:60 qt/qml/ShortcutsDialog.qml:35
+#: data/ui/shortcuts-dialog.ui:60 src/qt/qml/ShortcutsDialog.qml:35
 msgctxt "shortcut window"
 msgid "Go to the next or the previous atom"
 msgstr "Sonraki ya da önceki atoma git"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:67 qt/qml/ShortcutsDialog.qml:36
+#: data/ui/shortcuts-dialog.ui:67 src/qt/qml/ShortcutsDialog.qml:36
 msgctxt "shortcut window"
 msgid "Select or release an atom"
 msgstr "Bir atomu seç ya da bırak"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:74 qt/qml/ShortcutsDialog.qml:37
+#: data/ui/shortcuts-dialog.ui:74 src/qt/qml/ShortcutsDialog.qml:37
 msgctxt "shortcut window"
 msgid "Release the selected atom"
 msgstr "Seçili atomu bırak"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:83 qt/qml/ShortcutsDialog.qml:41
+#: data/ui/shortcuts-dialog.ui:83 src/qt/qml/ShortcutsDialog.qml:41
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Genel"
@@ -326,96 +337,97 @@ msgid "Toggle main menu"
 msgstr "Ana menüyü aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:94 qt/qml/ShortcutsDialog.qml:43
+#: data/ui/shortcuts-dialog.ui:94 src/qt/qml/ShortcutsDialog.qml:43
 msgctxt "shortcut window"
 msgid "Toggle fullscreen"
 msgstr "Tam ekranı aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:101 qt/qml/ShortcutsDialog.qml:44
+#: data/ui/shortcuts-dialog.ui:101 src/qt/qml/ShortcutsDialog.qml:44
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Klavye kısayolları"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:108 qt/qml/ShortcutsDialog.qml:45
+#: data/ui/shortcuts-dialog.ui:108 src/qt/qml/ShortcutsDialog.qml:45
 msgctxt "shortcut window"
 msgid "About"
 msgstr "Hakkında"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:115 qt/qml/ShortcutsDialog.qml:46
+#: data/ui/shortcuts-dialog.ui:115 src/qt/qml/ShortcutsDialog.qml:46
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Çık"
 
 # editor/interface.c:2030
-#: data/ui/window.ui:10 data/ui/window.ui:362 qt/qml/GamePage.qml:54
-#: qt/qml/StartCard.qml:75
+#: data/ui/window.ui:10 data/ui/window.ui:362 src/qt/qml/GamePage.qml:54
+#: src/qt/qml/StartCard.qml:75
 msgid "New Game"
 msgstr "Yeni Oyun"
 
-#: data/ui/window.ui:15 qt/qml/GamePage.qml:65
+#: data/ui/window.ui:15 src/qt/qml/GamePage.qml:65
 msgid "End Game"
 msgstr "Oyunu Bitir"
 
 # src/interface.c:35
-#: data/ui/window.ui:20 data/ui/window.ui:139 qt/qml/GamePage.qml:72
+#: data/ui/window.ui:20 data/ui/window.ui:139 src/qt/qml/GamePage.qml:72
 msgid "Pause/Continue Game"
 msgstr "Oyunu Duraklat/Devam Ettir"
 
-#: data/ui/window.ui:26 qt/qml/GamePage.qml:80
+#: data/ui/window.ui:26 src/qt/qml/GamePage.qml:80
 msgid "Select Level…"
 msgstr "Seviye Seç…"
 
 # editor/interface.c:68
-#: data/ui/window.ui:30 qt/qml/GamePage.qml:88
+#: data/ui/window.ui:30 src/qt/qml/GamePage.qml:88
 msgid "Reset Level"
 msgstr "Seviyeyi Sıfırla"
 
-#: data/ui/window.ui:34 data/ui/window.ui:132 qt/qml/GamePage.qml:95
+#: data/ui/window.ui:34 data/ui/window.ui:132 src/qt/qml/GamePage.qml:95
 msgid "Undo Move"
 msgstr "Hareketi Geri Al"
 
-#: data/ui/window.ui:38 data/ui/window.ui:146 qt/qml/GamePage.qml:103
+#: data/ui/window.ui:38 data/ui/window.ui:146 src/qt/qml/GamePage.qml:103
 msgid "Redo Move"
 msgstr "Hareketi Yinele"
 
-#: data/ui/window.ui:44 qt/qml/GamePage.qml:111
+#: data/ui/window.ui:44 src/qt/qml/GamePage.qml:111
 msgid "_Appearance"
 msgstr "_Görünüm"
 
-#: data/ui/window.ui:47 qt/qml/GamePage.qml:116
+#: data/ui/window.ui:47 src/qt/qml/GamePage.qml:116
 msgid "Follow _System"
 msgstr "_Sistemi İzle"
 
-#: data/ui/window.ui:52 qt/qml/GamePage.qml:123
+#: data/ui/window.ui:52 src/qt/qml/GamePage.qml:123
 msgid "_Light"
 msgstr "_Açık"
 
-#: data/ui/window.ui:57 qt/qml/GamePage.qml:130
+#: data/ui/window.ui:57 src/qt/qml/GamePage.qml:130
 msgid "_Dark"
 msgstr "_Koyu"
 
-#: data/ui/window.ui:64 qt/qml/GamePage.qml:140
+#: data/ui/window.ui:64 src/qt/qml/GamePage.qml:140
 msgid "High _Contrast"
 msgstr "Yüksek _Karşıtlık"
 
-#: data/ui/window.ui:70 qt/qml/GamePage.qml:147
+#: data/ui/window.ui:70 src/qt/qml/GamePage.qml:147
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: data/ui/window.ui:76 src/gtk/atomix-window.c:453 qt/qml/GamePage.qml:156
-#: qt/qml/Main.qml:105
+#: data/ui/window.ui:76 src/gtk/atomix-window.c:453 src/qt/qml/GamePage.qml:156
+#: src/qt/qml/Main.qml:105
 msgid "_Scores"
 msgstr "_Skorlar"
 
-#: data/ui/window.ui:80 qt/qml/GamePage.qml:162 qt/qml/ShortcutsDialog.qml:15
+#: data/ui/window.ui:80 src/qt/qml/GamePage.qml:162
+#: src/qt/qml/ShortcutsDialog.qml:15
 msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
 # editor/interface.c:225
-#: data/ui/window.ui:84 qt/qml/GamePage.qml:168
+#: data/ui/window.ui:84 src/qt/qml/GamePage.qml:168
 msgid "About Sancar"
 msgstr "Sancar Hakkında"
 
@@ -424,16 +436,16 @@ msgid "Main Menu"
 msgstr "Ana Menü"
 
 # src/interface.c:259
-#: data/ui/window.ui:122 data/ui/window.ui:389 qt/qml/GamePage.qml:44
-#: qt/qml/StatsCard.qml:20
+#: data/ui/window.ui:122 data/ui/window.ui:389 src/qt/qml/GamePage.qml:44
+#: src/qt/qml/StatsCard.qml:20
 msgid "Statistics"
 msgstr "İstatistikler"
 
-#: data/ui/window.ui:185 qt/qml/GamePage.qml:313
+#: data/ui/window.ui:185 src/qt/qml/GamePage.qml:313
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: data/ui/window.ui:225 qt/qml/StartCard.qml:59
+#: data/ui/window.ui:225 src/qt/qml/StartCard.qml:59
 msgid ""
 "Build the molecule by pushing its atoms. An atom slides until it hits a wall "
 "or another atom."
@@ -441,82 +453,83 @@ msgstr ""
 "Atomlarını iterek molekülü oluşturun. Bir atom, bir duvara ya da başka bir "
 "atoma çarpana kadar kayar."
 
-#: data/ui/window.ui:237 qt/qml/StartCard.qml:20
+#: data/ui/window.ui:237 src/qt/qml/StartCard.qml:20
 msgid "Saved Game"
 msgstr "Kayıtlı Oyun"
 
 # src/interface.c:317
-#: data/ui/window.ui:251 data/ui/window.ui:403 qt/qml/StatsCard.qml:52
-#: qt/qml/StartCard.qml:28
+#: data/ui/window.ui:251 data/ui/window.ui:403 src/qt/qml/StatsCard.qml:52
+#: src/qt/qml/StartCard.qml:28
 msgid "Level:"
 msgstr "Seviye:"
 
-#: data/ui/window.ui:273 data/ui/window.ui:416 qt/qml/StatsCard.qml:55
-#: qt/qml/StartCard.qml:32
+#: data/ui/window.ui:273 data/ui/window.ui:416 src/qt/qml/StatsCard.qml:55
+#: src/qt/qml/StartCard.qml:32
 msgid "Molecule:"
 msgstr "Molekül:"
 
 # src/interface.c:337 src/interface.c:523 src/interface.c:641
-#: data/ui/window.ui:297 data/ui/window.ui:442 qt/qml/StatsCard.qml:65
-#: qt/qml/StartCard.qml:36
+#: data/ui/window.ui:297 data/ui/window.ui:442 src/qt/qml/StatsCard.qml:65
+#: src/qt/qml/StartCard.qml:36
 msgid "Score:"
 msgstr "Skor:"
 
 # src/interface.c:347
-#: data/ui/window.ui:319 data/ui/window.ui:455 qt/qml/StatsCard.qml:69
-#: qt/qml/StartCard.qml:40
+#: data/ui/window.ui:319 data/ui/window.ui:455 src/qt/qml/StatsCard.qml:69
+#: src/qt/qml/StartCard.qml:40
 msgid "Time:"
 msgstr "Zaman:"
 
-#: data/ui/window.ui:352 qt/qml/GamePage.qml:315 qt/qml/StartCard.qml:67
+#: data/ui/window.ui:352 src/qt/qml/GamePage.qml:315
+#: src/qt/qml/StartCard.qml:67
 msgid "Continue"
 msgstr "Devam Et"
 
-#: data/ui/window.ui:429 qt/qml/StatsCard.qml:58
+#: data/ui/window.ui:429 src/qt/qml/StatsCard.qml:58
 msgid "Formula:"
 msgstr "Formül:"
 
-#: src/gtk/about.c:61 qt/main.cpp:43
+#: src/gtk/about.c:61 src/qt/main.cpp:43
 msgid "Made with the Claude Opus 5.5 model"
 msgstr "Claude Opus 5.5 modeliyle yapıldı"
 
-#: src/gtk/about.c:62 qt/main.cpp:44
+#: src/gtk/about.c:62 src/qt/main.cpp:44
 msgid "Port to GTK 4 and libadwaita"
 msgstr "GTK 4 ve libadwaita'ya geçiş"
 
-#: src/gtk/about.c:63 qt/main.cpp:45
+#: src/gtk/about.c:63 src/qt/main.cpp:45
 msgid "A second interface made with Qt and Kirigami"
 msgstr "Qt ve Kirigami ile yapılmış ikinci bir arayüz"
 
-#: src/gtk/about.c:64 qt/main.cpp:46
+#: src/gtk/about.c:64 src/qt/main.cpp:46
 msgid "A layout for phones, with atoms pushed by a swipe"
 msgstr "Telefonlar için, atomların kaydırarak itildiği bir yerleşim"
 
-#: src/gtk/about.c:65 qt/main.cpp:47
+#: src/gtk/about.c:65 src/qt/main.cpp:47
 msgid "Light, dark and high contrast styles"
 msgstr "Açık, koyu ve yüksek karşıtlık görünümleri"
 
-#: src/gtk/about.c:66 qt/main.cpp:48
+#: src/gtk/about.c:66 src/qt/main.cpp:48
 msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr "Keskin SVG karolar ve pencereyle büyüyen bir oyun alanı"
 
-#: src/gtk/about.c:67 qt/main.cpp:49
+#: src/gtk/about.c:67 src/qt/main.cpp:49
 msgid "Practice of any level"
 msgstr "İstenen seviyede alıştırma"
 
-#: src/gtk/about.c:68 qt/main.cpp:50
+#: src/gtk/about.c:68 src/qt/main.cpp:50
 msgid "Saved games that can be continued"
 msgstr "Kaldığı yerden sürdürülebilen kayıtlı oyunlar"
 
-#: src/gtk/about.c:69 qt/main.cpp:51
+#: src/gtk/about.c:69 src/qt/main.cpp:51
 msgid "Statistics in a side panel"
 msgstr "Yan panelde istatistikler"
 
-#: src/gtk/about.c:70 qt/main.cpp:52
+#: src/gtk/about.c:70 src/qt/main.cpp:52
 msgid "A new icon and logo"
 msgstr "Yeni simge ve logo"
 
-#: src/gtk/about.c:78 qt/main.cpp:61
+#: src/gtk/about.c:78 src/qt/main.cpp:61
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
@@ -524,15 +537,15 @@ msgstr ""
 "DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü'nü paylaşan Aziz "
 "Sancar'ın onuruna adlandırılmıştır."
 
-#: src/gtk/about.c:98 qt/main.cpp:82
+#: src/gtk/about.c:98 src/qt/main.cpp:82
 msgid "translator-credits"
 msgstr ""
 "Muhammet Kara <muhammetk@gmail.com>\n"
 "Kaan Özdinçer <kaanozdincer@gmail.com>"
 
 #. where the game comes from
-#: src/gtk/about.c:101 src/gtk/about.c:113 qt/main.cpp:91 qt/main.cpp:93
-#: qt/main.cpp:95
+#: src/gtk/about.c:101 src/gtk/about.c:113 src/qt/main.cpp:91
+#: src/qt/main.cpp:93 src/qt/main.cpp:95
 msgid "GNOME Atomix"
 msgstr "GNOME Atomix"
 
@@ -548,40 +561,40 @@ msgstr "GTK 4'e Taşıyanlar"
 msgid "Ported to Qt and Kirigami by"
 msgstr "Qt ve Kirigami'ye Taşıyanlar"
 
-#: src/gtk/about.c:110 qt/main.cpp:63
+#: src/gtk/about.c:110 src/qt/main.cpp:63
 msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
 #. Translators: shown while no game is played
 #: src/gtk/atomix-window.c:292 src/gtk/atomix-window.c:446
-#: qt/sancar-game.cpp:547 qt/sancar-game.cpp:1129
+#: src/qt/sancar-game.cpp:547 src/qt/sancar-game.cpp:1129
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] "Son oyun %u puanla bitti."
 
 #. Translators: shown while no game is played
-#: src/gtk/atomix-window.c:298 qt/sancar-game.cpp:555
+#: src/gtk/atomix-window.c:298 src/qt/sancar-game.cpp:555
 msgid "Start a new game, or choose a level to practice."
 msgstr "Yeni bir oyun başlatın ya da alıştırma için bir seviye seçin."
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
 #. a practice game earns no points
-#: src/gtk/atomix-window.c:359 qt/qml/StatsCard.qml:67
+#: src/gtk/atomix-window.c:359 src/qt/qml/StatsCard.qml:67
 msgid "Practice"
 msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/gtk/atomix-window.c:398 qt/sancar-game.cpp:1084
+#: src/gtk/atomix-window.c:398 src/qt/sancar-game.cpp:1084
 #, c-format
 msgid "%s built in %s"
 msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/gtk/atomix-window.c:402 qt/sancar-game.cpp:1086
+#: src/gtk/atomix-window.c:402 src/qt/sancar-game.cpp:1086
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -589,17 +602,17 @@ msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/gtk/atomix-window.c:410 qt/sancar-game.cpp:1092
+#: src/gtk/atomix-window.c:410 src/qt/sancar-game.cpp:1092
 #, c-format
 msgid "%s, a new best time"
 msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
-#: src/gtk/atomix-window.c:426 qt/sancar-game.cpp:1105
+#: src/gtk/atomix-window.c:426 src/qt/sancar-game.cpp:1105
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/gtk/atomix-window.c:427 qt/sancar-game.cpp:1103
+#: src/gtk/atomix-window.c:427 src/qt/sancar-game.cpp:1103
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
@@ -608,15 +621,15 @@ msgstr "Skorunuz: %u."
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/gtk/atomix-window.c:466 qt/sancar-game.cpp:1148
+#: src/gtk/atomix-window.c:466 src/qt/sancar-game.cpp:1148
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 
-#: src/gtk/level-dialog.c:104 qt/qml/LevelsPage.qml:71
+#: src/gtk/level-dialog.c:104 src/qt/qml/LevelsPage.qml:71
 msgid "Best time"
 msgstr "En iyi süre"
 
-#: src/gtk/level-dialog.c:109 qt/qml/LevelsPage.qml:84
+#: src/gtk/level-dialog.c:109 src/qt/qml/LevelsPage.qml:84
 msgid "Finished"
 msgstr "Bitirildi"
 
@@ -625,13 +638,13 @@ msgid "Being played"
 msgstr "Oynanıyor"
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/gtk/level-dialog.c:181 qt/sancar-game.cpp:576
+#: src/gtk/level-dialog.c:181 src/qt/sancar-game.cpp:576
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] "%u / %u seviye bitirildi."
 
-#: src/gtk/level-dialog.c:186 qt/sancar-game.cpp:580
+#: src/gtk/level-dialog.c:186 src/qt/sancar-game.cpp:580
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
@@ -639,40 +652,40 @@ msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
 "oyun sona erer ve skoru saklanır."
 
-#: src/gtk/level-dialog.c:190 qt/sancar-game.cpp:584
+#: src/gtk/level-dialog.c:190 src/qt/sancar-game.cpp:584
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
 #: src/gtk/scores-dialog.c:94 src/gtk/scores-dialog.c:138
-#: qt/qml/ScoresDialog.qml:64 qt/qml/ScoresDialog.qml:101
+#: src/qt/qml/ScoresDialog.qml:64 src/qt/qml/ScoresDialog.qml:101
 msgid "Player"
 msgstr "Oyuncu"
 
-#: src/gtk/scores-dialog.c:141 qt/qml/ScoresDialog.qml:68
+#: src/gtk/scores-dialog.c:141 src/qt/qml/ScoresDialog.qml:68
 msgid "Score"
 msgstr "Skor"
 
-#: src/gtk/scores-dialog.c:170 qt/qml/ScoresDialog.qml:50
+#: src/gtk/scores-dialog.c:170 src/qt/qml/ScoresDialog.qml:50
 msgid "No Scores Yet"
 msgstr "Henüz Skor Yok"
 
-#: src/gtk/scores-dialog.c:172 qt/qml/ScoresDialog.qml:51
+#: src/gtk/scores-dialog.c:172 src/qt/qml/ScoresDialog.qml:51
 msgid "Play some games and your scores will show up here."
 msgstr "Biraz oynayın, skorlarınız burada görünecek."
 
-#: src/gtk/scores-dialog.c:187 qt/qml/ScoresDialog.qml:16
+#: src/gtk/scores-dialog.c:187 src/qt/qml/ScoresDialog.qml:16
 msgid "Best Scores"
 msgstr "En İyi Skorlar"
 
-#: src/gtk/scores-dialog.c:198 qt/qml/ScoresDialog.qml:27
+#: src/gtk/scores-dialog.c:198 src/qt/qml/ScoresDialog.qml:27
 msgid "_Done"
 msgstr "_Bitti"
 
-#: src/gtk/scores-dialog.c:203 qt/qml/ScoresDialog.qml:16
+#: src/gtk/scores-dialog.c:203 src/qt/qml/ScoresDialog.qml:16
 msgid "Congratulations!"
 msgstr "Tebrikler!"
 
-#: src/gtk/scores-dialog.c:204 qt/qml/ScoresDialog.qml:40
+#: src/gtk/scores-dialog.c:204 src/qt/qml/ScoresDialog.qml:40
 msgid "A new best score"
 msgstr "Yeni bir en iyi skor"
 
@@ -680,31 +693,21 @@ msgstr "Yeni bir en iyi skor"
 msgid "Finish the level within five minutes to earn points"
 msgstr "Puan kazanmak için seviyeyi beş dakika içinde bitirin"
 
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:32 qt/main.cpp:59
-msgid ""
-"Sancar is a fork of GNOME Atomix. This is its interface made with Qt and "
-"Kirigami; it can be played with an interface made with GTK 4 and libadwaita "
-"as well. It is not an official GNOME application."
-msgstr ""
-"Sancar, bir GNOME Atomix çatalıdır. Bu, onun Qt ve Kirigami ile yapılmış "
-"arayüzüdür; GTK 4 ve libadwaita ile yapılmış bir arayüzle de oynanabilir. "
-"Resmi bir GNOME uygulaması değildir."
-
 #. Translators: what a person did, in the About page of the Qt
 #. * application
-#: qt/main.cpp:90
+#: src/qt/main.cpp:90
 msgid "Maintainer"
 msgstr "Bakımcı"
 
 #. Translators: what a person did, in the About page of the Qt
 #. * application
-#: qt/main.cpp:99
+#: src/qt/main.cpp:99
 msgid "Artwork"
 msgstr "Görseller"
 
 #. Translators: what a person did, in the About page of the Qt
 #. * application
-#: qt/main.cpp:103 qt/main.cpp:105
+#: src/qt/main.cpp:103 src/qt/main.cpp:105
 msgid "Port to GTK 4 and to Qt and Kirigami"
 msgstr "GTK 4'e ve Qt ile Kirigami'ye geçiş"
 

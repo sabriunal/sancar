@@ -21,6 +21,45 @@ endif
 
 subdir('level')
 
+# the Qt application: its icon, that of the GTK application under its own
+# name, and how it is shown in the list of applications
+if build_qt
+  install_data('icons' / app_id + '.svg',
+    rename: qt_app_id + '.svg',
+    install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
+  )
+
+  qt_desktop_file = i18n.merge_file(
+          input: qt_app_id + '.desktop.in',
+         output: qt_app_id + '.desktop',
+           type: 'desktop',
+         po_dir: podir,
+        install: true,
+    install_dir: datadir / 'applications'
+  )
+
+  qt_appstream_file = i18n.merge_file(
+          input: qt_app_id + '.metainfo.xml.in',
+         output: qt_app_id + '.metainfo.xml',
+         po_dir: podir,
+        install: true,
+    install_dir: datadir / 'metainfo'
+  )
+
+  qt_desktop_file_validate = find_program('desktop-file-validate', required: false)
+  if qt_desktop_file_validate.found()
+    test('validate-qt-desktop', qt_desktop_file_validate, args: [qt_desktop_file])
+  endif
+
+  qt_appstreamcli = find_program('appstreamcli', required: false)
+  if qt_appstreamcli.found()
+    test('validate-qt-metainfo',
+      qt_appstreamcli,
+      args: ['validate', '--no-net', '--explain', qt_appstream_file],
+    )
+  endif
+endif
+
 # the rest is the GTK application's: its resources, its icons, how it is
 # started, and how it is shown in the list of applications
 if not build_gtk

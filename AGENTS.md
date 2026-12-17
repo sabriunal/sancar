@@ -22,7 +22,7 @@ should be made in the other as well when it has a counterpart there.
 | --- | --- | --- |
 | Application ID | `io.github.sabriunal.Sancar` | `io.github.sabriunal.Sancar-qt` |
 | Program | `sancar` | `sancar-qt` |
-| Code | `src/gtk/`, with the core in `src/core/` | `qt/`, with the core in `src/core/` |
+| Code | `src/gtk/`, with the core in `src/core/` | `src/qt/`, with the core in `src/core/` |
 | Flatpak manifest | `io.github.sabriunal.Sancar.yaml` | `io.github.sabriunal.Sancar-qt.yaml` |
 | SDK | `org.gnome.Sdk//51` | `org.kde.Sdk//6.11` |
 
@@ -107,7 +107,7 @@ The code is in three parts:
 - The GTK application, in `src/gtk/`: its window and dialogs, the board,
   the molecule and the clock that make the view (`play-area.c`,
   `board-*.c`), and the drawing of the themes (`theme-gtk.c`)
-- The Qt application, in `qt/`: an object that holds the game and is
+- The Qt application, in `src/qt/`: an object that holds the game and is
   the view of it, the drawing of the themes, and the pages and dialogs
   in QML
 
@@ -148,19 +148,20 @@ and metainfo in `data/`.
 
 | File | Contents |
 | --- | --- |
-| `qt/main.cpp` | Starts the application: its translations, the About data and the QML engine |
-| `qt/sancar-game.cpp` | `SancarGame`: the game for the QML, and its view: the level, the atoms and their moves, the clock, the appearance, the scores and the size of the window |
-| `qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
-| `qt/core.h` | The headers of the core, for C++ |
-| `qt/tile-image-provider.cpp` | Draws the images of a theme with QtSvg, for the `image://tile/` sources of the QML |
-| `qt/qml/Main.qml`, `qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board, and the sidebar or the panel of the statistics, at the widths of the layouts of the GTK application |
-| `qt/qml/Board.qml`, `qt/qml/GoalView.qml`, `qt/qml/StatsCard.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the statistics of the game |
-| `qt/qml/StartCard.qml`, `qt/qml/LevelsPage.qml` | The card shown while no game is played, with the saved game; the level list |
-| `qt/qml/ScoresDialog.qml`, `qt/qml/ShortcutsDialog.qml` | The best scores and the keyboard shortcuts; the About page is that of Kirigami Addons |
+| `src/qt/main.cpp` | Starts the application: its translations, the About data and the QML engine |
+| `src/qt/sancar-game.cpp` | `SancarGame`: the game for the QML, and its view: the level, the atoms and their moves, the clock, the appearance, the scores and the size of the window |
+| `src/qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
+| `src/qt/core.h` | The headers of the core, for C++ |
+| `src/qt/tile-image-provider.cpp` | Draws the images of a theme with QtSvg, for the `image://tile/` sources of the QML |
+| `src/qt/qml/Main.qml`, `src/qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board, and the sidebar or the panel of the statistics, at the widths of the layouts of the GTK application |
+| `src/qt/qml/Board.qml`, `src/qt/qml/GoalView.qml`, `src/qt/qml/StatsCard.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the statistics of the game |
+| `src/qt/qml/StartCard.qml`, `src/qt/qml/LevelsPage.qml` | The card shown while no game is played, with the saved game; the level list |
+| `src/qt/qml/ScoresDialog.qml`, `src/qt/qml/ShortcutsDialog.qml` | The best scores and the keyboard shortcuts; the About page is that of Kirigami Addons |
 
-Its desktop file and metainfo are in `qt/`; its icon is that of the GTK
-application, installed under its own name. The QML is built into the
-program from `qt/sancar-qt.qrc`.
+Its desktop file and metainfo are in `data/`, next to those of the GTK
+application; its icon is that of the GTK application, installed under
+its own name. The QML is built into the program from
+`src/qt/sancar-qt.qrc`.
 
 The style of its window is a Breeze colour scheme, light or dark, set
 with KColorScheme; on the desktop of KDE, while the style of the system

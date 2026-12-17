@@ -8,6 +8,8 @@ gnome = import('gnome')
 i18n = import('i18n')
 
 app_id = 'io.github.sabriunal.Sancar'
+# the Qt application is an application of its own, next to the GTK one
+qt_app_id = app_id + '-qt'
 resource_path = '/io/github/sabriunal/Sancar'
 
 localedir = get_option('prefix') / get_option('localedir')
@@ -50,7 +52,6 @@ config_h_inc = include_directories('.')
 # Subdirs
 subdir('data')
 subdir('src')
-subdir('qt')
 subdir('tests')
 subdir('po')
 

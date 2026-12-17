@@ -17,8 +17,6 @@ kf_deps = [
   dependency('KF6ColorScheme', version: '>= 6.19', method: 'cmake', modules: ['KF6::ColorScheme']),
 ]
 
-qt_app_id = app_id + '-qt'
-
 qt_moc = qt.compile_moc(
   headers: ['sancar-game.h'],
   include_directories: [config_h_inc, core_inc],
@@ -59,40 +57,3 @@ executable('sancar-qt',
   override_options: ['cpp_std=c++17'],
   install: true,
 )
-
-# Its icon, and how it is shown in the list of applications: an
-# application of its own, next to the GTK one
-install_data('..' / 'data' / 'icons' / app_id + '.svg',
-  rename: qt_app_id + '.svg',
-  install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
-)
-
-qt_desktop_file = i18n.merge_file(
-        input: qt_app_id + '.desktop.in',
-       output: qt_app_id + '.desktop',
-         type: 'desktop',
-       po_dir: podir,
-      install: true,
-  install_dir: datadir / 'applications'
-)
-
-qt_appstream_file = i18n.merge_file(
-        input: qt_app_id + '.metainfo.xml.in',
-       output: qt_app_id + '.metainfo.xml',
-       po_dir: podir,
-      install: true,
-  install_dir: datadir / 'metainfo'
-)
-
-desktop_file_validate = find_program('desktop-file-validate', required: false)
-if desktop_file_validate.found()
-  test('validate-qt-desktop', desktop_file_validate, args: [qt_desktop_file])
-endif
-
-appstreamcli = find_program('appstreamcli', required: false)
-if appstreamcli.found()
-  test('validate-qt-metainfo',
-    appstreamcli,
-    args: ['validate', '--no-net', '--explain', qt_appstream_file],
-  )
-endif
