@@ -21,12 +21,7 @@
 #define _ATOMIX_THEME_H_
 
 #include <glib-object.h>
-#include <gdk/gdk.h>
 #include "tile.h"
-
-/* Tile images are rendered at this many times their logical size, so
- * that they stay sharp when the board is shown scaled up. */
-#define THEME_RENDER_SCALE 4
 
 G_BEGIN_DECLS
 
@@ -36,15 +31,21 @@ G_DECLARE_FINAL_TYPE (Theme, theme, ATOMIX, THEME, GObject)
 #define THEME(o) ATOMIX_THEME (o)
 #define IS_THEME(o) ATOMIX_IS_THEME (o)
 
-/* This class can't be directyl instantiated. Use
- * ThemeManager to get an Theme object.
- */
+/* This class can't be directly instantiated. Use
+ * ThemeManager to get a Theme object.
+ *
+ * A theme tells which image files make the tiles, and with which
+ * opacity; it does not draw them. Each user interface draws them in its
+ * own way: the GTK one with theme-gtk.h. */
 
-GdkTexture *theme_get_tile_texture (Theme * theme, Tile * tile);
+/* the images of a tile, in the order they are drawn: its underlays, its
+ * own image and its overlays; an array of GQuark, the ids of the images */
+GArray *theme_get_tile_layers (Theme * theme, Tile * tile);
 
-GdkTexture *theme_get_selector_texture (Theme * theme);
-
-void theme_get_selector_arrow_textures (Theme * theme, GdkTexture ** arrows);
+/* the URI of the file of an image, and the opacity it is drawn with,
+ * from 0 to 255; NULL and 0 if the theme has no such image */
+const gchar *theme_get_image_uri (Theme * theme, GQuark id);
+gint theme_get_image_alpha (Theme * theme, GQuark id);
 
 void theme_get_tile_size (Theme * theme, gint * width, gint * height);
 gchar *theme_get_name (Theme * theme);

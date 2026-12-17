@@ -18,6 +18,7 @@
  */
 
 #include "goal-view.h"
+#include "theme-gtk.h"
 #include "tile-picture.h"
 
 #include <math.h>

@@ -17,12 +17,12 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
+#include <gio/gio.h>
 #include "theme.h"
 #include "theme-private.h"
 
 #include <math.h>
-#include <cairo.h>
-#include <librsvg/rsvg.h>
+#include <string.h>
 
 /*=================================================================
 
@@ -104,198 +104,185 @@ static void destroy_theme_image (gpointer data)
   if (ti->file)
     g_free (ti->file);
 
-  if (ti->image)
-    cairo_surface_destroy (ti->image);
-
   if (ti->decorations)
     g_slist_free (ti->decorations);
 
   g_free (ti);
 }
 
-/* Makes a texture from a cairo image surface; both keep their pixels
- * premultiplied, in the same order. */
-static GdkTexture *texture_from_surface (cairo_surface_t *surface)
+/*=================================================================
+
+  The size of an image, read from its file
+
+  ---------------------------------------------------------------*/
+
+/* pixels in one unit of length of SVG */
+static const struct
 {
-  g_autoptr (GBytes) bytes = NULL;
-  gint height, stride;
+  const gchar *unit;
+  gdouble pixels;
+} svg_units[] =
+  {
+    { "", 1 },
+    { "px", 1 },
+    { "pt", 96.0 / 72 },
+    { "pc", 16 },
+    { "mm", 96 / 25.4 },
+    { "cm", 96 / 2.54 },
+    { "in", 96 },
+  };
 
-  cairo_surface_flush (surface);
-
-  height = cairo_image_surface_get_height (surface);
-  stride = cairo_image_surface_get_stride (surface);
-  bytes = g_bytes_new (cairo_image_surface_get_data (surface), (gsize) height * stride);
-
-  return gdk_memory_texture_new (cairo_image_surface_get_width (surface), height,
-                                 GDK_MEMORY_DEFAULT, bytes, stride);
-}
-
-static cairo_surface_t *create_surface (gint width, gint height)
+/* a length of SVG in pixels: FALSE if it is not given in an absolute
+ * unit, for example as a percentage */
+static gboolean parse_svg_length (const gchar *text, gdouble *pixels)
 {
-  return cairo_image_surface_create (CAIRO_FORMAT_ARGB32, width, height);
-}
+  gchar *end;
+  gdouble value;
+  gsize i;
 
-/* draws an image that is not SVG, scaled to the size of the surface */
-static gboolean draw_bitmap (GFile *file, cairo_surface_t *surface, GError **error)
-{
-  g_autoptr (GdkTexture) texture = NULL;
-  g_autofree guchar *data = NULL;
-  cairo_surface_t *image;
-  cairo_t *cr;
-  gint width, height, stride;
-
-  texture = gdk_texture_new_from_file (file, error);
-  if (texture == NULL)
+  if (text == NULL)
     return FALSE;
 
-  /* textures download in the format of cairo image surfaces */
-  width = gdk_texture_get_width (texture);
-  height = gdk_texture_get_height (texture);
-  stride = cairo_format_stride_for_width (CAIRO_FORMAT_ARGB32, width);
-  data = g_malloc ((gsize) height * stride);
-  gdk_texture_download (texture, data, stride);
-  image = cairo_image_surface_create_for_data (data, CAIRO_FORMAT_ARGB32, width, height, stride);
+  value = g_ascii_strtod (text, &end);
+  if (end == text || value <= 0)
+    return FALSE;
 
-  cr = cairo_create (surface);
-  cairo_scale (cr, (gdouble) cairo_image_surface_get_width (surface) / width,
-               (gdouble) cairo_image_surface_get_height (surface) / height);
-  cairo_set_source_surface (cr, image, 0, 0);
-  cairo_paint (cr);
-  cairo_destroy (cr);
-  cairo_surface_destroy (image);
+  g_strstrip (end);
+  for (i = 0; i < G_N_ELEMENTS (svg_units); i++)
+    if (g_strcmp0 (end, svg_units[i].unit) == 0)
+      {
+        *pixels = value * svg_units[i].pixels;
+        return TRUE;
+      }
 
+  return FALSE;
+}
+
+typedef struct
+{
+  gdouble width;
+  gdouble height;
+  gboolean found;
+} SvgSize;
+
+/* reads the size from the attributes of the root element, and stops */
+static void svg_size_start_element (GMarkupParseContext *context,
+                                    const gchar         *element_name,
+                                    const gchar        **attribute_names,
+                                    const gchar        **attribute_values,
+                                    gpointer             user_data,
+                                    GError             **error)
+{
+  SvgSize *size = user_data;
+  g_autofree gchar *width = NULL;
+  g_autofree gchar *height = NULL;
+  const gchar *view_box = NULL;
+  gint i;
+
+  for (i = 0; attribute_names[i] != NULL; i++)
+    {
+      if (g_strcmp0 (attribute_names[i], "width") == 0)
+        width = g_strdup (attribute_values[i]);
+      else if (g_strcmp0 (attribute_names[i], "height") == 0)
+        height = g_strdup (attribute_values[i]);
+      else if (g_strcmp0 (attribute_names[i], "viewBox") == 0)
+        view_box = attribute_values[i];
+    }
+
+  if (parse_svg_length (width, &size->width) && parse_svg_length (height, &size->height))
+    size->found = TRUE;
+  else if (view_box != NULL)
+    {
+      g_auto (GStrv) values = g_strsplit_set (view_box, " ,\t\n", -1);
+      gdouble numbers[4];
+      gint n = 0;
+
+      for (i = 0; values[i] != NULL && n < 4; i++)
+        if (*values[i] != '\0')
+          numbers[n++] = g_ascii_strtod (values[i], NULL);
+
+      if (n == 4 && numbers[2] > 0 && numbers[3] > 0)
+        {
+          size->width = numbers[2];
+          size->height = numbers[3];
+          size->found = TRUE;
+        }
+    }
+
+  /* only the root element is needed */
+  g_set_error_literal (error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT, "done");
+}
+
+static gboolean read_svg_size (const gchar *data, gsize length, gint *width, gint *height)
+{
+  static const GMarkupParser parser = { svg_size_start_element, NULL, NULL, NULL, NULL };
+  SvgSize size = { 0, 0, FALSE };
+  GMarkupParseContext *context;
+
+  context = g_markup_parse_context_new (&parser, 0, &size, NULL);
+  g_markup_parse_context_parse (context, data, length, NULL);
+  g_markup_parse_context_free (context);
+
+  if (!size.found)
+    return FALSE;
+
+  *width = (gint) ceil (size.width);
+  *height = (gint) ceil (size.height);
   return TRUE;
 }
 
-/* the size of an image that is not SVG */
-static gboolean get_bitmap_size (GFile *file, gint *width, gint *height, GError **error)
+/* the width and height in the header of a PNG image */
+static gboolean read_png_size (const guchar *data, gsize length, gint *width, gint *height)
 {
-  g_autoptr (GdkTexture) texture = gdk_texture_new_from_file (file, error);
+  static const guchar signature[8] = { 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n' };
+  guint32 w, h;
 
-  if (texture == NULL)
+  if (length < 24 || memcmp (data, signature, 8) != 0 || memcmp (data + 12, "IHDR", 4) != 0)
     return FALSE;
 
-  *width = gdk_texture_get_width (texture);
-  *height = gdk_texture_get_height (texture);
-  return TRUE;
+  memcpy (&w, data + 16, sizeof w);
+  memcpy (&h, data + 20, sizeof h);
+  *width = (gint) GUINT32_FROM_BE (w);
+  *height = (gint) GUINT32_FROM_BE (h);
+  return *width > 0 && *height > 0;
 }
 
-/* Loads the image with the given URI at the given size; a size of 0
- * means the image's own size. SVG images are rendered at that size,
- * others are scaled. */
-cairo_surface_t *theme_load_image_file (const gchar *uri, gint width, gint height)
+/* Reads the size of an SVG or PNG image from its file, without drawing
+ * it: the size an SVG image gives itself, or else that of its view box,
+ * and the size of a PNG image in pixels. */
+gboolean theme_read_image_size (const gchar *uri, gint *width, gint *height)
 {
   g_autoptr (GFile) file = NULL;
   g_autoptr (GError) error = NULL;
-  RsvgHandle *handle = NULL;
-  cairo_surface_t *surface = NULL;
-  gboolean is_svg;
+  g_autofree gchar *data = NULL;
+  gsize length;
+  gboolean read;
 
-  g_return_val_if_fail (uri != NULL, NULL);
+  g_return_val_if_fail (uri != NULL, FALSE);
 
   file = g_file_new_for_uri (uri);
-  is_svg = g_str_has_suffix (uri, ".svg");
-
-  if (is_svg)
+  if (!g_file_load_contents (file, NULL, &data, &length, NULL, &error))
     {
-      handle = rsvg_handle_new_from_gfile_sync (file, RSVG_HANDLE_FLAGS_NONE, NULL, &error);
-      if (handle == NULL)
-        goto out;
+      g_warning ("Couldn’t read image %s: %s", uri, error->message);
+      return FALSE;
     }
 
-  if (width <= 0 || height <= 0)
-    {
-      if (is_svg)
-        {
-          gdouble w, h;
+  if (g_str_has_suffix (uri, ".svg"))
+    read = read_svg_size (data, length, width, height);
+  else
+    read = read_png_size ((const guchar *) data, length, width, height);
 
-          if (!rsvg_handle_get_intrinsic_size_in_pixels (handle, &w, &h))
-            {
-              g_set_error (&error, G_FILE_ERROR, G_FILE_ERROR_INVAL,
-                           "image has no size of its own");
-              goto out;
-            }
-          width = (gint) ceil (w);
-          height = (gint) ceil (h);
-        }
-      else if (!get_bitmap_size (file, &width, &height, &error))
-        goto out;
-    }
+  if (!read)
+    g_warning ("Couldn’t read the size of image %s: it must be SVG or PNG", uri);
 
-  surface = create_surface (width, height);
-
-  if (is_svg)
-    {
-      RsvgRectangle viewport = { 0, 0, width, height };
-      cairo_t *cr = cairo_create (surface);
-      gboolean drawn = rsvg_handle_render_document (handle, cr, &viewport, &error);
-
-      cairo_destroy (cr);
-      if (!drawn)
-        g_clear_pointer (&surface, cairo_surface_destroy);
-    }
-  else if (!draw_bitmap (file, surface, &error))
-    g_clear_pointer (&surface, cairo_surface_destroy);
-
-out:
-  g_clear_object (&handle);
-  if (error != NULL)
-    g_warning ("Couldn’t load image %s: %s", uri, error->message);
-
-  return surface;
+  return read;
 }
 
-/* the image, loaded at the size the theme renders its tiles, and with
- * its alpha value applied; NULL if it cannot be loaded */
-static cairo_surface_t *get_theme_image (Theme *theme, ThemeImage *ti)
-{
-  gint tw, th;
+/*=================================================================
 
-  if (ti == NULL || ti->loading_failed)
-    return NULL;
+  The images of the tiles
 
-  if (ti->image == NULL)
-    {
-      theme_get_tile_size (theme, &tw, &th);
-      ti->image = theme_load_image_file (ti->file,
-                                         tw * THEME_RENDER_SCALE,
-                                         th * THEME_RENDER_SCALE);
-      if (ti->image == NULL)
-        ti->loading_failed = TRUE;
-      else if (ti->alpha < 255)
-        {
-          cairo_surface_t *faded = create_surface (cairo_image_surface_get_width (ti->image),
-                                                   cairo_image_surface_get_height (ti->image));
-          cairo_t *cr = cairo_create (faded);
-
-          cairo_set_source_surface (cr, ti->image, 0, 0);
-          cairo_paint_with_alpha (cr, ti->alpha / 255.0);
-          cairo_destroy (cr);
-          cairo_surface_destroy (ti->image);
-          ti->image = faded;
-        }
-    }
-
-  return ti->image;
-}
-
-/* draws the images of the tile of the given kind, one over the other */
-static void draw_sub_images (Theme *theme, Tile *tile, TileSubType sub_type, cairo_t *cr)
-{
-  GSList *elem;
-
-  for (elem = tile_get_sub_ids (tile, sub_type); elem != NULL; elem = elem->next)
-    {
-      ThemeImage *ti = g_datalist_id_get_data (&theme->images, GPOINTER_TO_QUARK (elem->data));
-      cairo_surface_t *image = get_theme_image (theme, ti);
-
-      if (image == NULL)
-        continue;
-
-      cairo_set_source_surface (cr, image, 0, 0);
-      cairo_paint (cr);
-    }
-}
+  ---------------------------------------------------------------*/
 
 gboolean theme_apply_decoration (Theme *theme, Tile *tile)
 {
@@ -322,68 +309,55 @@ gboolean theme_apply_decoration (Theme *theme, Tile *tile)
   return TRUE;
 }
 
-/* The image of a tile: its underlays, its own image and its overlays,
- * drawn one over the other. */
-GdkTexture *theme_get_tile_texture (Theme *theme, Tile *tile)
+static void append_layers (GArray *layers, GSList *ids)
 {
-  ThemeImage *ti;
-  cairo_surface_t *base, *surface;
-  GdkTexture *texture;
-  cairo_t *cr;
-  gint tw, th;
+  GSList *elem;
+
+  for (elem = ids; elem != NULL; elem = elem->next)
+    {
+      GQuark id = GPOINTER_TO_QUARK (elem->data);
+
+      g_array_append_val (layers, id);
+    }
+}
+
+/* The images of a tile: its underlays, its own image and its overlays,
+ * in the order they are drawn, one over the other. */
+GArray *theme_get_tile_layers (Theme *theme, Tile *tile)
+{
+  GArray *layers;
+  GQuark base;
 
   g_return_val_if_fail (IS_THEME (theme), NULL);
   g_return_val_if_fail (IS_TILE (tile), NULL);
 
-  theme_get_tile_size (theme, &tw, &th);
-  surface = create_surface (tw * THEME_RENDER_SCALE, th * THEME_RENDER_SCALE);
-  cr = cairo_create (surface);
+  layers = g_array_new (FALSE, FALSE, sizeof (GQuark));
+  append_layers (layers, tile_get_sub_ids (tile, TILE_SUB_UNDERLAY));
+  base = tile_get_base_id (tile);
+  g_array_append_val (layers, base);
+  append_layers (layers, tile_get_sub_ids (tile, TILE_SUB_OVERLAY));
 
-  draw_sub_images (theme, tile, TILE_SUB_UNDERLAY, cr);
-
-  ti = g_datalist_id_get_data (&theme->images, tile_get_base_id (tile));
-  base = get_theme_image (theme, ti);
-  if (base != NULL)
-    {
-      cairo_set_source_surface (cr, base, 0, 0);
-      cairo_paint (cr);
-    }
-
-  draw_sub_images (theme, tile, TILE_SUB_OVERLAY, cr);
-
-  cairo_destroy (cr);
-  texture = texture_from_surface (surface);
-  cairo_surface_destroy (surface);
-
-  return texture;
+  return layers;
 }
 
-/* the texture of one image of the theme, or NULL */
-static GdkTexture *get_image_texture (Theme *theme, const gchar *name)
+const gchar *theme_get_image_uri (Theme *theme, GQuark id)
 {
-  ThemeImage *ti = g_datalist_get_data (&theme->images, name);
-  cairo_surface_t *image = get_theme_image (theme, ti);
+  ThemeImage *ti;
 
-  return image != NULL ? texture_from_surface (image) : NULL;
-}
-
-GdkTexture *theme_get_selector_texture (Theme *theme)
-{
   g_return_val_if_fail (IS_THEME (theme), NULL);
 
-  return get_image_texture (theme, "cursor");
+  ti = g_datalist_id_get_data (&theme->images, id);
+  return ti != NULL ? ti->file : NULL;
 }
 
-/* the arrows of the selector: top, right, bottom and left */
-void theme_get_selector_arrow_textures (Theme *theme, GdkTexture **arrows)
+gint theme_get_image_alpha (Theme *theme, GQuark id)
 {
-  const gchar *names[4] = { "arrow-top", "arrow-right", "arrow-bottom", "arrow-left" };
-  gint i;
+  ThemeImage *ti;
 
-  g_return_if_fail (IS_THEME (theme));
+  g_return_val_if_fail (IS_THEME (theme), 0);
 
-  for (i = 0; i < 4; i++)
-    arrows[i] = get_image_texture (theme, names[i]);
+  ti = g_datalist_id_get_data (&theme->images, id);
+  return ti != NULL ? ti->alpha : 0;
 }
 
 void theme_get_tile_size (Theme *theme, gint *width, gint *height)
@@ -408,8 +382,6 @@ GQuark theme_add_image (Theme *theme, const gchar *src, gint alpha)
 
   ti = g_new0 (ThemeImage, 1);
   ti->file = g_strdup (src);
-  ti->loading_failed = FALSE;
-  ti->image = NULL;
   ti->alpha = alpha;
   ti->decorations = NULL;
 

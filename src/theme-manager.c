@@ -20,6 +20,7 @@
 
 #include "config.h"
 
+#include <gio/gio.h>
 #include <glib.h>
 #include <stdlib.h>
 
@@ -74,7 +75,6 @@ theme_parser_start_element (GMarkupParseContext  *context,
   else if (!g_strcmp0 (element_name, "icon"))
     {
       gchar *src;
-      cairo_surface_t *image;
       gint alpha = 255;
 
       src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
@@ -84,17 +84,9 @@ theme_parser_start_element (GMarkupParseContext  *context,
       if (prop_value != NULL)
         alpha = CLAMP (atoi (prop_value), 0, 255);
 
+      /* the first image gives the size of the tiles */
       if (theme->tile_width == 0)
-        {
-          /* the first image gives the size of the tiles */
-          image = theme_load_image_file (src, 0, 0);
-          if (image != NULL)
-            {
-              theme->tile_width = cairo_image_surface_get_width (image);
-              theme->tile_height = cairo_image_surface_get_height (image);
-              cairo_surface_destroy (image);
-            }
-        }
+        theme_read_image_size (src, &theme->tile_width, &theme->tile_height);
 
       theme_add_image (theme, src, alpha);
 

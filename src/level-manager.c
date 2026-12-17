@@ -19,6 +19,7 @@
 
 #include "config.h"
 
+#include <gio/gio.h>
 #include "level-manager.h"
 #include "level-private.h"
 #include "xml-util.h"

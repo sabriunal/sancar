@@ -20,16 +20,12 @@
 #ifndef _ATOMIX_THEME_PRIVATE_H_
 #define _ATOMIX_THEME_PRIVATE_H_
 
-#include <cairo.h>
-#include <gdk/gdk.h>
 #include "tile.h"
 
 typedef struct
 {
   GQuark id;                    /* the id */
   gchar *file;                  /* URI of the image file */
-  gboolean loading_failed;      /* if once the image loading failed. */
-  cairo_surface_t *image;       /* the image at the size tiles are rendered */
   gint alpha;                   /* alpha value to use for overy-/underlay */
   GSList *decorations;          /* possible decoration images */
 } ThemeImage;
@@ -54,6 +50,6 @@ GQuark theme_add_image (Theme * theme, const gchar * src, gint alpha);
 
 void theme_add_image_decoration (Theme * theme, GQuark base, GQuark decor);
 
-cairo_surface_t *theme_load_image_file (const gchar * uri, gint width, gint height);
+gboolean theme_read_image_size (const gchar * uri, gint * width, gint * height);
 
 #endif /* _ATOMIX_THEME_PRIVATE_H_ */

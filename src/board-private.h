@@ -25,6 +25,7 @@
 #define _ATOMIX_BOARD_PRIVATE_H_
 
 #include "board-gtk.h"
+#include "theme-gtk.h"
 #include "undo.h"
 
 G_BEGIN_DECLS

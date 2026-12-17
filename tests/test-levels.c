@@ -17,6 +17,8 @@
 
 #include <string.h>
 
+#include <gio/gio.h>
+
 #include "goal.h"
 #include "level-manager.h"
 #include "level-private.h"

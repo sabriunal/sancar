@@ -47,11 +47,15 @@ second job on GitHub does (`.github/workflows/ci.yml`).
 
 The code is in `src/`, in two parts:
 
-- A library without windows: the play field and the rules of moving and
-  scoring, the levels and the themes, and the game itself (`game.c`),
-  which is played on a view (`game-view.h`)
-- The application: its window and dialogs, and the board, the molecule
-  and the clock that make the view (`play-area.c`, `board-*.c`)
+- The core of the game, a library without a user interface: the play
+  field and the rules of moving and scoring, the levels and the themes,
+  and the game itself (`game.c`), which is played on a view
+  (`game-view.h`). It is built with GLib, GObject and GIO only, not with
+  GTK, cairo or librsvg, so that another user interface can use it; its
+  tests are built the same way
+- The GTK application: its window and dialogs, the board, the molecule
+  and the clock that make the view (`play-area.c`, `board-*.c`), and the
+  drawing of the themes (`theme-gtk.c`)
 
 The types keep the `Atomix` prefix of the original game (`AtomixGame`,
 `AtomixWindow`, `AtomixBoard`, ...), and so do many of the file names.
@@ -67,8 +71,10 @@ The types keep the `Atomix` prefix of the original game (`AtomixGame`,
 | `src/play-area.c` | `AtomixPlayArea`: the view of the game in the window, made of the board, the molecule and the clock |
 | `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
 | `src/goal-view.c`, `src/clock.c`, `src/undo.c` | The molecule preview, the level clock and the move history |
+| `src/theme-gtk.c` | Draws the images of a theme for GTK, with librsvg and cairo, into textures |
 | `src/tile-picture.c`, `src/scale-bin.c`, `src/scaled-paintable.c` | Widgets that show theme images, scale the board with the window, and show a texture at a smaller size |
-| `src/level*.c`, `src/goal.c`, `src/theme*.c`, `src/playfield.c`, `src/tile.c`, `src/xml-util.c` | Loading levels and themes, the molecule to build, and the board model |
+| `src/level*.c`, `src/goal.c`, `src/playfield.c`, `src/tile.c`, `src/xml-util.c` | Loading levels, the molecule to build, and the board model |
+| `src/theme.c`, `src/theme-manager.c` | Loading themes: the size of their tiles, and which image files make a tile and with which opacity, without drawing them |
 
 The UI files are in `data/ui`, the settings schema in
 `data/io.github.sabriunal.Sancar.gschema.xml`.
@@ -76,9 +82,9 @@ The UI files are in `data/ui`, the settings schema in
 ## Tests
 
 The tests are in `tests/`. They test the play field, the rules, the undo
-history, all the levels, the game on a view made for the tests, and the
-board, played with the keys on a display of its own (GTK's Broadway
-backend, through `tests/broadway-run.sh`).
+history, the themes, all the levels, the game on a view made for the
+tests, and the board, played with the keys on a display of its own
+(GTK's Broadway backend, through `tests/broadway-run.sh`).
 
 ## Levels
 

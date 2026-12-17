@@ -23,6 +23,10 @@ ui_sources = [
     'scale-bin.h',
     'scaled-paintable.c',
     'scaled-paintable.h',
+    'theme-gtk.c',
+    'theme-gtk.h',
+    'tile-picture.c',
+    'tile-picture.h',
 ]
 
 # the resources register themselves when the program starts, so they are
@@ -54,8 +58,6 @@ library_sources = [
     'level-private.h',
     'level-manager.c',
     'level-manager.h',
-    'tile-picture.c',
-    'tile-picture.h',
     'playfield.c',
     'playfield.h',
     'rules.h',
@@ -79,9 +81,18 @@ app_dependencies = [
     libm_dep,
 ]
 
+# the core of the game needs no user interface: it is built without GTK,
+# so that it can be used by another one
+core_dependencies = [
+    glib_dep,
+    dependency('gobject-2.0'),
+    dependency('gio-2.0'),
+    libm_dep,
+]
+
 atomix_lib = static_library('atomix', library_sources,
     install: false,
-    dependencies: app_dependencies,
+    dependencies: core_dependencies,
     include_directories: config_h_inc,
     c_args: app_c_flags,
 )

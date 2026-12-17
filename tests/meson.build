@@ -6,6 +6,8 @@ tests = {
   'playfield': [],
   'undo': [],
   'rules': [],
+  # the themes are read from the resources, without drawing them
+  'theme': [theme_resources],
   # the levels are read from the resources, as the game reads them
   'levels': [level_resources],
   # the game reads the settings of the application, from a memory backend
@@ -22,8 +24,9 @@ test_schemas = custom_target('test-schemas',
 )
 
 foreach name, extra_sources : tests
+  # the core of the game is tested without GTK, as it is built
   test_exe = executable('test-' + name, ['test-' + name + '.c'] + extra_sources,
-    dependencies: app_dependencies,
+    dependencies: core_dependencies,
     link_with: atomix_lib,
     include_directories: [config_h_inc, include_directories('../src')],
     c_args: test_c_args,

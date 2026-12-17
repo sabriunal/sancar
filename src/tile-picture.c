@@ -22,7 +22,7 @@
  * shown scaled up. */
 
 #include "tile-picture.h"
-#include "theme.h"
+#include "theme-gtk.h"
 
 /* Creates a widget showing the texture as a square of size x size */
 GtkWidget *tile_picture_new (GdkTexture *texture, gint size)
