@@ -1,4 +1,4 @@
-# Sancar with Qt and Kirigami, a prototype: the same core as the GTK
+# Sancar with Qt and Kirigami: the same core as the GTK
 # application, shown with QML
 if not build_qt
   subdir_done()

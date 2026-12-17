@@ -10,8 +10,8 @@ The game has two user interfaces, two applications on one core:
 - The GTK application, `sancar`, written in C with GTK 4 and libadwaita:
   the port of GNOME Atomix, and the one built by default
 - The Qt application, `sancar-qt`, written in C++ and QML with Qt Quick
-  and Kirigami: a prototype that plays the same game, with the same
-  levels, themes, settings, saved game and scores
+  and Kirigami, which plays the same game, with the same levels,
+  themes, settings, saved game and scores
 
 The core of the game, in C with GLib, holds what they share. A change of
 the rules, the levels, the themes or the scores is made once, in the

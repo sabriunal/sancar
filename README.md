@@ -18,9 +18,9 @@ The game can be played with two interfaces, built on the same core:
 
 - **GTK**, made with GTK 4 and libadwaita for the GNOME desktop: the
   main application
-- **Qt**, made with Qt Quick and Kirigami for the KDE desktop: a
-  prototype that plays the same game, with the same levels, settings,
-  saved game and scores
+- **Qt**, made with Qt Quick and Kirigami for the KDE desktop, which
+  plays the same game, with the same levels, settings, saved game and
+  scores
 
 The game is named in honor of [Aziz Sancar](https://en.wikipedia.org/wiki/Aziz_Sancar),
 the Turkish biochemist who shared the 2015 Nobel Prize in Chemistry for his
@@ -78,7 +78,7 @@ the translations and make a release, is written in
 
 ### Qt
 
-The prototype made with Qt and Kirigami, which plays the same game.
+The interface made with Qt and Kirigami, which plays the same game.
 
 ![Sancar made with Qt, with the light style](data/screenshots/qt/desktop-light.png)
 

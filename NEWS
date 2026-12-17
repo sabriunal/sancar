@@ -3,9 +3,9 @@
 
 Playing
 - A second interface, made with Qt and Kirigami (sancar-qt, with the
-  application ID io.github.sabriunal.Sancar-qt): a prototype that plays
-  the same game, with the same levels, themes, settings, saved game and
-  scores, in the style of the KDE desktop, with a Flatpak of its own
+  application ID io.github.sabriunal.Sancar-qt), which plays the same
+  game, with the same levels, themes, settings, saved game and scores,
+  in the style of the KDE desktop, with a Flatpak of its own
 - Choosing a level to practice still ends the scored game being played,
   but its score no longer brings up the best scores over the level
   chosen: a notification tells it, with a button to see the best scores

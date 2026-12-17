@@ -1,4 +1,4 @@
 option('gtk', type: 'feature', value: 'enabled',
   description: 'The application with GTK and libadwaita')
 option('qt', type: 'feature', value: 'disabled',
-  description: 'The application with Qt and Kirigami, a prototype')
+  description: 'The application with Qt and Kirigami')
