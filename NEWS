@@ -1,3 +1,13 @@
+1.2.1 - December 18, 2026
+=========================
+
+- The Qt application is no longer called a prototype: it plays the whole
+  game, as the GTK application does
+- The screenshots are named after their application, gtk_ or qt_, in one
+  folder; the metainfo links to them at the tag of its release, so that
+  a release keeps showing its own screenshots
+
+
 1.2.0 - December 17, 2026
 =========================
 

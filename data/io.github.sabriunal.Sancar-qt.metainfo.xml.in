@@ -86,6 +86,15 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.1" date="2026-12-18" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>The Qt application is no longer called a prototype</li>
+          <li>The screenshots are those of the release</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-17" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">
