@@ -30,6 +30,9 @@ Under the hood
 - The sources and the tests are in three folders, core/, gtk/ and qt/,
   for the core of the game and each application; the desktop file and
   the metainfo of the Qt application, and the screenshots, are in data/
+- The board and the best scores of the Qt application are tested, played
+  with the keys in its window without a screen, as those of the GTK
+  application are
 - AGENTS.md tells how to build and develop both applications
 
 

@@ -89,10 +89,10 @@ meson test -C _build-qt
 ```
 
 It needs Qt ≥ 6.10 (Core, Gui, Widgets, Qml, Quick, QuickControls2 and
-Svg), and from KDE Frameworks KI18n, KCoreAddons and KColorScheme
-≥ 6.19; Kirigami and Kirigami Addons are needed to run it. It is drawn
-with the style of the KDE desktop (`org.kde.desktop`), unless
-`QT_QUICK_CONTROLS_STYLE` chooses another.
+Svg, and Test for its tests), and from KDE Frameworks KI18n,
+KCoreAddons and KColorScheme ≥ 6.19; Kirigami and Kirigami Addons are
+needed to run it. It is drawn with the style of the KDE desktop
+(`org.kde.desktop`), unless `QT_QUICK_CONTROLS_STYLE` chooses another.
 
 ## Source layout
 
@@ -149,6 +149,7 @@ and metainfo in `data/`.
 | File | Contents |
 | --- | --- |
 | `src/qt/main.cpp` | Starts the application: its translations, the About data and the QML engine |
+| `src/qt/application.cpp` | Sets up the translations of the QML, the style of the controls, and the game and the images of the theme for the QML engine, for the application and its tests |
 | `src/qt/sancar-game.cpp` | `SancarGame`: the game for the QML, and its view: the level, the atoms and their moves, the clock, the appearance, the scores and the size of the window |
 | `src/qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
 | `src/qt/core.h` | The headers of the core, for C++ |
@@ -187,8 +188,10 @@ The tests are in `tests/`, in three parts, as the sources are:
   and its scores dialog, on a display of their own (GTK's Broadway
   backend, through `tests/gtk/broadway-run.sh`), and the validation of
   its desktop file and metainfo
-- `tests/qt/`: the validation of the desktop file and the metainfo of
-  the Qt application, which has no tests of its interface
+- `tests/qt/`: the board of the Qt application, played with the keys,
+  and its best scores, in its window shown without a screen (Qt's
+  offscreen platform, with Qt Test), and the validation of its desktop
+  file and metainfo
 
 ## Levels
 

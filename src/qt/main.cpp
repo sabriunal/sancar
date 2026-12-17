@@ -20,16 +20,14 @@
 
 #include "config.h"
 
+#include "application.h"
 #include "sancar-game.h"
-#include "tile-image-provider.h"
 
 #include <KAboutData>
-#include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <QApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
-#include <QQuickStyle>
 
 /* a string translated with gettext, which is UTF-8 */
 static QString qs (const char *text)
@@ -129,27 +127,14 @@ int main (int argc, char *argv[])
   /* a QApplication, not a QGuiApplication: the style of the KDE desktop
    * draws the controls with a QStyle */
   QApplication app (argc, argv);
-  KLocalizedString::setApplicationDomain (GETTEXT_PACKAGE);
-  /* KI18n looks for the catalogue in the data directories; it is where
-   * gettext finds it, which is not one of them outside of a Flatpak */
-  KLocalizedString::addDomainLocaleDir (GETTEXT_PACKAGE, QStringLiteral (GNOMELOCALEDIR));
+  sancarSetUpApplication ();
   KAboutData::setApplicationData (aboutData ());
   app.setWindowIcon (QIcon::fromTheme (QStringLiteral (QT_APP_ID)));
-
-  /* the style of the KDE desktop, which Kirigami is made for */
-  if (qEnvironmentVariableIsEmpty ("QT_QUICK_CONTROLS_STYLE"))
-    QQuickStyle::setStyle (QStringLiteral ("org.kde.desktop"));
 
   SancarGame game;
   QQmlApplicationEngine engine;
 
-  KLocalization::setupLocalizedContext (&engine);
-  engine.addImageProvider (QStringLiteral ("tile"), new TileImageProvider (&game));
-  qmlRegisterSingletonInstance ("io.github.sabriunal.Sancar", 1, 0, "Game", &game);
-  qmlRegisterUncreatableType<SancarGame> ("io.github.sabriunal.Sancar", 1, 0, "SancarGame",
-                                          QStringLiteral ("the game is Game"));
-  qmlRegisterUncreatableType<AtomModel> ("io.github.sabriunal.Sancar", 1, 0, "AtomModel",
-                                         QStringLiteral ("the atoms come with the game"));
+  sancarSetUpEngine (&engine, &game);
 
   /* a game being played is continued next time */
   QObject::connect (&app, &QApplication::aboutToQuit, &game, &SancarGame::save);

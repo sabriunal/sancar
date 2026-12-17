@@ -92,6 +92,8 @@ Kirigami.Dialog {
 
                 Controls.TextField {
                     id: nameField
+                    // for the tests
+                    objectName: "playerName"
 
                     Layout.fillWidth: true
                     visible: row.modelData.isNew

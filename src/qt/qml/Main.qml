@@ -59,6 +59,8 @@ Kirigami.ApplicationWindow {
 
     ScoresDialog {
         id: scoresDialog
+        // for the tests
+        objectName: "scoresDialog"
     }
 
     ShortcutsDialog {

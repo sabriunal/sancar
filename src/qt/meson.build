@@ -35,9 +35,14 @@ qt_c_args = [
   '-DQT_NO_KEYWORDS',
 ]
 
-executable('sancar-qt',
+qt_app_dependencies = core_dependencies + [qt_dep] + kf_deps
+
+# the game for the QML and the setting up of the application, which its
+# tests use too
+sancar_qt_lib = static_library('sancar-qt',
   [
-    'main.cpp',
+    'application.cpp',
+    'application.h',
     'sancar-game.cpp',
     'sancar-game.h',
     'tile-image-provider.cpp',
@@ -45,12 +50,32 @@ executable('sancar-qt',
     'view-bridge.c',
     'view-bridge.h',
     qt_moc,
-    qt_qml,
-    theme_resources,
-    level_resources,
   ],
-  dependencies: core_dependencies + [qt_dep] + kf_deps,
+  dependencies: qt_app_dependencies,
   link_with: atomix_lib,
+  include_directories: [config_h_inc, core_inc],
+  c_args: qt_c_args,
+  cpp_args: qt_c_args,
+  override_options: ['cpp_std=c++17'],
+  install: false,
+)
+
+# where the headers of the Qt application are, for its tests
+qt_inc = include_directories('.')
+
+# the resources register themselves when the program starts, so they are
+# built into each program rather than into a library, where the linker
+# would leave them out
+qt_app_resources = [
+  qt_qml,
+  theme_resources,
+  level_resources,
+]
+
+executable('sancar-qt',
+  ['main.cpp'] + qt_app_resources,
+  dependencies: qt_app_dependencies,
+  link_with: [sancar_qt_lib, atomix_lib],
   include_directories: [config_h_inc, core_inc],
   c_args: qt_c_args,
   cpp_args: qt_c_args,

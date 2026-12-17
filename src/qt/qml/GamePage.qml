@@ -218,6 +218,8 @@ Kirigami.Page {
 
             Board {
                 id: board
+                // for the tests
+                objectName: "board"
 
                 Layout.fillWidth: true
                 Layout.fillHeight: true
