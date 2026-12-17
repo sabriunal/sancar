@@ -86,6 +86,14 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.3" date="2026-12-18" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Both applications can be installed from the Flatpak repository of Sancar, with a .flatpakref</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.2" date="2026-12-18" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

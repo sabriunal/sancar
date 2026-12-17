@@ -1,5 +1,5 @@
-Unreleased
-==========
+1.2.3 - December 18, 2026
+=========================
 
 Under the hood
 - Each release is published in a Flatpak repository signed with a key
