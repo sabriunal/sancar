@@ -3,11 +3,12 @@ if not build_gtk
   subdir_done()
 endif
 
-# the board and the scores dialog need a display: their tests run on one
-# of their own, without a screen, when the Broadway backend of GTK is there
+# the board, the scores dialog and the window need a display: their tests
+# run on one of their own, without a screen, when the Broadway backend of
+# GTK is there
 broadwayd = find_program('gtk4-broadwayd', required: false)
 if broadwayd.found()
-  foreach name : ['board', 'scores-dialog']
+  foreach name : ['board', 'scores-dialog', 'window']
     gtk_test = executable('test-' + name, ['test-' + name + '.c'] + app_resources,
       dependencies: app_dependencies,
       link_with: [atomix_ui_lib, atomix_lib],

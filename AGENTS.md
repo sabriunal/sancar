@@ -184,20 +184,25 @@ keep their data and settings apart, each in its own directory.
 
 ## Tests
 
-The tests are in `tests/`, in three parts, as the sources are:
+The tests are in `tests/`, in three parts, as the sources are, and
+`tests/check-release.py`, which checks that the version in `meson.build`,
+`NEWS`, the releases of the metainfo of both applications and their
+dates agree, and that the Turkish translation is whole:
 
 - `tests/core/`: the play field, the rules, the undo history, the
   themes, the scores, all the levels and the game on a view made for
   the tests, and the settings schema; they are built for both
   applications
 - `tests/gtk/`: the board of the GTK application, played with the keys,
-  and its scores dialog, on a display of their own (GTK's Broadway
-  backend, through `tests/gtk/broadway-run.sh`), and the validation of
-  its desktop file and metainfo
+  its scores dialog, and its window with the shortcuts its dialog tells
+  of, on a display of their own (GTK's Broadway backend, through
+  `tests/gtk/broadway-run.sh`), and the validation of its desktop file
+  and metainfo
 - `tests/qt/`: the board of the Qt application, played with the keys,
-  and its best scores, in its window shown without a screen (Qt's
-  offscreen platform, with Qt Test), and the validation of its desktop
-  file and metainfo
+  its best scores, and its window with its shortcuts, the panel of the
+  statistics, the main menu and the level list, shown without a screen
+  (Qt's offscreen platform, with Qt Test), and the validation of its
+  desktop file and metainfo
 
 ## Levels
 
@@ -300,7 +305,8 @@ how a change of the Qt interface can be looked at without a screen, as
 
 A release changes the version in `meson.build`, adds its changes to
 `NEWS`, and adds a release to the metainfo of both applications, with
-its main changes and a link to `NEWS`, all with the same date. Its
+its main changes and a link to `NEWS`, all with the same date, as
+`tests/check-release.py` checks. Its
 commit is tagged with the version alone, as `1.2.1`, with a tag that
 has a short message.
 

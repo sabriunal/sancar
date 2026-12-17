@@ -303,6 +303,8 @@ Kirigami.Page {
     // the statistics on a narrow window, over the board
     Controls.Drawer {
         id: statsPanel
+        // for the tests
+        objectName: "statsPanel"
 
         edge: Qt.RightEdge
         // opened with its button only: a swipe on the board pushes atoms

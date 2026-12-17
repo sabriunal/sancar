@@ -1,3 +1,24 @@
+Unreleased
+==========
+
+Under the hood
+- The tests of the GTK application type with the input method of GTK
+  itself, so they pass where the machine has no ID, as in the containers
+  of GitHub, where they failed
+- A debug build no longer tells the size of the window under its title,
+  and looks as the application released does
+- tools/dev.sh builds and tests either application in its SDK with one
+  command, tools/screenshots.sh takes the screenshots of both again, and
+  tools/solve-level.py finds the moves that build a molecule
+- AGENTS.md tells the agents that work on Sancar what was settled
+- The windows of both applications are tested, with their shortcuts:
+  each key the shortcuts dialog of the GTK application tells of starts an
+  action, and F9, F10, Ctrl+L, Ctrl+? and Ctrl+W do what they tell in
+  the Qt application
+- A test checks that the version, NEWS and the releases of the metainfo
+  agree, with their dates, and that the Turkish translation is whole
+
+
 1.2.1 - December 18, 2026
 =========================
 

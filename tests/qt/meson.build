@@ -1,13 +1,13 @@
-# the tests of the Qt application: its board, played with the keys, and
-# its best scores, in its window without a screen, and the validation of
-# its desktop file and metainfo
+# the tests of the Qt application: its board, played with the keys, its
+# best scores, and its window with its shortcuts, without a screen, and
+# the validation of its desktop file and metainfo
 if not build_qt
   subdir_done()
 endif
 
 qt_test_dep = dependency('qt6', modules: ['Test'])
 
-foreach name : ['board', 'scores-dialog']
+foreach name : ['board', 'scores-dialog', 'window']
   qt_test_moc = qt.compile_moc(
     sources: 'test-' + name + '.cpp',
     include_directories: [config_h_inc, core_inc, qt_inc],

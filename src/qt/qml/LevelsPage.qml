@@ -33,6 +33,8 @@ Kirigami.ScrollablePage {
 
             required property var modelData
 
+            // for the tests
+            objectName: "level-" + modelData.index
             width: ListView.view.width
             highlighted: modelData.current
             onClicked: page.levelChosen(modelData.index)

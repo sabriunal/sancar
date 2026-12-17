@@ -45,6 +45,8 @@ Kirigami.ApplicationWindow {
     Component {
         id: levelsPage
         LevelsPage {
+            // for the tests
+            objectName: "levelsPage"
             onLevelChosen: index => {
                 root.pageStack.layers.pop()
                 Game.practiceLevel(index)
@@ -65,6 +67,8 @@ Kirigami.ApplicationWindow {
 
     ShortcutsDialog {
         id: shortcutsDialog
+        // for the tests
+        objectName: "shortcutsDialog"
     }
 
     function showLevels() {
