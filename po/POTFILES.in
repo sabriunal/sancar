@@ -29,3 +29,14 @@ src/level-dialog.c
 src/main.c
 src/scores-dialog.c
 src/play-area.c
+qt/io.github.sabriunal.Sancar-qt.desktop.in
+qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in
+qt/main.cpp
+qt/sancar-game.cpp
+qt/qml/GamePage.qml
+qt/qml/LevelsPage.qml
+qt/qml/Main.qml
+qt/qml/ScoresDialog.qml
+qt/qml/ShortcutsDialog.qml
+qt/qml/SidePanel.qml
+qt/qml/StartCard.qml

@@ -8,5 +8,7 @@
     <file alias="GoalView.qml">qml/GoalView.qml</file>
     <file alias="Board.qml">qml/Board.qml</file>
     <file alias="LevelsPage.qml">qml/LevelsPage.qml</file>
+    <file alias="ScoresDialog.qml">qml/ScoresDialog.qml</file>
+    <file alias="ShortcutsDialog.qml">qml/ShortcutsDialog.qml</file>
   </qresource>
 </RCC>

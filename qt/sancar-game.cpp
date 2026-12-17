@@ -19,7 +19,11 @@
 
 #include "sancar-game.h"
 
+#include <KColorSchemeManager>
+#include <QAccessibilityHints>
 #include <QGuiApplication>
+#include <QKeySequence>
+#include <QPalette>
 #include <QStyleHints>
 
 /* how long an atom takes to slide, as on the GTK board: a fixed part
@@ -134,11 +138,27 @@ const SancarViewFuncs SancarGame::viewFuncs = {
   SancarGame::restoreMoves,
 };
 
-/* the theme that suits the colours of the system: light or dark */
-static const char *themeName ()
+/* the theme that suits the colours of the window, light or dark, with
+ * high contrast if it is chosen or the system asks for it */
+static const char *themeName (bool highContrast)
 {
-  return QGuiApplication::styleHints ()->colorScheme () == Qt::ColorScheme::Dark
-         ? "default-dark" : "default";
+  bool dark = QGuiApplication::palette ().color (QPalette::Window).lightness () < 128;
+
+  highContrast = highContrast ||
+                 QGuiApplication::styleHints ()->accessibility ()->contrastPreference ()
+                   == Qt::ContrastPreference::HighContrast;
+  if (highContrast)
+    return dark ? "default-hc-dark" : "default-hc";
+
+  return dark ? "default-dark" : "default";
+}
+
+/* the desktop of KDE has colour schemes of its own, which the window
+ * follows while the style of the system is chosen */
+static bool inKdeSession ()
+{
+  return qEnvironmentVariable ("XDG_CURRENT_DESKTOP").contains (QLatin1String ("KDE"),
+                                                                Qt::CaseInsensitive);
 }
 
 SancarGame::SancarGame (QObject *parent)
@@ -150,8 +170,11 @@ SancarGame::SancarGame (QObject *parent)
   level_manager_init_levels (m_lm);
   m_tm = theme_manager_new ();
   theme_manager_init_themes (m_tm);
-  m_theme = theme_manager_get_theme (m_tm, themeName ());
   m_settings = g_settings_new (APP_ID);
+  /* the colours of the window, and the theme of the board that suits them */
+  applyStyle ();
+  if (m_theme == nullptr)
+    m_theme = theme_manager_get_theme (m_tm, "default");
   m_scores = atomix_scores_new (scoresPath);
   m_history = undo_history_new ();
 
@@ -166,21 +189,186 @@ SancarGame::SancarGame (QObject *parent)
   m_tick.setInterval (200);
   connect (&m_tick, &QTimer::timeout, this, &SancarGame::onTick);
 
-  /* the board follows the colours of the system */
-  connect (QGuiApplication::styleHints (), &QStyleHints::colorSchemeChanged, this, [this] {
-    Theme *theme = theme_manager_get_theme (m_tm, themeName ());
+  /* the window follows the style of the system, or the one chosen; the
+   * board follows the colours of the window, and the contrast */
+  connect (QGuiApplication::styleHints (), &QStyleHints::colorSchemeChanged,
+           this, &SancarGame::applyStyle);
+  connect (QGuiApplication::styleHints ()->accessibility (),
+           &QAccessibilityHints::contrastPreferenceChanged, this, &SancarGame::updateTheme);
+  qApp->installEventFilter (this);
+  g_signal_connect (m_settings, "changed::style", G_CALLBACK (onSettingChanged), this);
+  g_signal_connect (m_settings, "changed::high-contrast", G_CALLBACK (onSettingChanged), this);
+}
 
-    if (theme == nullptr)
-      return;
-    g_clear_object (&m_theme);
-    m_theme = theme;
-    updateSources ();
-    Q_EMIT themeChanged ();
-  });
+bool SancarGame::eventFilter (QObject *object, QEvent *event)
+{
+  if (object == qApp && event->type () == QEvent::ApplicationPaletteChange)
+    updateTheme ();
+
+  return QObject::eventFilter (object, event);
+}
+
+/* ===============================================================
+
+             The appearance
+
+-------------------------------------------------------------- */
+
+QString SancarGame::style () const
+{
+  g_autofree gchar *style = g_settings_get_string (m_settings, "style");
+
+  return fromUtf8 (style);
+}
+
+void SancarGame::setStyle (const QString &style)
+{
+  g_settings_set_string (m_settings, "style", style.toUtf8 ().constData ());
+}
+
+bool SancarGame::highContrast () const
+{
+  return g_settings_get_boolean (m_settings, "high-contrast");
+}
+
+void SancarGame::setHighContrast (bool highContrast)
+{
+  g_settings_set_boolean (m_settings, "high-contrast", highContrast);
+}
+
+void SancarGame::onSettingChanged (GSettings *, const gchar *key, SancarGame *self)
+{
+  if (g_str_equal (key, "style"))
+    self->applyStyle ();
+  else
+    self->updateTheme ();
+  Q_EMIT self->appearanceChanged ();
+}
+
+/* The colours of the window: Breeze, light or dark, as chosen or as the
+ * system asks; on the desktop of KDE, with the style of the system, the
+ * colour scheme of the user. */
+void SancarGame::applyStyle ()
+{
+  QString style = this->style ();
+  bool dark = QGuiApplication::styleHints ()->colorScheme () == Qt::ColorScheme::Dark;
+  QString scheme;
+
+  if (style == QLatin1String ("light"))
+    dark = false;
+  else if (style == QLatin1String ("dark"))
+    dark = true;
+
+  if (style != QLatin1String ("system") || !inKdeSession ())
+    scheme = dark ? QStringLiteral ("BreezeDark") : QStringLiteral ("BreezeLight");
+
+  KColorSchemeManager::instance ()->setAutosaveChanges (false);
+  KColorSchemeManager::instance ()->activateSchemeId (scheme);
+  updateTheme ();
+}
+
+/* the board drawn with the theme that suits the window */
+void SancarGame::updateTheme ()
+{
+  const char *name = themeName (highContrast ());
+  Theme *theme;
+
+  if (m_tm == nullptr || (m_theme != nullptr && g_str_equal (theme_get_name (m_theme), name)))
+    return;
+
+  theme = theme_manager_get_theme (m_tm, name);
+  if (theme == nullptr)
+    return;
+  g_clear_object (&m_theme);
+  m_theme = theme;
+  updateSources ();
+  Q_EMIT themeChanged ();
+}
+
+/* ===============================================================
+
+             The scores and the window
+
+-------------------------------------------------------------- */
+
+QVariantList SancarGame::bestScores () const
+{
+  g_autoptr (GPtrArray) best = atomix_scores_get_best (m_scores, ATOMIX_SCORES_SHOWN);
+  QVariantList list;
+
+  for (guint i = 0; i < best->len; i++)
+    {
+      AtomixScore *score = static_cast<AtomixScore *> (g_ptr_array_index (best, i));
+
+      list.append (QVariantMap {
+        { QStringLiteral ("rank"), int (i + 1) },
+        { QStringLiteral ("player"), fromUtf8 (score->user) },
+        { QStringLiteral ("points"), qlonglong (score->score) },
+        { QStringLiteral ("isNew"), score == m_newScore },
+      });
+    }
+
+  return list;
+}
+
+void SancarGame::setPlayerName (const QString &name)
+{
+  g_autoptr (GError) error = nullptr;
+
+  if (m_newScore == nullptr)
+    return;
+
+  if (!atomix_scores_set_user (m_scores, m_newScore, name.toUtf8 ().constData (), &error)
+      && !m_nameUnwritten)
+    {
+      g_warning ("Couldn’t write the name of the player: %s", error->message);
+      m_nameUnwritten = true;
+    }
+}
+
+void SancarGame::scoresClosed ()
+{
+  if (m_newScore == nullptr)
+    return;
+
+  m_newScore = nullptr;
+  Q_EMIT scoresChanged ();
+}
+
+int SancarGame::windowWidth () const
+{
+  return g_settings_get_int (m_settings, "window-width");
+}
+
+int SancarGame::windowHeight () const
+{
+  return g_settings_get_int (m_settings, "window-height");
+}
+
+bool SancarGame::windowMaximized () const
+{
+  return g_settings_get_boolean (m_settings, "window-maximized");
+}
+
+void SancarGame::saveWindow (int width, int height, bool maximized)
+{
+  g_settings_set_boolean (m_settings, "window-maximized", maximized);
+  if (!maximized)
+    {
+      g_settings_set_int (m_settings, "window-width", width);
+      g_settings_set_int (m_settings, "window-height", height);
+    }
+}
+
+QString SancarGame::keyText (const QString &keys) const
+{
+  return QKeySequence (keys, QKeySequence::PortableText).toString (QKeySequence::NativeText);
 }
 
 SancarGame::~SancarGame ()
 {
+  qApp->removeEventFilter (this);
+  g_signal_handlers_disconnect_by_data (m_settings, this);
   g_signal_handlers_disconnect_by_data (m_game, this);
   g_clear_object (&m_game);
   clearLevel (this);
@@ -885,17 +1073,25 @@ void SancarGame::onAllLevelsFinished (AtomixGame *, guint score, SancarGame *sel
                         + QLatin1Char (' ') + fromUtf8 (body));
 }
 
-/* the score is kept; the best scores are not shown yet */
+/* the score is kept, and shown if it is one of the best */
 void SancarGame::onGameEnded (AtomixGame *, guint score, SancarGame *self)
 {
   g_autoptr (GError) error = nullptr;
+  AtomixScore *added;
 
   if (score == 0)
     return;
 
-  atomix_scores_add (self->m_scores, score, &error);
+  added = atomix_scores_add (self->m_scores, score, &error);
   if (error != nullptr)
     g_warning ("Couldn’t write the score: %s", error->message);
+
+  self->m_newScore = nullptr;
+  if (added != nullptr && atomix_scores_is_best (self->m_scores, added, ATOMIX_SCORES_SHOWN))
+    self->m_newScore = added;
+  Q_EMIT self->scoresChanged ();
+  if (self->m_newScore != nullptr)
+    Q_EMIT self->newBestScore ();
 }
 
 void SancarGame::onTimeUp (AtomixGame *, SancarGame *self)

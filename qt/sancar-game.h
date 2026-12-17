@@ -107,6 +107,21 @@ class SancarGame : public QObject
   Q_PROPERTY (int goalCols READ goalCols NOTIFY levelChanged)
   Q_PROPERTY (AtomModel *atoms READ atoms CONSTANT)
 
+  /* the style chosen: "system", "light" or "dark"; and if the board has
+   * high contrast even when the system does not ask for it */
+  Q_PROPERTY (QString style READ style WRITE setStyle NOTIFY appearanceChanged)
+  Q_PROPERTY (bool highContrast READ highContrast WRITE setHighContrast NOTIFY appearanceChanged)
+
+  /* the best scores, the best first: rank, player, points, and whether
+   * it is the score of the game that just ended */
+  Q_PROPERTY (QVariantList bestScores READ bestScores NOTIFY scoresChanged)
+  Q_PROPERTY (bool hasNewScore READ hasNewScore NOTIFY scoresChanged)
+
+  /* the size of the window the last time */
+  Q_PROPERTY (int windowWidth READ windowWidth CONSTANT)
+  Q_PROPERTY (int windowHeight READ windowHeight CONSTANT)
+  Q_PROPERTY (bool windowMaximized READ windowMaximized CONSTANT)
+
   Q_PROPERTY (QString floorSource READ floorSource NOTIFY themeChanged)
   Q_PROPERTY (QString cursorSource READ cursorSource NOTIFY themeChanged)
   Q_PROPERTY (QStringList arrowSources READ arrowSources NOTIFY themeChanged)
@@ -156,6 +171,18 @@ public:
   int goalCols () const { return m_goalCols; }
   AtomModel *atoms () { return &m_atoms; }
 
+  QString style () const;
+  void setStyle (const QString &style);
+  bool highContrast () const;
+  void setHighContrast (bool highContrast);
+
+  QVariantList bestScores () const;
+  bool hasNewScore () const { return m_newScore != nullptr; }
+
+  int windowWidth () const;
+  int windowHeight () const;
+  bool windowMaximized () const;
+
   QString floorSource () const;
   QString cursorSource () const;
   QStringList arrowSources () const;
@@ -183,6 +210,17 @@ public:
   Q_INVOKABLE void celebrationDone ();
   Q_INVOKABLE QString formatTime (int seconds) const;
 
+  /* names the player of the new best score */
+  Q_INVOKABLE void setPlayerName (const QString &name);
+  /* the best scores have been shown: the new one is no longer new */
+  Q_INVOKABLE void scoresClosed ();
+  Q_INVOKABLE void saveWindow (int width, int height, bool maximized);
+  /* a shortcut, such as "Ctrl+N", as it is shown to the user */
+  Q_INVOKABLE QString keyText (const QString &keys) const;
+
+protected:
+  bool eventFilter (QObject *object, QEvent *event) override;
+
 Q_SIGNALS:
   void changed ();
   void levelChanged ();
@@ -191,6 +229,10 @@ Q_SIGNALS:
   /* the molecule is built: its atoms are celebrated after the delay */
   void moleculeBuilt (int delay);
   void message (const QString &text);
+  void appearanceChanged ();
+  void scoresChanged ();
+  /* a game ended with one of the best scores */
+  void newBestScore ();
 
 private:
   /* the view of the game, called by the core */
@@ -218,6 +260,10 @@ private:
   static void onGameEnded (AtomixGame *game, guint score, SancarGame *self);
   static void onTimeUp (AtomixGame *game, SancarGame *self);
 
+  static void onSettingChanged (GSettings *settings, const gchar *key, SancarGame *self);
+
+  void applyStyle ();
+  void updateTheme ();
   QString source (Tile *tile) const;
   void updateSources ();
   QString source (const QStringList &images) const;
@@ -232,6 +278,8 @@ private:
   Theme *m_theme = nullptr;
   GSettings *m_settings = nullptr;
   AtomixScores *m_scores = nullptr;
+  AtomixScore *m_newScore = nullptr;    /* belongs to m_scores */
+  bool m_nameUnwritten = false;         /* told once */
   SancarViewBridge *m_view = nullptr;
   AtomixGame *m_game = nullptr;
 

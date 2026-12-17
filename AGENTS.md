@@ -43,12 +43,14 @@ second job on GitHub does (`.github/workflows/ci.yml`).
 ### The Qt prototype
 
 A second application, `sancar-qt`, plays the same game with Qt Quick and
-Kirigami. It is a prototype: the board, the molecule, the clock, the
-level list, undo and pause, but not yet the statistics, the scores
-dialog, the dark and high contrast themes chosen by hand, or a desktop
-file. The Meson options `gtk` and `qt` choose the applications to build;
-the GTK one is built by default, the Qt one only on request. In the KDE
-SDK, which has no GTK:
+Kirigami, with the same settings, saved game and scores as the GTK one:
+the main menu and its shortcuts, the level list, the styles and high
+contrast, the best scores, the keyboard shortcuts and the About page.
+It has an application ID of its own, `io.github.sabriunal.Sancar-qt`,
+with its desktop file and metainfo in `qt/`, and is built as a Flatpak
+with `io.github.sabriunal.Sancar-qt.yaml`. The Meson options `gtk` and
+`qt` choose the applications to build; the GTK one is built by default,
+the Qt one only on request. In the KDE SDK, which has no GTK:
 
 ```
 flatpak run --devel --filesystem="$PWD" --command=sh org.kde.Sdk//6.11
@@ -57,8 +59,9 @@ meson compile -C _build-qt
 meson test -C _build-qt
 ```
 
-It needs Qt ≥ 6.8 (Core, Gui, Qml, Quick, QuickControls2 and Svg) and
-KI18n from KDE Frameworks ≥ 6.8, which has its QML context. Without GTK the tests of the core are
+It needs Qt ≥ 6.10 (Core, Gui, Widgets, Qml, Quick, QuickControls2 and
+Svg), and from KDE Frameworks KI18n, KCoreAddons and KColorScheme
+≥ 6.19; Kirigami and Kirigami Addons are needed to run it. Without GTK the tests of the core are
 built, those of the GTK board and dialogs are not.
 
 ## Source layout
@@ -79,7 +82,9 @@ The Qt prototype is in `qt/`: `SancarGame` (`sancar-game.cpp`) holds the
 game and is the view of it, through `SancarViewBridge`
 (`view-bridge.c`), a GObject that passes the calls of the game to C++.
 `tile-image-provider.cpp` draws the images of a theme with QtSvg, and
-`qt/qml` has the pages, the board and the molecule in QML.
+`qt/qml` has the pages, the board, the molecule and the dialogs in QML.
+The style of the window is a Breeze colour scheme, set with
+KColorScheme, or the user's own on the desktop of KDE.
 
 The types keep the `Atomix` prefix of the original game (`AtomixGame`,
 `AtomixWindow`, `AtomixBoard`, ...), and so do many of the file names.
@@ -146,6 +151,12 @@ cannot be read is left out, with a warning that tells what is wrong in it.
 
 Turkish is the only translation (`po/tr.po`). The translations of the
 upstream project were removed out of respect for their translators.
+
+The QML of the Qt application is translated with KI18n, from the same
+catalogue: its `i18n` and `i18nc` calls are keywords of xgettext, which
+reads the QML files as C and warns that it does not know their
+extension. Where it can, the Qt application uses the texts of the GTK
+one, and their translations with them.
 
 After a change of the texts, the template and the translations are made
 again from the sources listed in `po/POTFILES.in`:

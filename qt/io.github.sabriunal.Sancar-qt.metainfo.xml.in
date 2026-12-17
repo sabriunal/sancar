@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2015 Robert Roth -->
+<component type="desktop-application">
+  <id>io.github.sabriunal.Sancar-qt</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name translate="no">Sancar</name>
+  <summary>Slide atoms into place to build molecules</summary>
+  <description>
+    <p>
+      Sancar is a puzzle game in which you build molecules, from water to
+      glycerin, out of single atoms. Atoms don’t stop wherever you want them
+      to: once pushed, an atom slides until it hits a wall or another atom,
+      so every move has to be planned.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>21 levels, each with a molecule to assemble</li>
+      <li>A time limit of five minutes per level, with points for every second left</li>
+      <li>Best times kept for every level</li>
+      <li>A practice mode to play any level, without a clock</li>
+      <li>Undo and redo of moves</li>
+      <li>A game in progress is saved and can be continued later</li>
+      <li>Played with the mouse, the keyboard or a swipe on a touch screen, on a desktop or a phone</li>
+      <li>Light, dark and high contrast themes</li>
+    </ul>
+    <p>
+      The game is named in honor of Aziz Sancar, the Turkish biochemist who
+      shared the 2015 Nobel Prize in Chemistry for his studies of how cells
+      repair their DNA.
+    </p>
+    <p>
+      This is Sancar made with Qt and Kirigami, a prototype next to the
+      application made with GTK and libadwaita. Sancar is a fork of GNOME
+      Atomix; it is not affiliated with the GNOME project.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.sabriunal.Sancar-qt.desktop</launchable>
+  <provides>
+    <binary>sancar-qt</binary>
+  </provides>
+  <developer id="io.github.sabriunal">
+    <name translate="no">Sabri Ünal</name>
+  </developer>
+  <url type="homepage">https://github.com/sabriunal/Sancar</url>
+  <url type="bugtracker">https://github.com/sabriunal/Sancar/issues</url>
+  <url type="vcs-browser">https://github.com/sabriunal/Sancar</url>
+  <translation type="gettext">sancar</translation>
+  <branding>
+    <color type="primary" scheme_preference="light">#c0bfbc</color>
+    <color type="primary" scheme_preference="dark">#3d3846</color>
+  </branding>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.2" date="2026-12-17" type="development">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <p>The first prototype made with Qt and Kirigami</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -16,17 +16,43 @@ Kirigami.Page {
     title: Game.running ? Game.levelName : i18n("Sancar")
     padding: Kirigami.Units.largeSpacing
 
+    // the labels of the GTK application, with "_" before the mnemonic
+    function mnemonic(text) {
+        return text.replace("_", "&")
+    }
+
+    // the actions in the order of the main menu of the GTK application;
+    // those of the moves are buttons of the tool bar too. They are
+    // disabled, not hidden, while no game is played.
     actions: [
         Kirigami.Action {
             text: i18n("New Game")
             icon.name: "document-new"
-            shortcut: StandardKey.New
+            shortcut: "Ctrl+N"
             displayHint: Kirigami.DisplayHint.AlwaysHide
             enabled: !Game.paused
             onTriggered: {
                 Game.endGame()
                 Game.newGame()
             }
+        },
+        Kirigami.Action {
+            text: i18n("End Game")
+            icon.name: "process-stop"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            enabled: Game.running
+            onTriggered: Game.endGame()
+        },
+        Kirigami.Action {
+            text: i18n("Pause/Continue Game")
+            icon.name: Game.paused ? "media-playback-start" : "media-playback-pause"
+            shortcut: "Ctrl+P"
+            displayHint: Kirigami.DisplayHint.IconOnly
+            enabled: Game.running && !Game.celebrating
+            onTriggered: Game.togglePause()
+        },
+        Kirigami.Action {
+            separator: true
         },
         Kirigami.Action {
             text: i18n("Select Level…")
@@ -37,12 +63,18 @@ Kirigami.Page {
             onTriggered: applicationWindow().showLevels()
         },
         Kirigami.Action {
+            text: i18n("Reset Level")
+            icon.name: "view-refresh"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            enabled: Game.running && Game.canUndo && !Game.paused && !Game.celebrating
+            onTriggered: Game.restartLevel()
+        },
+        Kirigami.Action {
             text: i18n("Undo Move")
             icon.name: "edit-undo"
             shortcut: StandardKey.Undo
             displayHint: Kirigami.DisplayHint.IconOnly
-            visible: Game.running
-            enabled: Game.canUndo && !Game.paused
+            enabled: Game.running && Game.canUndo && !Game.paused
             onTriggered: Game.undo()
         },
         Kirigami.Action {
@@ -50,35 +82,100 @@ Kirigami.Page {
             icon.name: "edit-redo"
             shortcut: StandardKey.Redo
             displayHint: Kirigami.DisplayHint.IconOnly
-            visible: Game.running
-            enabled: Game.canRedo && !Game.paused
+            enabled: Game.running && Game.canRedo && !Game.paused
             onTriggered: Game.redo()
         },
         Kirigami.Action {
-            text: i18n("Pause/Continue Game")
-            icon.name: Game.paused ? "media-playback-start" : "media-playback-pause"
-            shortcut: "Ctrl+P"
-            displayHint: Kirigami.DisplayHint.IconOnly
-            visible: Game.running
-            enabled: !Game.celebrating
-            onTriggered: Game.togglePause()
+            separator: true
         },
         Kirigami.Action {
-            text: i18n("Reset Level")
-            icon.name: "view-refresh"
+            text: page.mnemonic(i18n("_Appearance"))
+            icon.name: "preferences-desktop-theme"
             displayHint: Kirigami.DisplayHint.AlwaysHide
-            visible: Game.running
-            enabled: Game.canUndo && !Game.paused && !Game.celebrating
-            onTriggered: Game.restartLevel()
+
+            Kirigami.Action {
+                text: page.mnemonic(i18n("Follow _System"))
+                checkable: true
+                checked: Game.style === "system"
+                Controls.ActionGroup.group: styleGroup
+                onTriggered: Game.style = "system"
+            }
+            Kirigami.Action {
+                text: page.mnemonic(i18n("_Light"))
+                checkable: true
+                checked: Game.style === "light"
+                Controls.ActionGroup.group: styleGroup
+                onTriggered: Game.style = "light"
+            }
+            Kirigami.Action {
+                text: page.mnemonic(i18n("_Dark"))
+                checkable: true
+                checked: Game.style === "dark"
+                Controls.ActionGroup.group: styleGroup
+                onTriggered: Game.style = "dark"
+            }
+            Kirigami.Action {
+                separator: true
+            }
+            Kirigami.Action {
+                text: page.mnemonic(i18n("High _Contrast"))
+                checkable: true
+                checked: Game.highContrast
+                onTriggered: Game.highContrast = checked
+            }
         },
         Kirigami.Action {
-            text: i18n("End Game")
-            icon.name: "process-stop"
+            text: page.mnemonic(i18n("_Fullscreen"))
+            icon.name: "view-fullscreen"
+            shortcut: "F11"
             displayHint: Kirigami.DisplayHint.AlwaysHide
-            visible: Game.running
-            onTriggered: Game.endGame()
+            checkable: true
+            checked: applicationWindow().visibility === Window.FullScreen
+            onTriggered: applicationWindow().toggleFullScreen()
+        },
+        Kirigami.Action {
+            separator: true
+        },
+        Kirigami.Action {
+            text: page.mnemonic(i18n("_Scores"))
+            icon.name: "games-highscores"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            onTriggered: applicationWindow().showScores()
+        },
+        Kirigami.Action {
+            text: page.mnemonic(i18n("_Keyboard Shortcuts"))
+            icon.name: "input-keyboard"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            onTriggered: applicationWindow().showShortcuts()
+        },
+        Kirigami.Action {
+            text: i18n("About Sancar")
+            icon.name: "help-about"
+            shortcut: "Shift+F1"
+            displayHint: Kirigami.DisplayHint.AlwaysHide
+            onTriggered: applicationWindow().showAbout()
         }
     ]
+
+    Controls.ActionGroup {
+        id: styleGroup
+    }
+
+    // the shortcuts that have no item in the menu
+    Shortcut {
+        sequence: "Ctrl+Y"
+        enabled: Game.running && Game.canRedo && !Game.paused
+        onActivated: Game.redo()
+    }
+    Shortcut {
+        sequences: ["Ctrl+?", "Ctrl+Shift+/"]
+        onActivated: applicationWindow().showShortcuts()
+    }
+    Shortcut {
+        sequence: StandardKey.Quit
+        context: Qt.ApplicationShortcut
+        onActivated: applicationWindow().close()
+    }
 
     StartCard {
         anchors.centerIn: parent
