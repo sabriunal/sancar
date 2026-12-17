@@ -83,6 +83,16 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.2" date="2026-12-18" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>The tests pass in the containers of GitHub again</li>
+          <li>The windows and their shortcuts are tested</li>
+          <li>Tools to build, test and take the screenshots</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-18" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

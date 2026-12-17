@@ -86,6 +86,16 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.2" date="2026-12-18" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>The tests pass in the containers of GitHub again</li>
+          <li>The windows and their shortcuts are tested</li>
+          <li>Tools to build, test and take the screenshots</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-18" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">
@@ -106,12 +116,6 @@
           <li>The shortcuts of the GTK application, Ctrl+Shift+Z for redo on any desktop, and F9, F10, Ctrl+W and the Pause key</li>
           <li>The Turkish translation is made anew</li>
         </ul>
-      </description>
-    </release>
-    <release version="1.0.2" date="2026-12-17" type="development">
-      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
-      <description translate="no">
-        <p>The first prototype made with Qt and Kirigami</p>
       </description>
     </release>
   </releases>
