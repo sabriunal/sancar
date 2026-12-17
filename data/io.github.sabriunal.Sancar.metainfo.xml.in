@@ -5,26 +5,33 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <name translate="no">Sancar</name>
-  <summary>Build molecules out of single atoms</summary>
+  <summary>Slide atoms into place to build molecules</summary>
   <description translate="no">
     <p>
-      Sancar is a puzzle game where your goal is to assemble molecules from
-      compound atoms by moving them on the playfield.
-      However, atoms don’t just move wherever you want to move them to, they
-      slide until they hit either a wall or another atom.
+      Sancar is a puzzle game in which you build molecules, from water to
+      glycerin, out of single atoms. Atoms don’t stop wherever you want them
+      to: once pushed, an atom slides until it hits a wall or another atom,
+      so every move has to be planned.
     </p>
-    <p>
-      Try to build the molecules as fast as you can on each level to earn a
-      higher score.
-    </p>
+    <p>Features:</p>
+    <ul>
+      <li>21 levels, each with a molecule to assemble</li>
+      <li>A time limit of five minutes per level, with points for every second left</li>
+      <li>Best times kept for every level</li>
+      <li>A practice mode to play any level, without a clock</li>
+      <li>Undo and redo of moves</li>
+      <li>A game in progress is saved and can be continued later</li>
+      <li>Played with the mouse, the keyboard or a swipe on a touch screen, on a desktop or a phone</li>
+      <li>Light, dark and high contrast themes</li>
+    </ul>
     <p>
       The game is named in honor of Aziz Sancar, the Turkish biochemist who
       shared the 2015 Nobel Prize in Chemistry for his studies of how cells
-      repair their DNA: a game about building molecules is dedicated to a
-      scientist who spent his life on them.
+      repair their DNA.
     </p>
     <p>
-      This is an unofficial GTK 4 and libadwaita port of GNOME Atomix.
+      Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is
+      not affiliated with the GNOME project.
     </p>
   </description>
   <screenshots>

@@ -72,7 +72,7 @@ void atomix_about_present (GtkWidget *parent)
 
   AdwDialog *about = adw_about_dialog_new ();
   g_autofree gchar *comments = g_strdup_printf ("%s\n\n%s\n\n%s",
-                                                _("A puzzle game about atoms and molecules"),
+                                                _("Slide atoms into place to build molecules"),
                                                 _("Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not an official GNOME application."),
                                                 _("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair."));
   const char *translated[G_N_ELEMENTS (improvements)];

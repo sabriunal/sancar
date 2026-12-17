@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Sancar
-GenericName=Molecule puzzle game
-Comment=A puzzle game about atoms and molecules
+GenericName=Molecule Puzzle
+Comment=Slide atoms into place to build molecules
 Exec=sancar
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
 Icon=io.github.sabriunal.Sancar
@@ -9,6 +9,6 @@ Terminal=false
 Type=Application
 Categories=Game;LogicGame;
 # Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-Keywords=game;logic;puzzle;atoms;molecules;sokoban;atomix;aziz;sancar;
+Keywords=game;logic;puzzle;atoms;molecules;chemistry;science;sliding;sokoban;atomix;aziz;sancar;
 DBusActivatable=true
 X-Purism-FormFactor=Workstation;Mobile;
