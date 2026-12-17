@@ -1,8 +1,9 @@
 // Sancar -- a puzzle game about atoms and molecules.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// What can be done while no game is played: continue the saved game,
-// start a new one, or choose a level to practice.
+// What can be done while no game is played, as on the start screen of the
+// GTK application: continue the saved game, or start a new one. A level
+// to practice is chosen from the main menu.
 
 import QtQuick
 import QtQuick.Controls as Controls
@@ -73,12 +74,5 @@ ColumnLayout {
         highlighted: !Game.hasSavedGame
         text: i18n("New Game")
         onClicked: Game.newGame()
-    }
-
-    Controls.Button {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 12
-        text: i18n("Select Level…")
-        onClicked: applicationWindow().showLevels()
     }
 }
