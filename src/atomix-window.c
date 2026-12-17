@@ -42,10 +42,7 @@ struct _AtomixWindow
   /* from the template */
   AdwToolbarView *toolbar_view;
   GtkWidget *headerbar;
-  GtkWidget *game_button;
-  GtkWidget *header_moves;
   GtkWidget *bottom_bar;
-  GtkWidget *pause_button;
   GtkWidget *bottom_pause_button;
   GtkWidget *menu_button;
   AdwToastOverlay *toast_overlay;
@@ -61,6 +58,8 @@ struct _AtomixWindow
   GtkWidget *resume_molecule;
   GtkWidget *resume_score;
   GtkWidget *resume_time;
+  GtkWidget *continue_button;
+  GtkWidget *new_game_button;
   GtkWidget *level_value;
   GtkWidget *molecule_value;
   GtkWidget *formula_value;
@@ -233,26 +232,23 @@ static void update_actions (AtomixWindow *self)
   enable_action (self, "GamePause", (playing && !celebrating) || state == GAME_STATE_PAUSED);
   enable_action (self, "GameResume", can_resume);
 
-  /* the moves are controlled while a game is played, and the buttons
-   * for them are not shown otherwise */
-  gtk_widget_set_visible (self->header_moves, running);
+  /* on a narrow window the moves are controlled from the bottom bar
+   * while a game is played; otherwise from the main menu and with the
+   * shortcuts */
   gtk_action_bar_set_revealed (GTK_ACTION_BAR (self->bottom_bar), running);
 
-  /* while no game is played the board only has the logo, which may be
-   * smaller, to leave room for the card beside it on a small screen */
+  /* While no game is played the board is hidden, and the card with the
+   * saved game and the buttons to continue it or to start a new game
+   * takes its place. The board would only show the logo then, which is
+   * kept for a later use: with the board shown, it may be smaller, to
+   * leave room for the card beside it on a small screen. */
+  gtk_widget_set_visible (self->game_scale_bin, running);
   atomix_scale_bin_set_min_scale (ATOMIX_SCALE_BIN (self->game_scale_bin),
                                   running ? 0.375 : 0.2);
   update_sidebar (self);
 
-  /* the header bar button starts a game, or ends the one being played */
-  gtk_button_set_label (GTK_BUTTON (self->game_button),
-                        running ? _("End Game") : _("New Game"));
-  gtk_actionable_set_action_name (GTK_ACTIONABLE (self->game_button),
-                                  running ? "win.GameEnd" : "win.GameNew");
-
   pause_icon = state == GAME_STATE_PAUSED ? "sancar-play-symbolic"
                                           : "sancar-pause-symbolic";
-  gtk_button_set_icon_name (GTK_BUTTON (self->pause_button), pause_icon);
   gtk_button_set_icon_name (GTK_BUTTON (self->bottom_pause_button), pause_icon);
   gtk_widget_set_visible (self->paused_label, state == GAME_STATE_PAUSED);
 }
@@ -270,9 +266,11 @@ static void update_sidebar (AtomixWindow *self)
     adw_overlay_split_view_set_show_sidebar (self->split_view, FALSE);
 }
 
-/* While no game is played the card next to the board tells what can be
- * done; with a saved game, it shows where the game continues, so that it
- * is known before the game is continued. */
+/* While no game is played the card in place of the board tells what can
+ * be done; with a saved game, it shows where the game continues, so that
+ * it is known before the game is continued. The button to continue it
+ * comes first, above the one to start a new game; without a saved game,
+ * starting a new game is what is suggested. */
 static void update_idle_card (AtomixWindow *self)
 {
   GString *idle = g_string_new (NULL);
@@ -295,6 +293,11 @@ static void update_idle_card (AtomixWindow *self)
 
   gtk_widget_set_visible (self->tips_label, saved_level < 0);
   gtk_widget_set_visible (self->resume_box, saved_level >= 0);
+  gtk_widget_set_visible (self->continue_button, saved_level >= 0);
+  if (saved_level >= 0)
+    gtk_widget_remove_css_class (self->new_game_button, "suggested-action");
+  else
+    gtk_widget_add_css_class (self->new_game_button, "suggested-action");
   if (saved_level >= 0)
     {
       LevelManager *lm = atomix_application_get_level_manager (get_application (self));
@@ -354,7 +357,7 @@ static void update_statistics (AtomixWindow *self)
 
 /* In fullscreen the header bar hides while a level is played, and shows
  * when the pointer reaches the top of the screen. While no game is
- * played it stays, with the buttons to start one. */
+ * played it stays. */
 static gboolean header_may_hide (AtomixWindow *self)
 {
   return gtk_window_is_fullscreen (GTK_WINDOW (self)) && self->game != NULL &&
@@ -603,10 +606,7 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, RESOURCE_PATH "/ui/window.ui");
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, toolbar_view);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, headerbar);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, game_button);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, header_moves);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_bar);
-  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, pause_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, bottom_pause_button);
   gtk_widget_class_bind_template_child_full (widget_class, "primary-menu-button", FALSE,
                                              G_STRUCT_OFFSET (AtomixWindow, menu_button));
@@ -623,6 +623,8 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_molecule);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_score);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, resume_time);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, continue_button);
+  gtk_widget_class_bind_template_child (widget_class, AtomixWindow, new_game_button);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, level_value);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, molecule_value);
   gtk_widget_class_bind_template_child (widget_class, AtomixWindow, formula_value);

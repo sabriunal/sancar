@@ -3,7 +3,19 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="libadwaita" version="1.8"/>
   <menu id="primary-menu">
+    <!-- the moves and the game are controlled from the menu and with the
+         shortcuts; New Game and End Game show only when they can be used -->
     <section>
+      <item>
+        <attribute name="label" translatable="yes">New Game</attribute>
+        <attribute name="action">win.GameNew</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">End Game</attribute>
+        <attribute name="action">win.GameEnd</attribute>
+        <attribute name="hidden-when">action-disabled</attribute>
+      </item>
       <item>
         <attribute name="label" translatable="yes">Pause/Continue Game</attribute>
         <attribute name="action">win.GamePause</attribute>
@@ -85,47 +97,6 @@
       <object class="AdwToolbarView" id="toolbar_view">
         <child type="top">
           <object class="AdwHeaderBar" id="headerbar">
-            <child type="start">
-              <object class="GtkButton" id="game_button">
-                <property name="label" translatable="yes">New Game</property>
-                <property name="action-name">win.GameNew</property>
-              </object>
-            </child>
-            <!-- the moves are controlled from here while a game is played:
-                 the window shows the inner box then, and the breakpoints
-                 hide the outer one on a narrow window, which has the bottom
-                 bar for them -->
-            <child type="start">
-              <object class="GtkBox" id="header_moves_slot">
-                <child>
-                  <object class="GtkBox" id="header_moves">
-                    <property name="visible">False</property>
-                    <property name="spacing">6</property>
-                    <child>
-                      <object class="GtkButton" id="undo_button">
-                        <property name="icon-name">sancar-undo-symbolic</property>
-                        <property name="tooltip-text" translatable="yes">Undo Move</property>
-                        <property name="action-name">win.GameUndo</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkButton" id="redo_button">
-                        <property name="icon-name">sancar-redo-symbolic</property>
-                        <property name="tooltip-text" translatable="yes">Redo Move</property>
-                        <property name="action-name">win.GameRedo</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkButton" id="pause_button">
-                        <property name="icon-name">sancar-pause-symbolic</property>
-                        <property name="tooltip-text" translatable="yes">Pause/Continue Game</property>
-                        <property name="action-name">win.GamePause</property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
             <child type="end">
               <object class="GtkMenuButton" id="primary-menu-button">
                 <property name="icon-name">open-menu-symbolic</property>
@@ -224,15 +195,19 @@
                   </object>
                 </child>
                 <child>
-                  <!-- while no game is played, instead of the statistics:
-                       what can be done, and the saved game that can be
-                       continued, with its level, molecule, score and time -->
+                  <!-- while no game is played, in place of the board and
+                       the statistics: what can be done, the saved game that
+                       can be continued, with its level, molecule, score and
+                       time, and the buttons to continue it or to start a new
+                       game -->
                   <object class="GtkBox" id="idle_card">
                     <property name="visible">False</property>
                     <property name="orientation">vertical</property>
                     <property name="spacing">12</property>
                     <property name="halign">center</property>
                     <property name="valign">center</property>
+                    <property name="hexpand">True</property>
+                    <property name="vexpand">True</property>
                     <child>
                       <object class="GtkLabel" id="idle_label">
                         <property name="wrap">True</property>
@@ -362,13 +337,31 @@
                             </child>
                           </object>
                         </child>
+                      </object>
+                    </child>
+                    <child>
+                      <!-- the buttons have the width of the wider one -->
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">12</property>
+                        <property name="homogeneous">True</property>
+                        <property name="halign">center</property>
+                        <property name="margin-top">6</property>
                         <child>
                           <object class="GtkButton" id="continue_button">
                             <property name="label" translatable="yes">Continue</property>
                             <property name="action-name">win.GameResume</property>
-                            <property name="halign">center</property>
                             <style>
                               <class name="suggested-action"/>
+                              <class name="pill"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="new_game_button">
+                            <property name="label" translatable="yes">New Game</property>
+                            <property name="action-name">win.GameNew</property>
+                            <style>
                               <class name="pill"/>
                             </style>
                           </object>
@@ -548,8 +541,6 @@
     <child>
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp</condition>
-        <setter object="headerbar" property="show-title">False</setter>
-        <setter object="header_moves_slot" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="content_box" property="spacing">6</setter>
@@ -563,8 +554,6 @@
     <child>
       <object class="AdwBreakpoint">
         <condition>max-width: 600sp and max-aspect-ratio: 3/5</condition>
-        <setter object="headerbar" property="show-title">False</setter>
-        <setter object="header_moves_slot" property="visible">False</setter>
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="content_box" property="orientation">vertical</setter>
