@@ -3,35 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sancar – Flatpak</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sancar, a puzzle game in which molecules are built out of single atoms, for GNOME and for KDE.">
+<title>Sancar – a puzzle game about atoms and molecules</title>
+<link rel="icon" href="images/io.github.sabriunal.Sancar.svg">
 <style>
-  body { font-family: sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
-  code, pre { background: #8881; border-radius: 4px; }
-  pre { padding: 0.5em 0.8em; overflow-x: auto; }
+  /* The colours are those of the game: the floor of its board, its
+     walls, and its atoms of hydrogen, carbon and oxygen. */
+  :root {
+    --floor: #f4eee4; --surface: #fffcf7; --line: #e4dacb;
+    --ink: #2b2421; --muted: #6e635b;
+    --wall: #7b3c39; --wall-deep: #4f2523;
+    --accent: #8d3f3a; --accent-ink: #ffffff; --accent-soft: #f3e3df;
+    --code: #efe6da; --shadow: 0 1px 2px #3b201814, 0 12px 32px #3b201824;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --floor: #1c1817; --surface: #26201e; --line: #3a312d;
+      --ink: #f2ece6; --muted: #b5a99f;
+      --accent: #e7958a; --accent-ink: #2a1513; --accent-soft: #3a2724;
+      --code: #2f2825; --shadow: 0 1px 2px #0006, 0 12px 32px #0008;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--floor); color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* the hero: a wall of the board, with the grid of its floor */
+  .hero {
+    color: #fbf3ee;
+    background:
+      linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 32px 32px,
+      radial-gradient(ellipse at 75% 40%, #9a4b46 0%, transparent 60%),
+      linear-gradient(160deg, var(--wall) 0%, var(--wall-deep) 100%);
+  }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem;
+    padding-top: 4.5rem; padding-bottom: 4.5rem;
+  }
+  .hero .icon { width: 80px; height: 80px; filter: drop-shadow(0 6px 14px #0005); }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.05; margin: 1rem 0 0.75rem; letter-spacing: -0.02em; }
+  .hero p.lead { font-size: 1.2rem; color: #f1dfd8; margin: 0 0 2rem; max-width: 32rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .button {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 650; text-decoration: none; border-radius: 999px; padding: 0.7rem 1.35rem;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .button.light { background: #fbf3ee; color: var(--wall-deep); }
+  .button.ghost { color: #fbf3ee; box-shadow: inset 0 0 0 2px #fbf3ee99; }
+  .button.solid { background: var(--accent); color: var(--accent-ink); }
+  .molecule { width: 100%; max-width: 26rem; justify-self: center; filter: drop-shadow(0 16px 24px #0006); }
+
+  /* the facts under the hero */
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-top: -2.25rem; position: relative;
+  }
+  .fact {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1.1rem 1.25rem; box-shadow: var(--shadow);
+    display: flex; gap: 0.9rem; align-items: flex-start;
+  }
+  .fact svg { flex: none; width: 34px; height: 34px; }
+  .fact b { display: block; }
+  .fact span { color: var(--muted); font-size: 0.95rem; }
+
+  /* the two applications */
+  .app {
+    display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem; align-items: center;
+    padding: 5rem 0 0;
+  }
+  .app.flip { grid-template-columns: 1.35fr 1fr; }
+  .app.flip .text { order: 2; }
+  .eyebrow {
+    display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.7rem;
+  }
+  .app h2 { font-size: 2.1rem; line-height: 1.15; margin: 0.8rem 0 0.6rem; letter-spacing: -0.01em; }
+  .app p { color: var(--muted); margin: 0 0 1.4rem; }
+  .shot { margin: 0; }
+  /* the screenshots have the shadow of their window already */
+  .shot img { display: block; width: 100%; height: auto; }
+  .command {
+    display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+    background: var(--code); border-radius: 10px; padding: 0.55rem 0.55rem 0.55rem 0.9rem;
+  }
+  .command code {
+    flex: 1; font: 0.82rem/1.5 ui-monospace, "Source Code Pro", "Noto Sans Mono", monospace;
+    overflow-wrap: anywhere;
+  }
+  .copy {
+    flex: none; border: 0; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 650;
+    background: var(--surface); color: var(--ink); border-radius: 7px; padding: 0.35rem 0.7rem;
+  }
+
+  /* the repository and the footer */
+  .repo {
+    margin: 5.5rem 0 0; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 2rem; box-shadow: var(--shadow);
+  }
+  .repo h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+  .repo p { margin: 0; color: var(--muted); }
+  footer.wrap { padding-top: 3rem; padding-bottom: 3.5rem; text-align: center; color: var(--muted); font-size: 0.92rem; }
+  footer p { margin: 0.3rem 0; }
+
+  @media (max-width: 54rem) {
+    .hero .wrap, .app, .app.flip { grid-template-columns: 1fr; }
+    .app.flip .text { order: 0; }
+    .molecule { max-width: 16rem; }
+    .facts { grid-template-columns: 1fr; }
+    .app { padding-top: 3.5rem; gap: 1.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button { transition: none; }
+  }
 </style>
 </head>
 <body>
-<h1>Sancar</h1>
-<p>A puzzle game in which molecules are built out of single atoms. It is
-installed with Flatpak, from this repository; its runtime comes from
-<a href="https://flathub.org">Flathub</a>.</p>
 
-<h2>The GTK application</h2>
-<p>Made with GTK and libadwaita, for the GNOME desktop:
-<a href="io.github.sabriunal.Sancar.flatpakref">io.github.sabriunal.Sancar.flatpakref</a></p>
-<pre>flatpak install --user @URL@/io.github.sabriunal.Sancar.flatpakref</pre>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="icon" src="images/io.github.sabriunal.Sancar.svg" alt="">
+      <h1>Sancar</h1>
+      <p class="lead">A puzzle game in which molecules are built out of single
+      atoms. An atom that is pushed slides until it hits a wall or another
+      atom.</p>
+      <div class="actions">
+        <a class="button light" href="io.github.sabriunal.Sancar.flatpakref">Install for GNOME</a>
+        <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref">Install for KDE</a>
+      </div>
+    </div>
+    <!-- methanol, the molecule of the screenshots -->
+    <svg class="molecule" viewBox="0 0 400 300" role="img" aria-label="A molecule of methanol, built of its atoms">
+      <defs>
+        <radialGradient id="h" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9cc0ef"/><stop offset="0.55" stop-color="#3a6cb0"/><stop offset="1" stop-color="#1d3d6d"/></radialGradient>
+        <radialGradient id="c" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#8a8a8a"/><stop offset="0.55" stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></radialGradient>
+        <radialGradient id="o" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff9a86"/><stop offset="0.55" stop-color="#cf3d2b"/><stop offset="1" stop-color="#7c1a10"/></radialGradient>
+      </defs>
+      <g stroke="#f4ddd6" stroke-width="7" stroke-linecap="round" opacity="0.9">
+        <line x1="150" y1="150" x2="150" y2="55"/>
+        <line x1="150" y1="150" x2="150" y2="245"/>
+        <line x1="150" y1="150" x2="55" y2="150"/>
+        <line x1="150" y1="150" x2="250" y2="150"/>
+        <line x1="250" y1="150" x2="345" y2="150"/>
+      </g>
+      <g font-family="system-ui, sans-serif" font-weight="700" text-anchor="middle" fill="#ffffff">
+        <circle cx="150" cy="55" r="30" fill="url(#h)"/><text x="150" y="65" font-size="28">H</text>
+        <circle cx="150" cy="245" r="30" fill="url(#h)"/><text x="150" y="255" font-size="28">H</text>
+        <circle cx="55" cy="150" r="30" fill="url(#h)"/><text x="55" y="160" font-size="28">H</text>
+        <circle cx="345" cy="150" r="30" fill="url(#h)"/><text x="345" y="160" font-size="28">H</text>
+        <circle cx="150" cy="150" r="40" fill="url(#c)"/><text x="150" y="163" font-size="36">C</text>
+        <circle cx="250" cy="150" r="38" fill="url(#o)"/><text x="250" y="162" font-size="34">O</text>
+      </g>
+    </svg>
+  </div>
+</header>
 
-<h2>The Qt application</h2>
-<p>Made with Qt and Kirigami, for the KDE desktop:
-<a href="io.github.sabriunal.Sancar-qt.flatpakref">io.github.sabriunal.Sancar-qt.flatpakref</a></p>
-<pre>flatpak install --user @URL@/io.github.sabriunal.Sancar-qt.flatpakref</pre>
+<main class="wrap">
+  <div class="facts">
+    <div class="fact">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="8" fill="#3a6cb0"/><circle cx="23" cy="17" r="8" fill="#cf3d2b" opacity="0.9"/></svg>
+      <div><b>One game, two desktops</b><span>The same levels, scores and saved game, for GNOME and for KDE.</span></div>
+    </div>
+    <div class="fact">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 1 0 12.5 9.5" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/><path d="M30 5v9h-9" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Kept up to date</b><span>Each release comes with <code>flatpak update</code>.</span></div>
+    </div>
+    <div class="fact">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="15" width="20" height="15" rx="3" fill="var(--accent)"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" fill="none" stroke="var(--accent)" stroke-width="3.5"/></svg>
+      <div><b>Signed</b><span>The repository is signed; the runtime comes from Flathub.</span></div>
+    </div>
+  </div>
 
-<h2>The repository</h2>
-<p>Either is updated with <code>flatpak update</code>. The repository can
-also be added alone, with
-<a href="sancar.flatpakrepo">sancar.flatpakrepo</a>:</p>
-<pre>flatpak remote-add --user --if-not-exists sancar @URL@/sancar.flatpakrepo</pre>
+  <section class="app" id="gnome">
+    <div class="text">
+      <span class="eyebrow">GTK · libadwaita</span>
+      <h2>For GNOME</h2>
+      <p>Made with GTK and libadwaita, it fits the GNOME desktop, on a
+      computer as on a phone.</p>
+      <a class="button solid" href="io.github.sabriunal.Sancar.flatpakref">Install</a>
+      <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar.flatpakref</code><button class="copy" type="button">Copy</button></div>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source srcset="images/gtk_desktop-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="images/gtk_desktop-light.png" width="1040" height="740"
+             alt="Sancar on GNOME, with a molecule of methanol being built on its board">
+      </picture>
+    </figure>
+  </section>
 
-<p><a href="https://github.com/sabriunal/sancar">The sources and the releases on GitHub</a></p>
+  <section class="app flip" id="kde">
+    <div class="text">
+      <span class="eyebrow">Qt · Kirigami</span>
+      <h2>For KDE</h2>
+      <p>Made with Qt Quick and Kirigami, it takes the colours and the style
+      of the KDE desktop.</p>
+      <a class="button solid" href="io.github.sabriunal.Sancar-qt.flatpakref">Install</a>
+      <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar-qt.flatpakref</code><button class="copy" type="button">Copy</button></div>
+    </div>
+    <figure class="shot">
+      <picture>
+        <source srcset="images/qt_desktop-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="images/qt_desktop-light.png" width="1130" height="858"
+             alt="Sancar on KDE, with a molecule of methanol being built on its board">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="repo">
+    <h2>The repository</h2>
+    <p>Both applications can be installed side by side. The repository can
+    also be added alone, with <a href="sancar.flatpakrepo">sancar.flatpakrepo</a>,
+    and either installed from it:</p>
+    <div class="command"><code>flatpak remote-add --user --if-not-exists sancar @URL@/sancar.flatpakrepo</code><button class="copy" type="button">Copy</button></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Named in honour of Aziz Sancar, who shared the 2015 Nobel Prize in
+  Chemistry for his studies of DNA repair.</p>
+  <p><a href="https://github.com/sabriunal/sancar">The sources and the releases on GitHub</a> · GPL-2.0-or-later</p>
+</footer>
+
+<script>
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select it";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 1800);
+    });
+  }
+</script>
 </body>
 </html>

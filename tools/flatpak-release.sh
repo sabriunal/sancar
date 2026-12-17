@@ -60,8 +60,12 @@ done
 flatpak build-update-repo $homedir --gpg-sign="$key" --generate-static-deltas --prune \
   --title=Sancar --default-branch=$BRANCH repo
 
-mkdir -p _site/bundles
+mkdir -p _site/bundles _site/images
 cp -a repo _site/repo
+# the icon and a screenshot of each application, for the page
+cp data/icons/io.github.sabriunal.Sancar.svg \
+   data/screenshots/gtk_desktop-light.png data/screenshots/gtk_desktop-dark.png \
+   data/screenshots/qt_desktop-light.png data/screenshots/qt_desktop-dark.png _site/images/
 gpg_key=$(gpg ${GNUPGHOME:+--homedir "$GNUPGHOME"} --export "$key" | base64 -w0)
 for template in data/flatpak/*.in; do
   name=$(basename "$template" .in)
