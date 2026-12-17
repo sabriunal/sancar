@@ -316,6 +316,9 @@ What the people who develop Sancar have settled, for the agents that
 work on it with them:
 
 - Commit only when asked to, and never push: the maintainer pushes.
+- `.claude/settings.json` lets Claude Code run the tools, the tests and
+  the commands of git that read without asking; other commands are
+  asked for.
 - A commit or a tag that is pushed is not changed: before amending a
   commit, rebasing or moving a tag, see with `git status -sb` and
   `git ls-remote origin` that it is not on GitHub yet; if it is, make a
