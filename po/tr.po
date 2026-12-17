@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 21:41+0300\n"
+"POT-Creation-Date: 2026-12-17 22:02+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -72,8 +72,8 @@ msgstr "Özellikler:"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:18
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:18
-msgid "21 levels, each with a molecule to assemble"
-msgstr "Her birinde oluşturulacak bir molekül bulunan 21 seviye"
+msgid "19 levels, each with a molecule to assemble"
+msgstr "Her birinde oluşturulacak bir molekül bulunan 19 seviye"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:19
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:19
