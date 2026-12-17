@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 20:52+0300\n"
+"POT-Creation-Date: 2026-12-17 21:07+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -136,26 +136,32 @@ msgstr ""
 "projesiyle bir bağlantısı yoktur."
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:40
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:41
 msgid "Building a molecule of methanol"
 msgstr "Metanol molekülü oluşturuluyor"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:44
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:45
 msgid "The game with the dark style"
 msgstr "Koyu görünümle oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:48
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:49
 msgid "The game with high contrast"
 msgstr "Yüksek karşıtlıkla oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:52
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:53
 msgid "The game on a phone"
 msgstr "Telefonda oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:56
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:57
 msgid "The game on a phone, with the dark style"
 msgstr "Telefonda, koyu görünümle oyun"
 
 #: data/io.github.sabriunal.Sancar.metainfo.xml.in:60
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:61
 msgid "The game on a phone, with high contrast"
 msgstr "Telefonda, yüksek karşıtlıkla oyun"
 
@@ -630,7 +636,7 @@ msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
 #: src/scores-dialog.c:94 src/scores-dialog.c:138 qt/qml/ScoresDialog.qml:64
-#: qt/qml/ScoresDialog.qml:99
+#: qt/qml/ScoresDialog.qml:101
 msgid "Player"
 msgstr "Oyuncu"
 

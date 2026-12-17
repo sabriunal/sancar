@@ -43,3 +43,35 @@ the translations and make a release, is written in
 
 - Based on GNOME Atomix by _Jens Finke_, _Guilherme de S. Pastore_, _Robert Roth_, _Jakub Steiner_ and many contributors and translators. 
 - Licensed under the GNU General Public License, version 2 or later.
+
+## Screenshots
+
+### GTK
+
+![Sancar with the light style](Screenshots/desktop-light.png)
+
+![Sancar with the dark style](Screenshots/desktop-dark.png)
+
+![Sancar with high contrast](Screenshots/desktop-high-contrast.png)
+
+![Sancar on a phone](Screenshots/mobile-light.png)
+
+![Sancar on a phone, with the dark style](Screenshots/mobile-dark.png)
+
+![Sancar on a phone, with high contrast](Screenshots/mobile-high-contrast.png)
+
+### Qt
+
+The prototype made with Qt and Kirigami, which plays the same game.
+
+![Sancar made with Qt, with the light style](Screenshots/qt/desktop-light.png)
+
+![Sancar made with Qt, with the dark style](Screenshots/qt/desktop-dark.png)
+
+![Sancar made with Qt, with high contrast](Screenshots/qt/desktop-high-contrast.png)
+
+![Sancar made with Qt, on a phone](Screenshots/qt/mobile-light.png)
+
+![Sancar made with Qt, on a phone, with the dark style](Screenshots/qt/mobile-dark.png)
+
+![Sancar made with Qt, on a phone, with high contrast](Screenshots/qt/mobile-high-contrast.png)
