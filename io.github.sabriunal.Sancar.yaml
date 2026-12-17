@@ -12,7 +12,6 @@ modules:
   - name: sancar
     buildsystem: meson
     config-opts:
-      # - -Dbuildtype=debug To test screen sizes
       - -Dbuildtype=release
       - -Dgtk=enabled
       - -Dqt=disabled
