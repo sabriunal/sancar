@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 23:11+0300\n"
+"POT-Creation-Date: 2026-12-17 23:16+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -28,7 +28,7 @@ msgstr ""
 #. the size of the window, under the title
 #: data/io.github.sabriunal.Sancar.desktop.in:2
 #: data/io.github.sabriunal.Sancar-qt.desktop.in:2 data/ui/window.ui:90
-#: src/gtk/about.c:85 src/gtk/atomix-window.c:722 src/gtk/main.c:34
+#: src/gtk/about.c:85 src/gtk/atomix-window.c:736 src/gtk/main.c:34
 #: src/qt/main.cpp:72 src/qt/qml/GamePage.qml:29 src/qt/qml/Main.qml:15
 msgid "Sancar"
 msgstr "Sancar"
@@ -294,140 +294,153 @@ msgctxt "shortcut window"
 msgid "Redo move"
 msgstr "Hareketi yinele"
 
+#. Translators: in the Keyboard Shortcuts dialog, section "Game";
+#. on a narrow window, where they are in a panel over the board
+#: data/ui/shortcuts-dialog.ui:48 src/qt/qml/ShortcutsDialog.qml:29
+msgctxt "shortcut window"
+msgid "Show or hide the statistics"
+msgstr "İstatistikleri göster/gizle"
+
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:49 src/qt/qml/ShortcutsDialog.qml:32
+#: data/ui/shortcuts-dialog.ui:57 src/qt/qml/ShortcutsDialog.qml:33
 msgctxt "shortcut window"
 msgid "Play with keyboard"
 msgstr "Klavyeyle oyna"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:53 src/qt/qml/ShortcutsDialog.qml:34
+#: data/ui/shortcuts-dialog.ui:61 src/qt/qml/ShortcutsDialog.qml:35
 msgctxt "shortcut window"
 msgid "Move the cursor or the selected atom"
 msgstr "İmleci ya da seçili atomu taşı"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:60 src/qt/qml/ShortcutsDialog.qml:35
+#: data/ui/shortcuts-dialog.ui:68 src/qt/qml/ShortcutsDialog.qml:36
 msgctxt "shortcut window"
 msgid "Go to the next or the previous atom"
 msgstr "Sonraki ya da önceki atoma git"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:67 src/qt/qml/ShortcutsDialog.qml:36
+#: data/ui/shortcuts-dialog.ui:75 src/qt/qml/ShortcutsDialog.qml:37
 msgctxt "shortcut window"
 msgid "Select or release an atom"
 msgstr "Bir atomu seç ya da bırak"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "Play with keyboard"
-#: data/ui/shortcuts-dialog.ui:74 src/qt/qml/ShortcutsDialog.qml:37
+#: data/ui/shortcuts-dialog.ui:82 src/qt/qml/ShortcutsDialog.qml:38
 msgctxt "shortcut window"
 msgid "Release the selected atom"
 msgstr "Seçili atomu bırak"
 
 #. Translators: title of a section in the Keyboard Shortcuts dialog
-#: data/ui/shortcuts-dialog.ui:83 src/qt/qml/ShortcutsDialog.qml:41
+#: data/ui/shortcuts-dialog.ui:91 src/qt/qml/ShortcutsDialog.qml:42
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Genel"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:87
+#: data/ui/shortcuts-dialog.ui:95 src/qt/qml/ShortcutsDialog.qml:44
 msgctxt "shortcut window"
 msgid "Toggle main menu"
 msgstr "Ana menüyü aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:94 src/qt/qml/ShortcutsDialog.qml:43
+#: data/ui/shortcuts-dialog.ui:102 src/qt/qml/ShortcutsDialog.qml:45
 msgctxt "shortcut window"
 msgid "Toggle fullscreen"
 msgstr "Tam ekranı aç/kapat"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:101 src/qt/qml/ShortcutsDialog.qml:44
+#: data/ui/shortcuts-dialog.ui:109 src/qt/qml/ShortcutsDialog.qml:46
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Klavye kısayolları"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:108 src/qt/qml/ShortcutsDialog.qml:45
+#: data/ui/shortcuts-dialog.ui:116 src/qt/qml/ShortcutsDialog.qml:47
 msgctxt "shortcut window"
 msgid "About"
 msgstr "Hakkında"
 
 #. Translators: in the Keyboard Shortcuts dialog, section "General"
-#: data/ui/shortcuts-dialog.ui:115 src/qt/qml/ShortcutsDialog.qml:46
+#: data/ui/shortcuts-dialog.ui:123 src/qt/qml/ShortcutsDialog.qml:48
+msgctxt "shortcut window"
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+#. Translators: in the Keyboard Shortcuts dialog, section "General"
+#: data/ui/shortcuts-dialog.ui:130 src/qt/qml/ShortcutsDialog.qml:49
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Çık"
 
 # editor/interface.c:2030
-#: data/ui/window.ui:10 data/ui/window.ui:362 src/qt/qml/GamePage.qml:54
+#: data/ui/window.ui:10 data/ui/window.ui:362 src/qt/qml/GamePage.qml:56
 #: src/qt/qml/StartCard.qml:75
 msgid "New Game"
 msgstr "Yeni Oyun"
 
-#: data/ui/window.ui:15 src/qt/qml/GamePage.qml:65
+#: data/ui/window.ui:15 src/qt/qml/GamePage.qml:67
 msgid "End Game"
 msgstr "Oyunu Bitir"
 
 # src/interface.c:35
-#: data/ui/window.ui:20 data/ui/window.ui:139 src/qt/qml/GamePage.qml:72
+#: data/ui/window.ui:20 data/ui/window.ui:139 src/qt/qml/GamePage.qml:74
 msgid "Pause/Continue Game"
 msgstr "Oyunu Duraklat/Devam Ettir"
 
-#: data/ui/window.ui:26 src/qt/qml/GamePage.qml:80
+#: data/ui/window.ui:26 src/qt/qml/GamePage.qml:82
 msgid "Select Level…"
 msgstr "Seviye Seç…"
 
 # editor/interface.c:68
-#: data/ui/window.ui:30 src/qt/qml/GamePage.qml:88
+#: data/ui/window.ui:30 src/qt/qml/GamePage.qml:90
 msgid "Reset Level"
 msgstr "Seviyeyi Sıfırla"
 
-#: data/ui/window.ui:34 data/ui/window.ui:132 src/qt/qml/GamePage.qml:95
+#: data/ui/window.ui:34 data/ui/window.ui:132 src/qt/qml/GamePage.qml:97
 msgid "Undo Move"
 msgstr "Hareketi Geri Al"
 
-#: data/ui/window.ui:38 data/ui/window.ui:146 src/qt/qml/GamePage.qml:103
+#: data/ui/window.ui:38 data/ui/window.ui:146 src/qt/qml/GamePage.qml:105
 msgid "Redo Move"
 msgstr "Hareketi Yinele"
 
-#: data/ui/window.ui:44 src/qt/qml/GamePage.qml:112
+#: data/ui/window.ui:44 src/qt/qml/GamePage.qml:114
 msgid "_Appearance"
 msgstr "_Görünüm"
 
-#: data/ui/window.ui:47 src/qt/qml/GamePage.qml:117
+#: data/ui/window.ui:47 src/qt/qml/GamePage.qml:119
 msgid "Follow _System"
 msgstr "_Sistemi İzle"
 
-#: data/ui/window.ui:52 src/qt/qml/GamePage.qml:124
+#: data/ui/window.ui:52 src/qt/qml/GamePage.qml:126
 msgid "_Light"
 msgstr "_Açık"
 
-#: data/ui/window.ui:57 src/qt/qml/GamePage.qml:131
+#: data/ui/window.ui:57 src/qt/qml/GamePage.qml:133
 msgid "_Dark"
 msgstr "_Koyu"
 
-#: data/ui/window.ui:64 src/qt/qml/GamePage.qml:141
+#: data/ui/window.ui:64 src/qt/qml/GamePage.qml:143
 msgid "High _Contrast"
 msgstr "Yüksek _Karşıtlık"
 
-#: data/ui/window.ui:70 src/qt/qml/GamePage.qml:148
+#: data/ui/window.ui:70 src/qt/qml/GamePage.qml:150
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: data/ui/window.ui:76 src/gtk/atomix-window.c:432 src/qt/qml/GamePage.qml:157
+#: data/ui/window.ui:76 src/gtk/atomix-window.c:446 src/qt/qml/GamePage.qml:159
 #: src/qt/qml/Main.qml:107
 msgid "_Scores"
 msgstr "_Skorlar"
 
-#: data/ui/window.ui:80 src/qt/qml/GamePage.qml:163
+#: data/ui/window.ui:80 src/qt/qml/GamePage.qml:165
 #: src/qt/qml/ShortcutsDialog.qml:15
 msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
 # editor/interface.c:225
-#: data/ui/window.ui:84 src/qt/qml/GamePage.qml:169
+#: data/ui/window.ui:84 src/qt/qml/GamePage.qml:171
 msgid "About Sancar"
 msgstr "Sancar Hakkında"
 
@@ -441,7 +454,7 @@ msgstr "Ana Menü"
 msgid "Statistics"
 msgstr "İstatistikler"
 
-#: data/ui/window.ui:185 src/qt/qml/GamePage.qml:316
+#: data/ui/window.ui:185 src/qt/qml/GamePage.qml:359
 msgid "Paused"
 msgstr "Duraklatıldı"
 
@@ -480,7 +493,7 @@ msgstr "Skor:"
 msgid "Time:"
 msgstr "Zaman:"
 
-#: data/ui/window.ui:352 src/qt/qml/GamePage.qml:318
+#: data/ui/window.ui:352 src/qt/qml/GamePage.qml:361
 #: src/qt/qml/StartCard.qml:67
 msgid "Continue"
 msgstr "Devam Et"
@@ -611,7 +624,7 @@ msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
 #. Translators: shown while no game is played
-#: src/gtk/atomix-window.c:292 src/gtk/atomix-window.c:425
+#: src/gtk/atomix-window.c:306 src/gtk/atomix-window.c:439
 #: src/qt/sancar-game.cpp:547 src/qt/sancar-game.cpp:1114
 #, c-format
 msgid "The last game ended with %u point."
@@ -619,32 +632,32 @@ msgid_plural "The last game ended with %u points."
 msgstr[0] "Son oyun %u puanla bitti."
 
 #. Translators: shown while no game is played
-#: src/gtk/atomix-window.c:298 src/qt/sancar-game.cpp:555
+#: src/gtk/atomix-window.c:312 src/qt/sancar-game.cpp:555
 msgid "Start a new game, or choose a level to practice."
 msgstr "Yeni bir oyun başlatın ya da alıştırma için bir seviye seçin."
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
 #. a practice game earns no points
-#: src/gtk/atomix-window.c:359 src/qt/qml/StatsCard.qml:67
+#: src/gtk/atomix-window.c:373 src/qt/qml/StatsCard.qml:67
 msgid "Practice"
 msgstr "Alıştırma"
 
 # src/interface.c:616
-#: src/gtk/atomix-window.c:405 src/qt/sancar-game.cpp:1090
+#: src/gtk/atomix-window.c:419 src/qt/sancar-game.cpp:1090
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/gtk/atomix-window.c:406 src/qt/sancar-game.cpp:1088
+#: src/gtk/atomix-window.c:420 src/qt/sancar-game.cpp:1088
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
 
-#: src/gtk/atomix-window.c:408
+#: src/gtk/atomix-window.c:422
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/gtk/atomix-window.c:445 src/qt/sancar-game.cpp:1133
+#: src/gtk/atomix-window.c:459 src/qt/sancar-game.cpp:1133
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 

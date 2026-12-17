@@ -22,10 +22,11 @@ Kirigami.Dialog {
             title: i18nc("shortcut window", "Game"),
             shortcuts: [
                 [i18nc("shortcut window", "New game"), ["Ctrl+N"]],
-                [i18nc("shortcut window", "Pause or continue the game"), ["Ctrl+P"]],
+                [i18nc("shortcut window", "Pause or continue the game"), ["Ctrl+P", "Pause"]],
                 [i18nc("shortcut window", "Select level"), ["Ctrl+L"]],
                 [i18nc("shortcut window", "Undo move"), ["Ctrl+Z"]],
-                [i18nc("shortcut window", "Redo move"), ["Ctrl+Shift+Z", "Ctrl+Y"]]
+                [i18nc("shortcut window", "Redo move"), ["Ctrl+Shift+Z", "Ctrl+Y"]],
+                [i18nc("shortcut window", "Show or hide the statistics"), ["F9"]]
             ]
         },
         {
@@ -40,9 +41,11 @@ Kirigami.Dialog {
         {
             title: i18nc("shortcut window", "General"),
             shortcuts: [
+                [i18nc("shortcut window", "Toggle main menu"), ["F10"]],
                 [i18nc("shortcut window", "Toggle fullscreen"), ["F11"]],
                 [i18nc("shortcut window", "Keyboard shortcuts"), ["Ctrl+?"]],
                 [i18nc("shortcut window", "About"), ["Shift+F1"]],
+                [i18nc("shortcut window", "Close window"), ["Ctrl+W"]],
                 [i18nc("shortcut window", "Quit"), ["Ctrl+Q"]]
             ]
         }

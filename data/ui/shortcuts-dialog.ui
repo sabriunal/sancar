@@ -17,7 +17,7 @@
           <object class="AdwShortcutsItem">
             <!-- Translators: in the Keyboard Shortcuts dialog, section "Game" -->
             <property name="title" translatable="yes" context="shortcut window">Pause or continue the game</property>
-            <property name="accelerator">&lt;Control&gt;p</property>
+            <property name="accelerator">&lt;Control&gt;p Pause</property>
           </object>
         </child>
         <child>
@@ -39,6 +39,14 @@
             <!-- Translators: in the Keyboard Shortcuts dialog, section "Game" -->
             <property name="title" translatable="yes" context="shortcut window">Redo move</property>
             <property name="accelerator">&lt;Control&gt;&lt;Shift&gt;z &lt;Control&gt;y</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <!-- Translators: in the Keyboard Shortcuts dialog, section "Game";
+                 on a narrow window, where they are in a panel over the board -->
+            <property name="title" translatable="yes" context="shortcut window">Show or hide the statistics</property>
+            <property name="accelerator">F9</property>
           </object>
         </child>
       </object>
@@ -107,6 +115,13 @@
             <!-- Translators: in the Keyboard Shortcuts dialog, section "General" -->
             <property name="title" translatable="yes" context="shortcut window">About</property>
             <property name="accelerator">&lt;Shift&gt;F1</property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwShortcutsItem">
+            <!-- Translators: in the Keyboard Shortcuts dialog, section "General" -->
+            <property name="title" translatable="yes" context="shortcut window">Close window</property>
+            <property name="accelerator">&lt;Control&gt;w</property>
           </object>
         </child>
         <child>

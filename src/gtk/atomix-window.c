@@ -172,6 +172,18 @@ static void game_scores_cb (GSimpleAction *action, GVariant *parameter, gpointer
   atomix_application_show_scores (get_application (self));
 }
 
+/* On a narrow window the statistics are in a panel over the board, shown
+ * and hidden as with the button of the bottom bar; on a wide one they
+ * are always beside it. */
+static void statistics_cb (GSimpleAction *action, GVariant *parameter, gpointer data)
+{
+  AtomixWindow *self = data;
+
+  if (adw_overlay_split_view_get_collapsed (self->split_view))
+    adw_overlay_split_view_set_show_sidebar (self->split_view,
+                                             !adw_overlay_split_view_get_show_sidebar (self->split_view));
+}
+
 static void fullscreen_cb (GSimpleAction *action, GVariant *state, gpointer data)
 {
   AtomixWindow *self = data;
@@ -214,6 +226,7 @@ static const GActionEntry win_entries[] =
     { "GameRedo", game_redo_cb, NULL, NULL, NULL },
     { "GamePause", game_pause_cb, NULL, NULL, NULL },
     { "GameScores", game_scores_cb, NULL, NULL, NULL },
+    { "Statistics", statistics_cb, NULL, NULL, NULL },
     { "Fullscreen", NULL, NULL, "false", fullscreen_cb },
   };
 
@@ -241,6 +254,7 @@ static void update_actions (AtomixWindow *self)
   enable_action (self, "GameRedo", atomix_game_can_redo (self->game));
   enable_action (self, "GamePause", (playing && !celebrating) || state == GAME_STATE_PAUSED);
   enable_action (self, "GameResume", can_resume);
+  enable_action (self, "Statistics", running);
 
   /* on a narrow window the moves are controlled from the bottom bar
    * while a game is played; otherwise from the main menu and with the

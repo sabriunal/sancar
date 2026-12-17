@@ -130,7 +130,8 @@ private Q_SLOTS:
     QCOMPARE (places (), before);
     QVERIFY (!w.game->canUndo ());
 
-    w.key (Qt::Key_P, Qt::ControlModifier);
+    /* the Pause key continues it, as Ctrl+P */
+    w.key (Qt::Key_Pause);
     QTRY_VERIFY (!w.game->paused ());
   }
 

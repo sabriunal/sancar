@@ -214,13 +214,15 @@ static void atomix_application_startup (GApplication *application)
   g_autoptr (GAction) contrast_action = NULL;
   g_autofree gchar *scores_path = NULL;
   const char *new_game_accels[] = { "<Control>n", NULL };
-  const char *pause_game_accels[] = { "<Control>p", NULL };
+  const char *pause_game_accels[] = { "<Control>p", "Pause", NULL };
   const char *select_level_accels[] = { "<Control>l", NULL };
   const char *undo_move_accels[] = { "<Control>z", NULL };
   const char *redo_move_accels[] = { "<Control><Shift>z", "<Control>y", NULL };
   const char *quit_accels[] = { "<Control>q", NULL };
   const char *about_accels[] = { "<Shift>F1", NULL };
   const char *fullscreen_accels[] = { "F11", NULL };
+  const char *statistics_accels[] = { "F9", NULL };
+  const char *close_accels[] = { "<Control>w", NULL };
 
   G_APPLICATION_CLASS (atomix_application_parent_class)->startup (application);
 
@@ -270,6 +272,9 @@ static void atomix_application_startup (GApplication *application)
   gtk_application_set_accels_for_action (gtk_app, "app.GameQuit", quit_accels);
   gtk_application_set_accels_for_action (gtk_app, "app.GameAbout", about_accels);
   gtk_application_set_accels_for_action (gtk_app, "win.Fullscreen", fullscreen_accels);
+  gtk_application_set_accels_for_action (gtk_app, "win.Statistics", statistics_accels);
+  /* the window closes as the application quits: there is one */
+  gtk_application_set_accels_for_action (gtk_app, "window.close", close_accels);
 }
 
 static void atomix_application_activate (GApplication *application)

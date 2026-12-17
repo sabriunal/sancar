@@ -46,6 +46,8 @@ Kirigami.Page {
             displayHint: Kirigami.DisplayHint.IconOnly
             visible: !page.sidebar
             enabled: Game.running
+            // on a wide window, the statistics are always beside the board
+            shortcut: page.sidebar ? "" : "F9"
             checkable: true
             checked: statsPanel.opened
             onTriggered: statsPanel.opened ? statsPanel.close() : statsPanel.open()
@@ -189,9 +191,43 @@ Kirigami.Page {
         onActivated: applicationWindow().showShortcuts()
     }
     Shortcut {
+        sequence: "Pause"
+        enabled: Game.running && !Game.celebrating
+        onActivated: Game.togglePause()
+    }
+    Shortcut {
         sequence: StandardKey.Quit
         context: Qt.ApplicationShortcut
         onActivated: applicationWindow().close()
+    }
+    // there is one window: it closes as the application quits
+    Shortcut {
+        sequence: "Ctrl+W"
+        onActivated: applicationWindow().close()
+    }
+    // F10 opens the main menu, as in the GTK application: that of the
+    // overflow button of the tool bar, which Kirigami makes
+    Shortcut {
+        sequence: "F10"
+        onActivated: {
+            const button = page.findMenuButton(applicationWindow().pageStack)
+            if (button) {
+                button.checked = !button.checked
+                button.toggled()
+            }
+        }
+    }
+
+    function findMenuButton(item) {
+        if (item.visible && item.menuActions !== undefined && item.menuActions.length > 0
+                && item.action && item.action.icon.name === "overflow-menu")
+            return item
+        for (let i = 0; i < item.children.length; i++) {
+            const found = findMenuButton(item.children[i])
+            if (found)
+                return found
+        }
+        return null
     }
 
     StartCard {
@@ -277,6 +313,13 @@ Kirigami.Page {
 
         // below the tool bar, as the page is
         onAboutToShow: y = page.mapToItem(parent, 0, 0).y
+
+        // the panel takes the keys while it is open: F9 closes it again
+        Shortcut {
+            sequence: "F9"
+            enabled: statsPanel.opened
+            onActivated: statsPanel.close()
+        }
 
         StatsCard {
             anchors.top: parent.top
