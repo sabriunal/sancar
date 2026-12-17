@@ -21,6 +21,12 @@ test_schemas_dir = meson.current_build_dir()
 desktop_file_validate = find_program('desktop-file-validate', required: false)
 appstreamcli = find_program('appstreamcli', required: false)
 
+# what a release changes agrees: the version, NEWS, the metainfo of both
+# applications and the Turkish translation
+test('check-release', find_program('python3'),
+  args: [files('check-release.py'), meson.project_source_root(), meson.project_version()],
+)
+
 subdir('core')
 subdir('gtk')
 subdir('qt')
