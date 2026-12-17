@@ -10,6 +10,13 @@ import org.kde.kirigami as Kirigami
 import io.github.sabriunal.Sancar
 
 Kirigami.ScrollablePage {
+    id: page
+
+    // A level is chosen. The window closes the page and plays the level;
+    // the row does not, since playing it changes the list, and the row
+    // is made again before its handler ends.
+    signal levelChosen(int index)
+
     title: i18n("Select Level")
 
     header: Controls.Label {
@@ -28,10 +35,7 @@ Kirigami.ScrollablePage {
 
             width: ListView.view.width
             highlighted: modelData.current
-            onClicked: {
-                Game.practiceLevel(modelData.index)
-                applicationWindow().pageStack.layers.pop()
-            }
+            onClicked: page.levelChosen(modelData.index)
 
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing

@@ -44,7 +44,12 @@ Kirigami.ApplicationWindow {
 
     Component {
         id: levelsPage
-        LevelsPage {}
+        LevelsPage {
+            onLevelChosen: index => {
+                root.pageStack.layers.pop()
+                Game.practiceLevel(index)
+            }
+        }
     }
 
     Component {
