@@ -1,4 +1,5 @@
-# Builds the Flatpak and runs the tests on every push and pull request.
+# Builds the Flatpaks of the GTK and the Qt application and runs the
+# tests on every push and pull request.
 name: CI
 
 on:
@@ -27,6 +28,27 @@ jobs:
           manifest-path: io.github.sabriunal.Sancar.yaml
           bundle: sancar.flatpak
           cache-key: flatpak-builder-${{ github.sha }}
+          run-tests: true
+
+  # the Qt application, in the KDE SDK, with the tests of the core and the
+  # validation of its desktop file and metainfo
+  flatpak-qt:
+    name: Flatpak (Qt)
+    runs-on: ubuntu-latest
+    container:
+      # the image follows the runtime-version of the Qt manifest
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
+      options: --privileged
+      # as for the GTK application: the runtimes are copied into a volume
+      volumes:
+        - /var/lib/flatpak
+    steps:
+      - uses: actions/checkout@v7
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: io.github.sabriunal.Sancar-qt.yaml
+          bundle: sancar-qt.flatpak
+          cache-key: flatpak-builder-qt-${{ github.sha }}
           run-tests: true
 
   # the tests again, with the address and undefined behaviour sanitizers,

@@ -67,7 +67,8 @@ of `src/atomix-window.c`. The Flatpak is built with
 With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
 the tests run with the address and undefined behaviour sanitizers, as the
 second job on GitHub does (`.github/workflows/ci.yml`). GitHub builds
-and tests only the GTK application.
+the Flatpaks of both applications, with their tests, and runs the tests
+with the sanitizers in the GNOME SDK.
 
 ### The Qt application
 
