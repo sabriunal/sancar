@@ -242,12 +242,12 @@ developer are marked `translate="no"`; leave those marks as they are.
 
 ## Screenshots
 
-The screenshots of the metainfo and the README are in `Screenshots/` for
-the GTK application and in `Screenshots/qt/` for the Qt one, with the
-same names: a level chosen with the level list, not played through,
-with the light and dark styles and high contrast, on a desktop and on a
-phone. The metainfo links to them on GitHub, where they are seen once
-they are pushed.
+The screenshots of the metainfo and the README are in
+`data/screenshots/gtk/` for the GTK application and in
+`data/screenshots/qt/` for the Qt one, with the same names: a level
+chosen with the level list, not played through, with the light and dark
+styles and high contrast, on a desktop and on a phone. The metainfo
+links to them on GitHub, where they are seen once they are pushed.
 
 ## Style
 

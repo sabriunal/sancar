@@ -37,27 +37,27 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/desktop-light.png</image>
       <caption>Building a molecule of methanol</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/desktop-dark.png</image>
       <caption>The game with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/desktop-high-contrast.png</image>
       <caption>The game with high contrast</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/mobile-light.png</image>
       <caption>The game on a phone</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/mobile-dark.png</image>
       <caption>The game on a phone, with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/gtk/mobile-high-contrast.png</image>
       <caption>The game on a phone, with high contrast</caption>
     </screenshot>
   </screenshots>
