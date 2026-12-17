@@ -38,5 +38,5 @@ qt/qml/LevelsPage.qml
 qt/qml/Main.qml
 qt/qml/ScoresDialog.qml
 qt/qml/ShortcutsDialog.qml
-qt/qml/SidePanel.qml
+qt/qml/StatsCard.qml
 qt/qml/StartCard.qml

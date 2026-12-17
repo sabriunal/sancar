@@ -13,8 +13,21 @@ import io.github.sabriunal.Sancar
 Kirigami.Page {
     id: page
 
+    // The layouts of the GTK application, at the same widths: on a wide
+    // window the statistics and the molecule are in a sidebar beside the
+    // board. On a narrower one the molecule is beside the board, or below
+    // it once the window is a little taller than wide, and the statistics
+    // are in a panel shown with a button of the tool bar.
+    readonly property real windowWidth: applicationWindow().width
+    readonly property real windowRatio: windowWidth / Math.max(applicationWindow().height, 1)
+    readonly property bool sidebar: windowWidth > 980
+    readonly property bool moleculeBelow: !sidebar
+        && ((windowWidth <= 600 && windowRatio <= 5 / 6) || windowRatio <= 19 / 20)
+
+    onSidebarChanged: if (sidebar) statsPanel.close()
+
     title: Game.running ? Game.levelName : i18n("Sancar")
-    padding: Kirigami.Units.largeSpacing
+    padding: 0
 
     // the labels of the GTK application, with "_" before the mnemonic
     function mnemonic(text) {
@@ -27,6 +40,16 @@ Kirigami.Page {
     // separators: the menu does not show them, and the tool bar would
     // show one between its buttons.
     actions: [
+        Kirigami.Action {
+            text: i18n("Statistics")
+            icon.name: "view-statistics"
+            displayHint: Kirigami.DisplayHint.IconOnly
+            visible: !page.sidebar
+            enabled: Game.running
+            checkable: true
+            checked: statsPanel.opened
+            onTriggered: statsPanel.opened ? statsPanel.close() : statsPanel.open()
+        },
         Kirigami.Action {
             text: i18n("New Game")
             icon.name: "document-new"
@@ -176,31 +199,87 @@ Kirigami.Page {
         visible: !Game.running
     }
 
-    // on a window wider than tall, the molecule is beside the board;
-    // otherwise it is below it
-    GridLayout {
-        id: layout
-
-        readonly property bool wide: page.width > page.height
-
+    RowLayout {
         anchors.fill: parent
         visible: Game.running
-        flow: wide ? GridLayout.LeftToRight : GridLayout.TopToBottom
-        columnSpacing: Kirigami.Units.largeSpacing
-        rowSpacing: Kirigami.Units.largeSpacing
+        spacing: 0
 
-        Board {
-            id: board
+        // the board, and the molecule when there is no sidebar
+        GridLayout {
+            readonly property int margin: page.sidebar || page.moleculeBelow ? 12 : 6
 
             Layout.fillWidth: true
             Layout.fillHeight: true
-            focus: true
+            Layout.margins: margin
+            flow: page.moleculeBelow ? GridLayout.TopToBottom : GridLayout.LeftToRight
+            columnSpacing: page.moleculeBelow ? 12 : 6
+            rowSpacing: columnSpacing
+
+            Board {
+                id: board
+
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                focus: true
+            }
+
+            GoalView {
+                visible: !page.sidebar
+                Layout.fillWidth: page.moleculeBelow
+                Layout.fillHeight: !page.moleculeBelow
+                Layout.preferredWidth: implicitWidth
+                Layout.preferredHeight: implicitHeight
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 3
+                Layout.minimumHeight: Kirigami.Units.gridUnit * 3
+            }
         }
 
-        SidePanel {
-            Layout.fillHeight: layout.wide
-            Layout.fillWidth: !layout.wide
-            Layout.preferredWidth: layout.wide ? Kirigami.Units.gridUnit * 14 : -1
+        Kirigami.Separator {
+            visible: page.sidebar
+            Layout.fillHeight: true
+        }
+
+        // the sidebar: the statistics, and the molecule below them
+        ColumnLayout {
+            visible: page.sidebar
+            Layout.fillHeight: true
+            Layout.preferredWidth: Math.max(220, Math.min(page.width * 0.25, 280))
+            Layout.maximumWidth: Layout.preferredWidth
+            Layout.margins: 18
+            spacing: 12
+
+            StatsCard {
+                Layout.fillWidth: true
+            }
+
+            GoalView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.topMargin: 12
+                alignment: Qt.AlignTop
+            }
+        }
+    }
+
+    // the statistics on a narrow window, over the board
+    Controls.Drawer {
+        id: statsPanel
+
+        edge: Qt.RightEdge
+        // opened with its button only: a swipe on the board pushes atoms
+        interactive: opened
+        dragMargin: 0
+        width: Math.min(applicationWindow().width * 0.8, 280)
+        height: applicationWindow().height - y
+
+        // below the tool bar, as the page is
+        onAboutToShow: y = page.mapToItem(parent, 0, 0).y
+
+        StatsCard {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 18
         }
     }
 

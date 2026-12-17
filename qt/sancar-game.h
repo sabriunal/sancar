@@ -208,7 +208,10 @@ public:
   Q_INVOKABLE int push (int atom, int direction);
   /* the atoms of the built molecule have been celebrated */
   Q_INVOKABLE void celebrationDone ();
+  /* a time as the list of levels shows it, such as 1:05 */
   Q_INVOKABLE QString formatTime (int seconds) const;
+  /* a time as the clock shows it, such as 01:05 */
+  Q_INVOKABLE QString formatClock (int seconds) const;
 
   /* names the player of the new best score */
   Q_INVOKABLE void setPlayerName (const QString &name);

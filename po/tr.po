@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 21:14+0300\n"
+"POT-Creation-Date: 2026-12-17 21:28+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: data/io.github.sabriunal.Sancar.desktop.in:2 data/ui/window.ui:90
 #: src/about.c:85 src/atomix-window.c:718 src/main.c:34
 #: qt/io.github.sabriunal.Sancar-qt.desktop.in:2 qt/main.cpp:74
-#: qt/qml/GamePage.qml:16 qt/qml/Main.qml:15
+#: qt/qml/GamePage.qml:29 qt/qml/Main.qml:15
 msgid "Sancar"
 msgstr "Sancar"
 
@@ -241,7 +241,7 @@ msgstr "Trans Bütilen"
 msgid "Water"
 msgstr "Su"
 
-#: data/ui/level-dialog.ui:5 qt/qml/LevelsPage.qml:13
+#: data/ui/level-dialog.ui:5 qt/qml/LevelsPage.qml:20
 msgid "Select Level"
 msgstr "Seviye Seç"
 
@@ -348,71 +348,71 @@ msgid "Quit"
 msgstr "Çık"
 
 # editor/interface.c:2030
-#: data/ui/window.ui:10 data/ui/window.ui:362 qt/qml/GamePage.qml:29
-#: qt/qml/StartCard.qml:74
+#: data/ui/window.ui:10 data/ui/window.ui:362 qt/qml/GamePage.qml:54
+#: qt/qml/StartCard.qml:75
 msgid "New Game"
 msgstr "Yeni Oyun"
 
-#: data/ui/window.ui:15 qt/qml/GamePage.qml:40
+#: data/ui/window.ui:15 qt/qml/GamePage.qml:65
 msgid "End Game"
 msgstr "Oyunu Bitir"
 
 # src/interface.c:35
-#: data/ui/window.ui:20 data/ui/window.ui:139 qt/qml/GamePage.qml:47
+#: data/ui/window.ui:20 data/ui/window.ui:139 qt/qml/GamePage.qml:72
 msgid "Pause/Continue Game"
 msgstr "Oyunu Duraklat/Devam Ettir"
 
-#: data/ui/window.ui:26 qt/qml/GamePage.qml:58 qt/qml/StartCard.qml:81
+#: data/ui/window.ui:26 qt/qml/GamePage.qml:80
 msgid "Select Level…"
 msgstr "Seviye Seç…"
 
 # editor/interface.c:68
-#: data/ui/window.ui:30 qt/qml/GamePage.qml:66
+#: data/ui/window.ui:30 qt/qml/GamePage.qml:88
 msgid "Reset Level"
 msgstr "Seviyeyi Sıfırla"
 
-#: data/ui/window.ui:34 data/ui/window.ui:132 qt/qml/GamePage.qml:73
+#: data/ui/window.ui:34 data/ui/window.ui:132 qt/qml/GamePage.qml:95
 msgid "Undo Move"
 msgstr "Hareketi Geri Al"
 
-#: data/ui/window.ui:38 data/ui/window.ui:146 qt/qml/GamePage.qml:81
+#: data/ui/window.ui:38 data/ui/window.ui:146 qt/qml/GamePage.qml:103
 msgid "Redo Move"
 msgstr "Hareketi Yinele"
 
-#: data/ui/window.ui:44 qt/qml/GamePage.qml:92
+#: data/ui/window.ui:44 qt/qml/GamePage.qml:111
 msgid "_Appearance"
 msgstr "_Görünüm"
 
-#: data/ui/window.ui:47 qt/qml/GamePage.qml:97
+#: data/ui/window.ui:47 qt/qml/GamePage.qml:116
 msgid "Follow _System"
 msgstr "_Sistemi İzle"
 
-#: data/ui/window.ui:52 qt/qml/GamePage.qml:104
+#: data/ui/window.ui:52 qt/qml/GamePage.qml:123
 msgid "_Light"
 msgstr "_Açık"
 
-#: data/ui/window.ui:57 qt/qml/GamePage.qml:111
+#: data/ui/window.ui:57 qt/qml/GamePage.qml:130
 msgid "_Dark"
 msgstr "_Koyu"
 
-#: data/ui/window.ui:64 qt/qml/GamePage.qml:121
+#: data/ui/window.ui:64 qt/qml/GamePage.qml:140
 msgid "High _Contrast"
 msgstr "Yüksek _Karşıtlık"
 
-#: data/ui/window.ui:70 qt/qml/GamePage.qml:128
+#: data/ui/window.ui:70 qt/qml/GamePage.qml:147
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: data/ui/window.ui:76 qt/qml/GamePage.qml:140
+#: data/ui/window.ui:76 qt/qml/GamePage.qml:156
 msgid "_Scores"
 msgstr "_Skorlar"
 
-#: data/ui/window.ui:80 qt/qml/GamePage.qml:146 qt/qml/ShortcutsDialog.qml:15
+#: data/ui/window.ui:80 qt/qml/GamePage.qml:162 qt/qml/ShortcutsDialog.qml:15
 msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
 # editor/interface.c:225
-#: data/ui/window.ui:84 qt/qml/GamePage.qml:152
+#: data/ui/window.ui:84 qt/qml/GamePage.qml:168
 msgid "About Sancar"
 msgstr "Sancar Hakkında"
 
@@ -421,15 +421,16 @@ msgid "Main Menu"
 msgstr "Ana Menü"
 
 # src/interface.c:259
-#: data/ui/window.ui:122 data/ui/window.ui:389
+#: data/ui/window.ui:122 data/ui/window.ui:389 qt/qml/GamePage.qml:44
+#: qt/qml/StatsCard.qml:20
 msgid "Statistics"
 msgstr "İstatistikler"
 
-#: data/ui/window.ui:185 qt/qml/GamePage.qml:218
+#: data/ui/window.ui:185 qt/qml/GamePage.qml:290
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: data/ui/window.ui:225 qt/qml/StartCard.qml:58
+#: data/ui/window.ui:225 qt/qml/StartCard.qml:59
 msgid ""
 "Build the molecule by pushing its atoms. An atom slides until it hits a wall "
 "or another atom."
@@ -437,37 +438,38 @@ msgstr ""
 "Atomlarını iterek molekülü oluşturun. Bir atom, bir duvara ya da başka bir "
 "atoma çarpana kadar kayar."
 
-#: data/ui/window.ui:237 qt/qml/StartCard.qml:19
+#: data/ui/window.ui:237 qt/qml/StartCard.qml:20
 msgid "Saved Game"
 msgstr "Kayıtlı Oyun"
 
 # src/interface.c:317
-#: data/ui/window.ui:251 data/ui/window.ui:403 qt/qml/SidePanel.qml:40
-#: qt/qml/StartCard.qml:27
+#: data/ui/window.ui:251 data/ui/window.ui:403 qt/qml/StatsCard.qml:52
+#: qt/qml/StartCard.qml:28
 msgid "Level:"
 msgstr "Seviye:"
 
-#: data/ui/window.ui:273 data/ui/window.ui:416 qt/qml/StartCard.qml:31
+#: data/ui/window.ui:273 data/ui/window.ui:416 qt/qml/StatsCard.qml:55
+#: qt/qml/StartCard.qml:32
 msgid "Molecule:"
 msgstr "Molekül:"
 
 # src/interface.c:337 src/interface.c:523 src/interface.c:641
-#: data/ui/window.ui:297 data/ui/window.ui:442 qt/qml/SidePanel.qml:45
-#: qt/qml/StartCard.qml:35
+#: data/ui/window.ui:297 data/ui/window.ui:442 qt/qml/StatsCard.qml:65
+#: qt/qml/StartCard.qml:36
 msgid "Score:"
 msgstr "Skor:"
 
 # src/interface.c:347
-#: data/ui/window.ui:319 data/ui/window.ui:455 qt/qml/SidePanel.qml:50
-#: qt/qml/StartCard.qml:39
+#: data/ui/window.ui:319 data/ui/window.ui:455 qt/qml/StatsCard.qml:69
+#: qt/qml/StartCard.qml:40
 msgid "Time:"
 msgstr "Zaman:"
 
-#: data/ui/window.ui:352 qt/qml/GamePage.qml:220 qt/qml/StartCard.qml:66
+#: data/ui/window.ui:352 qt/qml/GamePage.qml:292 qt/qml/StartCard.qml:67
 msgid "Continue"
 msgstr "Devam Et"
 
-#: data/ui/window.ui:429
+#: data/ui/window.ui:429 qt/qml/StatsCard.qml:58
 msgid "Formula:"
 msgstr "Formül:"
 
@@ -570,20 +572,21 @@ msgstr "Yeni bir oyun başlatın ya da alıştırma için bir seviye seçin."
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
-#: src/atomix-window.c:355 qt/qml/SidePanel.qml:58
+#. a practice game earns no points
+#: src/atomix-window.c:355 qt/qml/StatsCard.qml:67
 msgid "Practice"
 msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:394 qt/sancar-game.cpp:1051
+#: src/atomix-window.c:394 qt/sancar-game.cpp:1057
 #, c-format
 msgid "%s built in %s"
 msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:398 qt/sancar-game.cpp:1053
+#: src/atomix-window.c:398 qt/sancar-game.cpp:1059
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -591,17 +594,17 @@ msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:406 qt/sancar-game.cpp:1059
+#: src/atomix-window.c:406 qt/sancar-game.cpp:1065
 #, c-format
 msgid "%s, a new best time"
 msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
-#: src/atomix-window.c:422 qt/sancar-game.cpp:1072
+#: src/atomix-window.c:422 qt/sancar-game.cpp:1078
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/atomix-window.c:423 qt/sancar-game.cpp:1070
+#: src/atomix-window.c:423 qt/sancar-game.cpp:1076
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
@@ -610,15 +613,15 @@ msgstr "Skorunuz: %u."
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/atomix-window.c:441 qt/sancar-game.cpp:1099
+#: src/atomix-window.c:441 qt/sancar-game.cpp:1105
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 
-#: src/level-dialog.c:104 qt/qml/LevelsPage.qml:67
+#: src/level-dialog.c:104 qt/qml/LevelsPage.qml:71
 msgid "Best time"
 msgstr "En iyi süre"
 
-#: src/level-dialog.c:109 qt/qml/LevelsPage.qml:80
+#: src/level-dialog.c:109 qt/qml/LevelsPage.qml:84
 msgid "Finished"
 msgstr "Bitirildi"
 
@@ -641,7 +644,7 @@ msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
 "oyun sona erer ve skoru saklanır."
 
-#: src/level-dialog.c:190 qt/qml/LevelsPage.qml:18
+#: src/level-dialog.c:190 qt/qml/LevelsPage.qml:25
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 

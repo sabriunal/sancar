@@ -534,7 +534,7 @@ QVariantMap SancarGame::savedGame () const
     { QStringLiteral ("level"), index + 1 },
     { QStringLiteral ("molecule"), level != nullptr ? fromUtf8 (_(level_get_name (level))) : QString () },
     { QStringLiteral ("score"), (int) atomix_game_get_saved_score (m_game) },
-    { QStringLiteral ("time"), formatTime (seconds) },
+    { QStringLiteral ("time"), formatClock (seconds) },
   };
 }
 
@@ -590,6 +590,12 @@ QVariantList SancarGame::levels () const
 QString SancarGame::formatTime (int seconds) const
 {
   return QStringLiteral ("%1:%2").arg (seconds / 60).arg (seconds % 60, 2, 10, QLatin1Char ('0'));
+}
+
+QString SancarGame::formatClock (int seconds) const
+{
+  return QStringLiteral ("%1:%2").arg (seconds / 60, 2, 10, QLatin1Char ('0'))
+                                 .arg (seconds % 60, 2, 10, QLatin1Char ('0'));
 }
 
 /* ===============================================================

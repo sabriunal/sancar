@@ -153,8 +153,8 @@ and metainfo in `data/`.
 | `qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
 | `qt/core.h` | The headers of the core, for C++ |
 | `qt/tile-image-provider.cpp` | Draws the images of a theme with QtSvg, for the `image://tile/` sources of the QML |
-| `qt/qml/Main.qml`, `qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board and the side panel |
-| `qt/qml/Board.qml`, `qt/qml/GoalView.qml`, `qt/qml/SidePanel.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the progress of the game |
+| `qt/qml/Main.qml`, `qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board, and the sidebar or the panel of the statistics, at the widths of the layouts of the GTK application |
+| `qt/qml/Board.qml`, `qt/qml/GoalView.qml`, `qt/qml/StatsCard.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the statistics of the game |
 | `qt/qml/StartCard.qml`, `qt/qml/LevelsPage.qml` | The card shown while no game is played, with the saved game; the level list |
 | `qt/qml/ScoresDialog.qml`, `qt/qml/ShortcutsDialog.qml` | The best scores and the keyboard shortcuts; the About page is that of Kirigami Addons |
 
