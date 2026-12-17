@@ -23,7 +23,9 @@ Kirigami.Page {
 
     // the actions in the order of the main menu of the GTK application;
     // those of the moves are buttons of the tool bar too. They are
-    // disabled, not hidden, while no game is played.
+    // disabled, not hidden, while no game is played. There are no
+    // separators: the menu does not show them, and the tool bar would
+    // show one between its buttons.
     actions: [
         Kirigami.Action {
             text: i18n("New Game")
@@ -50,9 +52,6 @@ Kirigami.Page {
             displayHint: Kirigami.DisplayHint.IconOnly
             enabled: Game.running && !Game.celebrating
             onTriggered: Game.togglePause()
-        },
-        Kirigami.Action {
-            separator: true
         },
         Kirigami.Action {
             text: i18n("Select Level…")
@@ -84,9 +83,6 @@ Kirigami.Page {
             displayHint: Kirigami.DisplayHint.IconOnly
             enabled: Game.running && Game.canRedo && !Game.paused
             onTriggered: Game.redo()
-        },
-        Kirigami.Action {
-            separator: true
         },
         Kirigami.Action {
             text: page.mnemonic(i18n("_Appearance"))
@@ -132,9 +128,6 @@ Kirigami.Page {
             checkable: true
             checked: applicationWindow().visibility === Window.FullScreen
             onTriggered: applicationWindow().toggleFullScreen()
-        },
-        Kirigami.Action {
-            separator: true
         },
         Kirigami.Action {
             text: page.mnemonic(i18n("_Scores"))
