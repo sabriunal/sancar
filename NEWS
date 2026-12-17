@@ -17,6 +17,16 @@ Playing
 - Ctrl+Shift+Z makes an undone move again in the Qt application on any
   desktop, as the shortcuts dialog tells, not only where the platform
   takes it for redo
+- The notification of a finished level tells its time in words, and the
+  points as earned: "Water built in 14 seconds: 286 points earned"
+  rather than "Water built in 0:14: 286 points"
+- More of the common shortcuts of the GNOME guidelines, in both
+  applications: Ctrl+W closes the window, F9 shows or hides the
+  statistics on a narrow window, and the Pause key pauses or continues
+  the game, as Ctrl+P does; F10 opens the main menu of the Qt
+  application too
+- The Turkish translation is made anew, from the start, rather than
+  taken from that of GNOME Atomix, out of respect for its translators
 
 Under the hood
 - The scores are kept by the core of the game, without

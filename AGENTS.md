@@ -229,7 +229,9 @@ tells what is wrong in it.
 ## Translations
 
 Turkish is the only translation (`po/tr.po`). The translations of the
-upstream project were removed out of respect for their translators.
+upstream project were removed out of respect for their translators, and
+the Turkish one was made anew from the start, as its header says. Do
+not take translations from those of GNOME Atomix.
 
 Both applications are translated from the same catalogue. The C code of
 the core and of the applications uses gettext; the QML of the Qt
