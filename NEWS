@@ -24,6 +24,9 @@ Under the hood
   builds the Flatpak of the Qt application
 - The Qt application compiles its QML each time it starts, so a new
   version is never shown with the QML of an old one
+- The sources and the tests are in three folders, core/, gtk/ and qt/,
+  for the core of the game and each application; the desktop file and
+  the metainfo of the Qt application, and the screenshots, are in data/
 - AGENTS.md tells how to build and develop both applications
 
 
