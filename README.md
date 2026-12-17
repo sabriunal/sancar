@@ -1,6 +1,6 @@
 # Sancar
 
-> Unofficial GTK 4 and libadwaita port of GNOME Atomix
+> A fork of GNOME Atomix, ported to GTK 4 and libadwaita
 
 ![Sancar with the light style](Screenshots/desktop-light.png)
 
@@ -10,16 +10,17 @@
 
 ---
 
-Sancar is an unofficial GTK 4 and libadwaita port of GNOME Atomix, a
-puzzle game in which you build molecules out of single atoms. Once you push an atom in a
-direction, it keeps moving until it hits a wall or another atom.
+Sancar is a puzzle game in which you build molecules out of single atoms.
+Once you push an atom in a direction, it keeps moving until it hits a wall
+or another atom. It is a fork of GNOME Atomix, ported to GTK 4 and
+libadwaita.
 
 The game is named in honor of [Aziz Sancar](https://en.wikipedia.org/wiki/Aziz_Sancar),
 the Turkish biochemist who shared the 2015 Nobel Prize in Chemistry for his
 studies of DNA repair: a game about building molecules is dedicated to a
 scientist who spent his life on them.
 
-This port is not affiliated with the GNOME project and is maintained
+Sancar is not affiliated with the GNOME project and is maintained
 separately from the upstream repository.
 
 ## Building

@@ -1,9 +1,9 @@
 1.0.0 - December 17, 2026
 =========================
 
-First release of Sancar, an unofficial GTK 4 port of GNOME Atomix 44.0.
-It has a new application ID (io.github.sabriunal.Sancar) and version
-numbers of its own, starting from 1.0.0.
+First release of Sancar, a fork of GNOME Atomix 44.0, ported to GTK 4
+and libadwaita. It has a new application ID (io.github.sabriunal.Sancar)
+and version numbers of its own, starting from 1.0.0.
 
 Playing
 - Port to GTK 4 and libadwaita (header bar with New Game/End Game, undo,

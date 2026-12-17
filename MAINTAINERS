@@ -1,7 +1,8 @@
-Sancar is unofficial GTK 4 port of GNOME Atomix and maintained by:
+Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, and is
+maintained by:
 
 Sabri Ünal
 https://github.com/sabriunal/Sancar
 
-The upstream GNOME Atomix project, which this port is not affiliated
+The upstream GNOME Atomix project, which Sancar is not affiliated
 with, is maintained at https://gitlab.gnome.org/GNOME/atomix
