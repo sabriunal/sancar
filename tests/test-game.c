@@ -525,6 +525,21 @@ static void test_restart (Fixture *f, gconstpointer data)
   g_assert_cmpint (atomix_game_get_level_number (f->game), ==, 1);
 }
 
+/* a game ended without points has no last score to tell, even after
+ * one with points */
+static void test_end_without_points (Fixture *f, gconstpointer data)
+{
+  atomix_game_start (f->game);
+  view_build_molecule (f->view, 200);
+  atomix_game_end (f->game);
+  g_assert_true (atomix_game_get_last_score (f->game, NULL));
+
+  atomix_game_start (f->game);
+  atomix_game_end (f->game);
+  g_assert_cmpint (f->ended_score, ==, 0);
+  g_assert_false (atomix_game_get_last_score (f->game, NULL));
+}
+
 static void test_end (Fixture *f, gconstpointer data)
 {
   guint score;
@@ -623,6 +638,7 @@ int main (int argc, char *argv[])
   ADD ("/game/celebrating", test_celebrating);
   ADD ("/game/restart", test_restart);
   ADD ("/game/end", test_end);
+  ADD ("/game/end-without-points", test_end_without_points);
   ADD ("/game/save-resume", test_save_resume);
   ADD ("/game/new-game-replaces-saved", test_new_game_replaces_saved);
   ADD ("/game/saved-level-out-of-range", test_saved_level_out_of_range);

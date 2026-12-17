@@ -306,8 +306,9 @@ static void set_game_not_running_state (AtomixGame *self)
 
   if (scored)
     {
+      /* a game that earned no points is not told */
       self->last_score = self->score;
-      self->has_last_score = TRUE;
+      self->has_last_score = self->score > 0;
       g_signal_emit (self, signals[GAME_ENDED], 0, self->score);
     }
 
@@ -643,7 +644,8 @@ guint atomix_game_get_score (AtomixGame *self)
   return self->score;
 }
 
-/* the score the last scored game ended with, if one has ended */
+/* the score the last scored game ended with, if one has ended with
+ * points */
 gboolean atomix_game_get_last_score (AtomixGame *self, guint *score)
 {
   g_return_val_if_fail (ATOMIX_IS_GAME (self), FALSE);
