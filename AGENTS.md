@@ -127,7 +127,8 @@ again from the sources listed in `po/POTFILES.in`:
 meson compile -C _build sancar-pot sancar-update-po
 ```
 
-The description in the metainfo and its release notes are marked
+The description in the metainfo is translated; its release notes, the
+name of the application and that of its developer are marked
 `translate="no"`; leave those marks as they are.
 
 ## Style
