@@ -4,9 +4,9 @@ _Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita.
 It can be played with an interface made with Qt and Kirigami as well.
 It is not an official GNOME application._
 
-![Sancar with the light style](data/screenshots/gtk/desktop-light.png)
+![Sancar with the light style](data/screenshots/gtk_desktop-light.png)
 
-![Sancar made with Qt, with the light style](data/screenshots/qt/desktop-light.png)
+![Sancar made with Qt, with the light style](data/screenshots/qt_desktop-light.png)
 
 ---
 
@@ -64,30 +64,30 @@ the translations and make a release, is written in
 
 ### GTK
 
-![Sancar with the light style](data/screenshots/gtk/desktop-light.png)
+![Sancar with the light style](data/screenshots/gtk_desktop-light.png)
 
-![Sancar with the dark style](data/screenshots/gtk/desktop-dark.png)
+![Sancar with the dark style](data/screenshots/gtk_desktop-dark.png)
 
-![Sancar with high contrast](data/screenshots/gtk/desktop-high-contrast.png)
+![Sancar with high contrast](data/screenshots/gtk_desktop-high-contrast.png)
 
-![Sancar on a phone](data/screenshots/gtk/mobile-light.png)
+![Sancar on a phone](data/screenshots/gtk_mobile-light.png)
 
-![Sancar on a phone, with the dark style](data/screenshots/gtk/mobile-dark.png)
+![Sancar on a phone, with the dark style](data/screenshots/gtk_mobile-dark.png)
 
-![Sancar on a phone, with high contrast](data/screenshots/gtk/mobile-high-contrast.png)
+![Sancar on a phone, with high contrast](data/screenshots/gtk_mobile-high-contrast.png)
 
 ### Qt
 
 The interface made with Qt and Kirigami, which plays the same game.
 
-![Sancar made with Qt, with the light style](data/screenshots/qt/desktop-light.png)
+![Sancar made with Qt, with the light style](data/screenshots/qt_desktop-light.png)
 
-![Sancar made with Qt, with the dark style](data/screenshots/qt/desktop-dark.png)
+![Sancar made with Qt, with the dark style](data/screenshots/qt_desktop-dark.png)
 
-![Sancar made with Qt, with high contrast](data/screenshots/qt/desktop-high-contrast.png)
+![Sancar made with Qt, with high contrast](data/screenshots/qt_desktop-high-contrast.png)
 
-![Sancar made with Qt, on a phone](data/screenshots/qt/mobile-light.png)
+![Sancar made with Qt, on a phone](data/screenshots/qt_mobile-light.png)
 
-![Sancar made with Qt, on a phone, with the dark style](data/screenshots/qt/mobile-dark.png)
+![Sancar made with Qt, on a phone, with the dark style](data/screenshots/qt_mobile-dark.png)
 
-![Sancar made with Qt, on a phone, with high contrast](data/screenshots/qt/mobile-high-contrast.png)
+![Sancar made with Qt, on a phone, with high contrast](data/screenshots/qt_mobile-high-contrast.png)

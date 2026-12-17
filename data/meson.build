@@ -13,6 +13,12 @@ install_data(app_id + '.gschema.xml',
 
 subdir('level')
 
+# The screenshots of the metainfo are those of the release: they are
+# linked to on GitHub at the tag of its version, so that a release keeps
+# showing its own, whatever is changed after it
+metainfo_conf = configuration_data()
+metainfo_conf.set('VERSION', meson.project_version())
+
 # the Qt application: its icon, that of the GTK application under its own
 # name, and how it is shown in the list of applications
 if build_qt
@@ -31,7 +37,11 @@ if build_qt
   )
 
   qt_appstream_file = i18n.merge_file(
-          input: qt_app_id + '.metainfo.xml.in',
+          input: configure_file(
+                   input: qt_app_id + '.metainfo.xml.in',
+                  output: qt_app_id + '.metainfo.xml.in',
+           configuration: metainfo_conf,
+                 ),
          output: qt_app_id + '.metainfo.xml',
          po_dir: podir,
         install: true,
@@ -85,7 +95,11 @@ desktop_file = i18n.merge_file(
 
 # Metainfo
 appstream_file = i18n.merge_file(
-          input: app_id + '.metainfo.xml.in',
+          input: configure_file(
+                   input: app_id + '.metainfo.xml.in',
+                  output: app_id + '.metainfo.xml.in',
+           configuration: metainfo_conf,
+                 ),
          output: app_id + '.metainfo.xml',
          po_dir: podir,
         install: true,

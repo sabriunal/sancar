@@ -254,11 +254,13 @@ developer are marked `translate="no"`; leave those marks as they are.
 ## Screenshots
 
 The screenshots of the metainfo and the README are in
-`data/screenshots/gtk/` for the GTK application and in
-`data/screenshots/qt/` for the Qt one, with the same names: a level
+`data/screenshots/`, their names beginning with `gtk_` for the GTK
+application and with `qt_` for the Qt one, and ending alike: a level
 chosen with the level list, not played through, with the light and dark
 styles and high contrast, on a desktop and on a phone. The metainfo
-links to them on GitHub, where they are seen once they are pushed.
+links to them on GitHub at the tag of the version in `meson.build`,
+which `data/meson.build` puts in their links, so that each release
+shows its own screenshots; they are seen there once that tag is pushed.
 
 ## Style
 

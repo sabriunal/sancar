@@ -37,27 +37,27 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/desktop-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_desktop-light.png</image>
       <caption>Building a molecule of methanol</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/desktop-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_desktop-dark.png</image>
       <caption>The game with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/desktop-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_desktop-high-contrast.png</image>
       <caption>The game with high contrast</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/mobile-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_mobile-light.png</image>
       <caption>The game on a phone</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/mobile-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_mobile-dark.png</image>
       <caption>The game on a phone, with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/data/screenshots/qt/mobile-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/qt_mobile-high-contrast.png</image>
       <caption>The game on a phone, with high contrast</caption>
     </screenshot>
   </screenshots>
