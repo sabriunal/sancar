@@ -5,3 +5,14 @@
 .stats {
   padding: 12px;
 }
+
+/* the card shown while no game is played: larger text, to be read at a
+   glance on a desktop as on a phone */
+.idle-card {
+  padding: 24px;
+  font-size: 1.3em;
+}
+
+.idle-card button.pill {
+  min-width: 200px;
+}

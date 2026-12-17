@@ -212,20 +212,20 @@
                       <object class="GtkLabel" id="idle_label">
                         <property name="wrap">True</property>
                         <property name="xalign">0</property>
-                        <property name="max-width-chars">24</property>
+                        <property name="max-width-chars">22</property>
+                        <style>
+                          <class name="heading"/>
+                        </style>
                       </object>
                     </child>
                     <child>
                       <!-- how to play, for a new player: shown while there
                            is no saved game -->
                       <object class="GtkLabel" id="tips_label">
-                        <property name="label" translatable="yes">Guide the atoms through the maze to form molecules. Click, or use the arrow keys and Enter, to select an atom and move it; on a touch screen, swipe it. Be careful, though: an atom keeps moving until it hits a wall.</property>
+                        <property name="label" translatable="yes">Build the molecule by pushing its atoms. An atom slides until it hits a wall or another atom.</property>
                         <property name="wrap">True</property>
                         <property name="xalign">0</property>
-                        <property name="max-width-chars">28</property>
-                        <style>
-                          <class name="dim-label"/>
-                        </style>
+                        <property name="max-width-chars">22</property>
                       </object>
                     </child>
                     <child>
@@ -237,7 +237,7 @@
                             <property name="label" translatable="yes">Saved Game</property>
                             <property name="xalign">0</property>
                             <style>
-                              <class name="heading"/>
+                              <class name="title-2"/>
                             </style>
                           </object>
                         </child>
@@ -370,7 +370,7 @@
                     </child>
                     <style>
                       <class name="card"/>
-                      <class name="stats"/>
+                      <class name="idle-card"/>
                     </style>
                   </object>
                 </child>

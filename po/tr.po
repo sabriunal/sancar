@@ -371,14 +371,11 @@ msgstr "Duraklatıldı"
 
 #: data/ui/window.ui:247
 msgid ""
-"Guide the atoms through the maze to form molecules. Click, or use the arrow "
-"keys and Enter, to select an atom and move it; on a touch screen, swipe it. "
-"Be careful, though: an atom keeps moving until it hits a wall."
+"Build the molecule by pushing its atoms. An atom slides until it hits a wall "
+"or another atom."
 msgstr ""
-"Molekülleri oluşturmak için atomlara labirentte rehberlik edin. Bir atomu "
-"seçmek ve hareket ettirmek için tıklayın ya da ok tuşlarını ve Enter tuşunu "
-"kullanın; dokunmatik ekranda atomu kaydırın. Ama dikkatli olun: bir atom "
-"duvara çarpana kadar hareket etmeye devam eder."
+"Atomlarını iterek molekülü oluşturun. Bir atom, bir duvara ya da başka bir "
+"atoma çarpana kadar kayar."
 
 #: data/ui/window.ui:262
 msgid "Saved Game"
