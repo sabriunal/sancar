@@ -118,6 +118,14 @@ int main (int argc, char *argv[])
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
+  /* The QML built into the program is compiled each time it starts, not
+   * taken from the disk cache: the cache tells a changed file by its
+   * time, which a reproducible build, as that of a Flatpak, keeps the
+   * same, so that a new version would be shown with the QML of an old
+   * one. The QML is small, and soon compiled. */
+  if (!qEnvironmentVariableIsSet ("QML_DISABLE_DISK_CACHE"))
+    qputenv ("QML_DISABLE_DISK_CACHE", "1");
+
   /* a QApplication, not a QGuiApplication: the style of the KDE desktop
    * draws the controls with a QStyle */
   QApplication app (argc, argv);
