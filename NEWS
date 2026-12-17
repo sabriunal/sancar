@@ -1,3 +1,32 @@
+Unreleased
+==========
+
+Playing
+- A second interface, made with Qt and Kirigami (sancar-qt, with the
+  application ID io.github.sabriunal.Sancar-qt): a prototype that plays
+  the same game, with the same levels, themes, settings, saved game and
+  scores, in the style of the KDE desktop, with a Flatpak of its own
+- Choosing a level to practice still ends the scored game being played,
+  but its score no longer brings up the best scores over the level
+  chosen: a notification tells it, with a button to see the best scores
+- After a game that ended without points, the start screen suggests a
+  new game rather than telling that the last game ended with 0 points
+- The metainfo tells the right number of levels, 19 rather than 21
+- The About dialogs and the metainfo tell of both interfaces, and the
+  screenshots show both
+
+Under the hood
+- The scores are kept by the core of the game, without
+  libgnome-games-support, in the same file, so earlier scores are kept
+- The themes are drawn by the GTK application; the core of the game is
+  built with GLib, GObject and GIO only, so both interfaces can use it
+- The two CI jobs work again in GitHub's containers, and a third one
+  builds the Flatpak of the Qt application
+- The Qt application compiles its QML each time it starts, so a new
+  version is never shown with the QML of an old one
+- AGENTS.md tells how to build and develop both applications
+
+
 1.0.2 - December 17, 2026
 =========================
 
