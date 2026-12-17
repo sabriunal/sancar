@@ -1,10 +1,10 @@
 # Sancar
 
-> Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, with a
-second interface made with Qt and Kirigami, and is maintained by Sabri
-Ünal.
+_Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita.
+It can be played with an interface made with Qt and Kirigami as well.
+It is not an official GNOME application._
 
-![Sancar with the light style](Screenshots/desktop-light.png)
+![Sancar with the light style](Screenshots/gtk/desktop-light.png)
 
 ![Sancar made with Qt, with the light style](Screenshots/qt/desktop-light.png)
 
@@ -12,8 +12,7 @@ second interface made with Qt and Kirigami, and is maintained by Sabri
 
 Sancar is a puzzle game in which you build molecules out of single atoms.
 Once you push an atom in a direction, it keeps moving until it hits a wall
-or another atom. It is a fork of GNOME Atomix, ported to GTK 4 and
-libadwaita.
+or another atom.
 
 The game can be played with two interfaces, built on the same core:
 
@@ -65,17 +64,17 @@ the translations and make a release, is written in
 
 ### GTK
 
-![Sancar with the light style](Screenshots/desktop-light.png)
+![Sancar with the light style](Screenshots/gtk/desktop-light.png)
 
-![Sancar with the dark style](Screenshots/desktop-dark.png)
+![Sancar with the dark style](Screenshots/gtk/desktop-dark.png)
 
-![Sancar with high contrast](Screenshots/desktop-high-contrast.png)
+![Sancar with high contrast](Screenshots/gtk/desktop-high-contrast.png)
 
-![Sancar on a phone](Screenshots/mobile-light.png)
+![Sancar on a phone](Screenshots/gtk/mobile-light.png)
 
-![Sancar on a phone, with the dark style](Screenshots/mobile-dark.png)
+![Sancar on a phone, with the dark style](Screenshots/gtk/mobile-dark.png)
 
-![Sancar on a phone, with high contrast](Screenshots/mobile-high-contrast.png)
+![Sancar on a phone, with high contrast](Screenshots/gtk/mobile-high-contrast.png)
 
 ### Qt
 

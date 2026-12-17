@@ -30,9 +30,9 @@
       repair their DNA.
     </p>
     <p>
-      This is Sancar made with Qt and Kirigami, a prototype next to the
-      application made with GTK and libadwaita. Sancar is a fork of GNOME
-      Atomix; it is not affiliated with the GNOME project.
+      Sancar is a fork of GNOME Atomix. This is its interface made with Qt and Kirigami;
+      it can be played with an interface made with GTK 4 and libadwaita as well.
+      It is not an official GNOME application.
     </p>
   </description>
   <screenshots>

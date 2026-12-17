@@ -30,33 +30,34 @@
       repair their DNA.
     </p>
     <p>
-      Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is
-      not affiliated with the GNOME project.
+      Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita.
+      It can be played with an interface made with Qt and Kirigami as well.
+      It is not an official GNOME application.
     </p>
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/desktop-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-light.png</image>
       <caption>Building a molecule of methanol</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/desktop-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-dark.png</image>
       <caption>The game with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/desktop-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/desktop-high-contrast.png</image>
       <caption>The game with high contrast</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/mobile-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-light.png</image>
       <caption>The game on a phone</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/mobile-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-dark.png</image>
       <caption>The game on a phone, with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/mobile-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/master/Screenshots/gtk/mobile-high-contrast.png</image>
       <caption>The game on a phone, with high contrast</caption>
     </screenshot>
   </screenshots>
