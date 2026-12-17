@@ -101,5 +101,9 @@ Kirigami.ApplicationWindow {
         function onNewBestScore() {
             scoresDialog.open()
         }
+        function onScoreKept(text) {
+            root.showPassiveNotification(text, "long", i18n("_Scores").replace("_", ""),
+                                         () => scoresDialog.open())
+        }
     }
 }

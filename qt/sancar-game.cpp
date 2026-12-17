@@ -557,6 +557,33 @@ QString SancarGame::idleText () const
   return QString ();
 }
 
+/* as the level list of the GTK application tells it */
+QString SancarGame::levelsDescription () const
+{
+  guint nLevels = level_manager_get_n_levels (m_lm);
+  guint nFinished = 0;
+  g_autofree gchar *count = nullptr;
+
+  for (guint i = 0; i < nLevels; i++)
+    {
+      g_autoptr (Level) level = level_manager_get_level (m_lm, i);
+
+      if (level != nullptr && atomix_game_is_level_finished (m_game, level))
+        nFinished++;
+    }
+
+  /* Translators: in the Select Level dialog; %u are numbers of levels */
+  count = g_strdup_printf (ngettext ("%u of %u level finished.", "%u of %u levels finished.", nLevels),
+                           nFinished, nLevels);
+  if (running () && !practice ())
+    return fromUtf8 (count) + QLatin1Char (' ')
+           + fromUtf8 (_("A level chosen here is played for practice and earns no points. "
+                         "The current game ends, and its score is kept."));
+
+  return fromUtf8 (count) + QLatin1Char (' ')
+         + fromUtf8 (_("A level chosen here is played for practice and earns no points."));
+}
+
 /* the levels, with their molecule, its formula, the best time and
  * whether they were finished, for the list to choose one from */
 QVariantList SancarGame::levels () const
@@ -1093,6 +1120,22 @@ void SancarGame::onGameEnded (AtomixGame *, guint score, SancarGame *self)
     g_warning ("Couldn’t write the score: %s", error->message);
 
   self->m_newScore = nullptr;
+
+  /* The game ended because a level was chosen to practice, which the
+   * list of levels told: the score is told, and the best scores are
+   * shown only if asked for, not over the level chosen. */
+  if (self->m_practiceChosen)
+    {
+      g_autofree gchar *text = g_strdup_printf (ngettext ("The last game ended with %u point.",
+                                                          "The last game ended with %u points.",
+                                                          score),
+                                                score);
+
+      Q_EMIT self->scoresChanged ();
+      Q_EMIT self->scoreKept (fromUtf8 (text));
+      return;
+    }
+
   if (added != nullptr && atomix_scores_is_best (self->m_scores, added, ATOMIX_SCORES_SHOWN))
     self->m_newScore = added;
   Q_EMIT self->scoresChanged ();
@@ -1123,8 +1166,13 @@ void SancarGame::continueGame ()
 
 void SancarGame::practiceLevel (int index)
 {
-  if (index >= 0)
-    atomix_game_practice (m_game, index);
+  if (index < 0)
+    return;
+
+  /* a scored game being played ends first */
+  m_practiceChosen = true;
+  atomix_game_practice (m_game, index);
+  m_practiceChosen = false;
 }
 
 void SancarGame::endGame ()

@@ -91,6 +91,9 @@ class SancarGame : public QObject
   /* what is told while no game is played */
   Q_PROPERTY (QString idleText READ idleText NOTIFY changed)
   Q_PROPERTY (QVariantList levels READ levels NOTIFY changed)
+  /* what the list of levels tells: how many are finished, and what
+   * choosing one does */
+  Q_PROPERTY (QString levelsDescription READ levelsDescription NOTIFY changed)
 
   Q_PROPERTY (int elapsed READ elapsed NOTIFY elapsedChanged)
   Q_PROPERTY (int timeLimit READ timeLimit NOTIFY levelChanged)
@@ -155,6 +158,7 @@ public:
   QVariantMap savedGame () const;
   QString idleText () const;
   QVariantList levels () const;
+  QString levelsDescription () const;
 
   int elapsed () const;
   int timeLimit () const { return m_timeLimit; }
@@ -236,6 +240,9 @@ Q_SIGNALS:
   void scoresChanged ();
   /* a game ended with one of the best scores */
   void newBestScore ();
+  /* a game ended because a level was chosen to practice: its score is
+   * kept, and told without taking the place of the level */
+  void scoreKept (const QString &text);
 
 private:
   /* the view of the game, called by the core */
@@ -283,6 +290,7 @@ private:
   AtomixScores *m_scores = nullptr;
   AtomixScore *m_newScore = nullptr;    /* belongs to m_scores */
   bool m_nameUnwritten = false;         /* told once */
+  bool m_practiceChosen = false;        /* while a level is chosen */
   SancarViewBridge *m_view = nullptr;
   AtomixGame *m_game = nullptr;
 
