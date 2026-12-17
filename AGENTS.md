@@ -37,6 +37,19 @@ SDK has only the toolkit of its application, so each is built in its own
 SDK, with the other one disabled. The core, its tests, the levels, the
 themes and the settings schema are built with either.
 
+`tools/dev.sh` does what follows with one command, from the top folder
+of the sources, in the SDK of each application, in build folders that
+are kept between runs:
+
+```
+tools/dev.sh gtk           # build the GTK application and test it, in _build
+tools/dev.sh qt            # the same for the Qt application, in _build-qt
+tools/dev.sh all           # both
+tools/dev.sh sanitize      # the tests of the GTK one with the sanitizers
+tools/dev.sh po            # the translations again, and what is left
+tools/dev.sh flatpak-qt    # its Flatpak with its tests, not installed
+```
+
 ### The GTK application
 
 With Flatpak, which runs the tests too:
@@ -198,6 +211,10 @@ The tests are in `tests/`, in three parts, as the sources are:
 The levels are in `data/level`, one file for each molecule, and are built
 into both applications. `data/level/sequence` gives their order.
 
+`tools/solve-level.py` finds the fewest moves that build the molecule of
+a level, to finish a level in a test or in a screenshot; it is quick on
+the small levels, as `water.atomix.xml.in`.
+
 ## Themes
 
 The tiles in `data/themes` are generated: the default theme, and its dark
@@ -262,6 +279,21 @@ links to them on GitHub at the tag of the version in `meson.build`,
 which `data/meson.build` puts in their links, so that each release
 shows its own screenshots; they are seen there once that tag is pushed.
 
+They are taken again with `tools/screenshots.sh gtk`, `qt` or `all`,
+which overwrites them; look at them before committing them. Those of the
+GTK application are taken from a release build on a display of
+Broadway, and given the frame of a window of GNOME. Those of the Qt
+application are taken under a KWin of its own, without a screen, so that
+they have the title bar and the buttons KWin draws: do not take them
+with Qt's offscreen platform, which leaves the window without them, nor
+draw a title bar on them. KWin and Spectacle are needed for them, on the
+desktop of KDE.
+
+`tools/screenshots/qt-steps.cpp`, loaded with `LD_PRELOAD`, drives the
+window of the Qt application from a list of steps, and saves it; it is
+how a change of the Qt interface can be looked at without a screen, as
+`tools/screenshots.sh` does.
+
 ## Style
 
 - The style of the code is written in `.editorconfig`: two spaces in C
@@ -275,4 +307,38 @@ shows its own screenshots; they are seen there once that tag is pushed.
 
 A release changes the version in `meson.build`, adds its changes to
 `NEWS`, and adds a release to the metainfo of both applications, with
-its main changes and a link to `NEWS`.
+its main changes and a link to `NEWS`, all with the same date. Its
+commit is tagged with the version alone, as `1.2.1`, with a tag that
+has a short message.
+
+## Working with coding agents
+
+What the people who develop Sancar have settled, for the agents that
+work on it with them:
+
+- Commit only when asked to, and never push: the maintainer pushes.
+- A commit or a tag that is pushed is not changed: before amending a
+  commit, rebasing or moving a tag, see with `git status -sb` and
+  `git ls-remote origin` that it is not on GitHub yet; if it is, make a
+  new commit.
+- Changes in the working tree that are not yours, as those of the
+  Flatpak manifests, are kept as they are.
+- Choosing a level to practice ends the scored game, and keeps its
+  score. It is not paused so that the game could be continued after: a
+  level would then be practiced, without a clock, before it is played
+  for points. Ask before changing this.
+- A change of one interface is made in the other one too, where it has
+  a counterpart there; a change of the rules, the levels or the texts
+  of both is made in the core.
+- A change of the interface is looked at, not only tested: with the
+  tests of `tests/gtk` and `tests/qt`, which play the board with the
+  keys, and with screenshots, as `tools/screenshots.sh` takes them.
+- The translations of GNOME Atomix are not used, as Translations
+  tells; a new text is translated into Turkish with it, and
+  `tools/dev.sh po` tells what is left.
+- Programs and services of the desktop that the agent did not start
+  are left alone. Something that runs in a bus of D-Bus of its own, as
+  the KWin of the screenshots, runs the applications of Flatpak with
+  `flatpak run --no-documents-portal`: its document portal would take
+  the place of the one of the desktop, and Flatpak would fail on the
+  desktop when it ends.
