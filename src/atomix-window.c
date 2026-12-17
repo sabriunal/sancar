@@ -70,6 +70,12 @@ struct _AtomixWindow
   AdwOverlaySplitView *split_view;
   GtkWidget *content_box;
   GtkWidget *sidebar;
+
+#ifdef SANCAR_DEBUG
+  /* tells the size of the window, in a debug build */
+  GtkWidget *size_title;
+  guint size_source;
+#endif
 };
 
 G_DEFINE_FINAL_TYPE (AtomixWindow, atomix_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -513,6 +519,64 @@ static void on_menu_active_changed (AtomixWindow *self)
 
 /* ===============================================================
 
+             The size of the window, in a debug build
+
+-------------------------------------------------------------- */
+
+#ifdef SANCAR_DEBUG
+
+/* In a debug build the header bar tells the size of the window, its
+ * ratio of width to height and the layout chosen for it, so that a size
+ * with a problem in the layout can be told: "desktop", or "mobile" with
+ * the molecule below the board (↓) or beside it (→). The size is also
+ * written on the standard error when it changes. */
+
+static gboolean show_size (gpointer data)
+{
+  AtomixWindow *self = data;
+  gint width = gtk_widget_get_width (GTK_WIDGET (self));
+  gint height = gtk_widget_get_height (GTK_WIDGET (self));
+  const gchar *layout;
+  gchar *text;
+
+  self->size_source = 0;
+  if (width <= 0 || height <= 0)
+    return G_SOURCE_REMOVE;
+
+  if (!adw_overlay_split_view_get_collapsed (self->split_view))
+    layout = "desktop";
+  else if (gtk_orientable_get_orientation (GTK_ORIENTABLE (self->content_box)) == GTK_ORIENTATION_VERTICAL)
+    layout = "mobile ↓";
+  else
+    layout = "mobile →";
+
+  text = g_strdup_printf ("%d × %d · %.2f · %s", width, height, (gdouble) width / height, layout);
+  if (g_strcmp0 (adw_window_title_get_subtitle (ADW_WINDOW_TITLE (self->size_title)), text) != 0)
+    {
+      adw_window_title_set_subtitle (ADW_WINDOW_TITLE (self->size_title), text);
+      g_printerr ("Sancar window: %s\n", text);
+    }
+  g_free (text);
+
+  return G_SOURCE_REMOVE;
+}
+
+/* the subtitle changes after the window has its size, as changing it
+ * while the size is given would ask for another one */
+static void atomix_window_size_allocate (GtkWidget *widget, int width, int height, int baseline)
+{
+  AtomixWindow *self = ATOMIX_WINDOW (widget);
+
+  GTK_WIDGET_CLASS (atomix_window_parent_class)->size_allocate (widget, width, height, baseline);
+
+  if (self->size_title != NULL && self->size_source == 0)
+    self->size_source = g_idle_add (show_size, self);
+}
+
+#endif /* SANCAR_DEBUG */
+
+/* ===============================================================
+
              Window
 
 -------------------------------------------------------------- */
@@ -570,6 +634,9 @@ static void atomix_window_dispose (GObject *object)
 {
   AtomixWindow *self = ATOMIX_WINDOW (object);
 
+#ifdef SANCAR_DEBUG
+  g_clear_handle_id (&self->size_source, g_source_remove);
+#endif
   g_clear_object (&self->game);
   g_clear_object (&self->play_area);
   g_clear_object (&self->settings);
@@ -597,6 +664,9 @@ static void atomix_window_class_init (AtomixWindowClass *klass)
 
   object_class->dispose = atomix_window_dispose;
   window_class->close_request = atomix_window_close_request;
+#ifdef SANCAR_DEBUG
+  widget_class->size_allocate = atomix_window_size_allocate;
+#endif
 
   gtk_widget_class_add_binding (widget_class, GDK_KEY_Escape, 0, leave_fullscreen, NULL);
 
@@ -642,6 +712,12 @@ static void atomix_window_init (AtomixWindow *self)
   GtkEventController *motion;
 
   gtk_widget_init_template (GTK_WIDGET (self));
+
+#ifdef SANCAR_DEBUG
+  /* the size of the window, under the title */
+  self->size_title = adw_window_title_new (_("Sancar"), NULL);
+  adw_header_bar_set_title_widget (ADW_HEADER_BAR (self->headerbar), self->size_title);
+#endif
 
   g_action_map_add_action_entries (G_ACTION_MAP (self), win_entries,
                                    G_N_ELEMENTS (win_entries), self);

@@ -32,6 +32,13 @@ and libgee ≥ 0.14. libgnome-games-support 3 is bundled as a subproject in
 `subprojects/`. Sancar does not use libgee itself, but the header of
 libgnome-games-support includes it, and its dependency does not carry it.
 
+A debug build, the default of Meson, tells the size of the window, its
+ratio of width to height and the layout chosen for it under the title,
+and on the standard error when it changes, to tune the breakpoints of
+the layout in `data/ui/window.ui`. The code is in `SANCAR_DEBUG` blocks
+of `src/atomix-window.c`. The Flatpak is built with
+`--buildtype=release`, without it.
+
 With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
 the tests run with the address and undefined behaviour sanitizers, as the
 second job on GitHub does (`.github/workflows/ci.yml`).

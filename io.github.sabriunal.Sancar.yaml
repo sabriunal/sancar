@@ -18,6 +18,8 @@ cleanup:
 modules:
   - name: sancar
     buildsystem: meson
+    config-opts:
+      - --buildtype=release
     run-tests: true
     sources:
       - type: dir
