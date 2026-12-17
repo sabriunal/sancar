@@ -49,10 +49,16 @@ jobs:
           flatpak install -y --noninteractive flathub \
             org.gnome.Sdk//51 org.gnome.Platform//51 org.kde.Sdk//6.11 org.kde.Platform//6.11
           command -v gpg || dnf install -y gnupg2
+          # the bus of the builds needs an ID of the machine, which the
+          # container has none of
+          [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id
       - name: Build, sign and make the site
         env:
           GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
           FLATPAK_BUILDER: flatpak-builder
+          # FUSE is not there in the container, as the action of ci.yml
+          # knows
+          BUILDER_ARGS: --disable-rofiles-fuse
         run: |
           export GNUPGHOME="$RUNNER_TEMP/gnupg"
           mkdir -m 700 -p "$GNUPGHOME"
