@@ -6,7 +6,7 @@
   <project_license>GPL-2.0-or-later</project_license>
   <name translate="no">Sancar</name>
   <summary>Slide atoms into place to build molecules</summary>
-  <description translate="no">
+  <description>
     <p>
       Sancar is a puzzle game in which you build molecules, from water to
       glycerin, out of single atoms. Atoms don’t stop wherever you want them
