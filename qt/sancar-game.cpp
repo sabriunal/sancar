@@ -557,33 +557,6 @@ QString SancarGame::idleText () const
   return QString ();
 }
 
-/* as the level list of the GTK application tells it */
-QString SancarGame::levelsDescription () const
-{
-  guint nLevels = level_manager_get_n_levels (m_lm);
-  guint nFinished = 0;
-  g_autofree gchar *count = nullptr;
-
-  for (guint i = 0; i < nLevels; i++)
-    {
-      g_autoptr (Level) level = level_manager_get_level (m_lm, i);
-
-      if (level != nullptr && atomix_game_is_level_finished (m_game, level))
-        nFinished++;
-    }
-
-  /* Translators: in the Select Level dialog; %u are numbers of levels */
-  count = g_strdup_printf (ngettext ("%u of %u level finished.", "%u of %u levels finished.", nLevels),
-                           nFinished, nLevels);
-  if (running () && !practice ())
-    return fromUtf8 (count) + QLatin1Char (' ')
-           + fromUtf8 (_("A level chosen here is played for practice and earns no points. "
-                         "The current game is saved, and can be continued later."));
-
-  return fromUtf8 (count) + QLatin1Char (' ')
-         + fromUtf8 (_("A level chosen here is played for practice and earns no points."));
-}
-
 /* the levels, with their molecule, its formula, the best time and
  * whether they were finished, for the list to choose one from */
 QVariantList SancarGame::levels () const
@@ -1150,7 +1123,6 @@ void SancarGame::continueGame ()
 
 void SancarGame::practiceLevel (int index)
 {
-  /* a scored game being played is saved, to be continued later */
   if (index >= 0)
     atomix_game_practice (m_game, index);
 }

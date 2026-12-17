@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 22:02+0300\n"
+"POT-Creation-Date: 2026-12-17 22:24+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -127,40 +127,42 @@ msgstr ""
 "2015 Nobel Kimya Ödülü'nü paylaşan Türk biyokimyacı Aziz Sancar'ın onuruna "
 "verilmiştir."
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:32
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:32 src/about.c:77
 msgid ""
-"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
-"affiliated with the GNOME project."
+"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It can be "
+"played with an interface made with Qt and Kirigami as well. It is not an "
+"official GNOME application."
 msgstr ""
-"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. GNOME "
-"projesiyle bir bağlantısı yoktur."
+"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Qt ve "
+"Kirigami ile yapılmış bir arayüzle de oynanabilir. Resmi bir GNOME "
+"uygulaması değildir."
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:40
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:41
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:41
 msgid "Building a molecule of methanol"
 msgstr "Metanol molekülü oluşturuluyor"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:44
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:45
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:45
 msgid "The game with the dark style"
 msgstr "Koyu görünümle oyun"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:48
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:49
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:49
 msgid "The game with high contrast"
 msgstr "Yüksek karşıtlıkla oyun"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:52
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:53
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:53
 msgid "The game on a phone"
 msgstr "Telefonda oyun"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:56
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:57
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:57
 msgid "The game on a phone, with the dark style"
 msgstr "Telefonda, koyu görünümle oyun"
 
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:60
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:61
 #: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:61
 msgid "The game on a phone, with high contrast"
 msgstr "Telefonda, yüksek karşıtlıkla oyun"
@@ -513,16 +515,6 @@ msgstr "Yan panelde istatistikler"
 msgid "A new icon and logo"
 msgstr "Yeni simge ve logo"
 
-#: src/about.c:77
-msgid ""
-"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It can be "
-"played with an interface made with Qt and Kirigami as well. It is not an "
-"official GNOME application."
-msgstr ""
-"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Qt ve "
-"Kirigami ile yapılmış bir arayüzle de oynanabilir. Resmi bir GNOME "
-"uygulaması değildir."
-
 #: src/about.c:78 qt/main.cpp:61
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
@@ -579,14 +571,14 @@ msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:394 qt/sancar-game.cpp:1084
+#: src/atomix-window.c:394 qt/sancar-game.cpp:1057
 #, c-format
 msgid "%s built in %s"
 msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:398 qt/sancar-game.cpp:1086
+#: src/atomix-window.c:398 qt/sancar-game.cpp:1059
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -594,17 +586,17 @@ msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:406 qt/sancar-game.cpp:1092
+#: src/atomix-window.c:406 qt/sancar-game.cpp:1065
 #, c-format
 msgid "%s, a new best time"
 msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
-#: src/atomix-window.c:422 qt/sancar-game.cpp:1105
+#: src/atomix-window.c:422 qt/sancar-game.cpp:1078
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/atomix-window.c:423 qt/sancar-game.cpp:1103
+#: src/atomix-window.c:423 qt/sancar-game.cpp:1076
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
@@ -613,7 +605,7 @@ msgstr "Skorunuz: %u."
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/atomix-window.c:441 qt/sancar-game.cpp:1132
+#: src/atomix-window.c:441 qt/sancar-game.cpp:1105
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 
@@ -630,21 +622,21 @@ msgid "Being played"
 msgstr "Oynanıyor"
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/level-dialog.c:181 qt/sancar-game.cpp:576
+#: src/level-dialog.c:181
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] "%u / %u seviye bitirildi."
 
-#: src/level-dialog.c:186 qt/sancar-game.cpp:580
+#: src/level-dialog.c:186
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
-"game is saved, and can be continued later."
+"game ends, and its score is kept."
 msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
-"oyun kaydedilir ve daha sonra sürdürülebilir."
+"oyun sona erer ve skoru saklanır."
 
-#: src/level-dialog.c:190 qt/sancar-game.cpp:584
+#: src/level-dialog.c:190 qt/qml/LevelsPage.qml:25
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
@@ -685,17 +677,7 @@ msgstr "Yeni bir en iyi skor"
 msgid "Finish the level within five minutes to earn points"
 msgstr "Puan kazanmak için seviyeyi beş dakika içinde bitirin"
 
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:32
-msgid ""
-"This is Sancar made with Qt and Kirigami, a prototype next to the "
-"application made with GTK and libadwaita. Sancar is a fork of GNOME Atomix; "
-"it is not affiliated with the GNOME project."
-msgstr ""
-"Bu, Qt ve Kirigami ile yapılmış Sancar’dır; GTK ve libadwaita ile yapılan "
-"uygulamanın yanında bir ön sürümdür. Sancar, GNOME Atomix’in bir çatalıdır; "
-"GNOME projesiyle bağlantılı değildir."
-
-#: qt/main.cpp:59
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:32 qt/main.cpp:59
 msgid ""
 "Sancar is a fork of GNOME Atomix. This is its interface made with Qt and "
 "Kirigami; it can be played with an interface made with GTK 4 and libadwaita "
@@ -722,6 +704,22 @@ msgstr "Görseller"
 #: qt/main.cpp:103 qt/main.cpp:105
 msgid "Port to GTK 4 and to Qt and Kirigami"
 msgstr "GTK 4'e ve Qt ile Kirigami'ye geçiş"
+
+#~ msgid ""
+#~ "Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is "
+#~ "not affiliated with the GNOME project."
+#~ msgstr ""
+#~ "Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. GNOME "
+#~ "projesiyle bir bağlantısı yoktur."
+
+#~ msgid ""
+#~ "This is Sancar made with Qt and Kirigami, a prototype next to the "
+#~ "application made with GTK and libadwaita. Sancar is a fork of GNOME "
+#~ "Atomix; it is not affiliated with the GNOME project."
+#~ msgstr ""
+#~ "Bu, Qt ve Kirigami ile yapılmış Sancar’dır; GTK ve libadwaita ile yapılan "
+#~ "uygulamanın yanında bir ön sürümdür. Sancar, GNOME Atomix’in bir "
+#~ "çatalıdır; GNOME projesiyle bağlantılı değildir."
 
 #~ msgid "A puzzle game about atoms and molecules"
 #~ msgstr "Atomlar ve moleküller hakkında bir yapboz oyunu"

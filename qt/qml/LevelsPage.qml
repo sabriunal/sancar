@@ -22,7 +22,7 @@ Kirigami.ScrollablePage {
     header: Controls.Label {
         padding: Kirigami.Units.largeSpacing
         wrapMode: Text.Wrap
-        text: Game.levelsDescription
+        text: i18n("A level chosen here is played for practice and earns no points.")
     }
 
     ListView {

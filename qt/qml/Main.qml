@@ -66,7 +66,7 @@ Kirigami.ApplicationWindow {
     }
 
     function showLevels() {
-        if (pageStack.layers.depth === 1 && !Game.paused && !Game.celebrating)
+        if (pageStack.layers.depth === 1 && !Game.paused)
             pageStack.layers.push(levelsPage)
     }
 
