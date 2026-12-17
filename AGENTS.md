@@ -27,10 +27,7 @@ meson compile -C _build
 meson test -C _build
 ```
 
-Meson needs GTK ≥ 4.18, libadwaita ≥ 1.8, librsvg ≥ 2.52, GLib ≥ 2.80
-and libgee ≥ 0.14. libgnome-games-support 3 is bundled as a subproject in
-`subprojects/`. Sancar does not use libgee itself, but the header of
-libgnome-games-support includes it, and its dependency does not carry it.
+Meson needs GTK ≥ 4.18, libadwaita ≥ 1.8, librsvg ≥ 2.52 and GLib ≥ 2.80.
 
 A debug build, the default of Meson, tells the size of the window, its
 ratio of width to height and the layout chosen for it under the title,
@@ -48,8 +45,8 @@ second job on GitHub does (`.github/workflows/ci.yml`).
 The code is in `src/`, in two parts:
 
 - The core of the game, a library without a user interface: the play
-  field and the rules of moving and scoring, the levels and the themes,
-  and the game itself (`game.c`), which is played on a view
+  field and the rules of moving and scoring, the levels, the themes and
+  the scores, and the game itself (`game.c`), which is played on a view
   (`game-view.h`). It is built with GLib, GObject and GIO only, not with
   GTK, cairo or librsvg, so that another user interface can use it; its
   tests are built the same way
@@ -65,8 +62,9 @@ The types keep the `Atomix` prefix of the original game (`AtomixGame`,
 | `src/main.c` | Starts the application |
 | `src/atomix-application.c` | `AtomixApplication`: levels, themes, settings, scores and the application actions and their shortcuts |
 | `src/atomix-window.c` | `AtomixWindow`: the window built from `data/ui/window.ui`, its actions and the statistics |
-| `src/level-dialog.c`, `src/about.c` | The level list (`data/ui/level-dialog.ui`) and the About dialog |
+| `src/level-dialog.c`, `src/scores-dialog.c`, `src/about.c` | The level list (`data/ui/level-dialog.ui`), the best scores and the About dialog |
 | `src/game.c`, `src/game-view.h` | `AtomixGame`: the game state, scoring, best times and the saved game, played on an `AtomixGameView` |
+| `src/scores.c` | The scores of the games, in the file `~/.local/share/sancar/scores/atomix`, which libgnome-games-support wrote for the earlier versions |
 | `src/rules.h` | The time limit of a level and the points for the seconds left |
 | `src/play-area.c` | `AtomixPlayArea`: the view of the game in the window, made of the board, the molecule and the clock |
 | `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
@@ -82,9 +80,9 @@ The UI files are in `data/ui`, the settings schema in
 ## Tests
 
 The tests are in `tests/`. They test the play field, the rules, the undo
-history, the themes, all the levels, the game on a view made for the
-tests, and the board, played with the keys on a display of its own
-(GTK's Broadway backend, through `tests/broadway-run.sh`).
+history, the themes, the scores, all the levels, the game on a view
+made for the tests, and the board, played with the keys on a display of
+its own (GTK's Broadway backend, through `tests/broadway-run.sh`).
 
 ## Levels
 

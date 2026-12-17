@@ -110,8 +110,5 @@ void atomix_about_present (GtkWidget *parent)
   adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about), _("GNOME Atomix"),
                                       "© 1999–2005 Jens Finke, Guilherme de S. Pastore",
                                       GTK_LICENSE_GPL_2_0, NULL);
-  adw_about_dialog_add_legal_section (ADW_ABOUT_DIALOG (about), "libgnome-games-support",
-                                      "© The libgnome-games-support authors",
-                                      GTK_LICENSE_LGPL_3_0, NULL);
   adw_dialog_present (about, parent);
 }

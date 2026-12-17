@@ -27,4 +27,5 @@ src/atomix-application.c
 src/atomix-window.c
 src/level-dialog.c
 src/main.c
+src/scores-dialog.c
 src/play-area.c

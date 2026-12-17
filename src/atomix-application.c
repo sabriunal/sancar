@@ -20,16 +20,12 @@
 #include "config.h"
 
 #include <glib/gi18n.h>
-#include <libgnome-games-support.h>
 
 #include "about.h"
 #include "atomix-application.h"
 #include "atomix-window.h"
+#include "scores-dialog.h"
 #include "theme-manager.h"
-
-/* how long the application waits for the scores to be written when it
- * closes, so that it does not hang if writing never ends */
-#define SCORE_WRITE_TIMEOUT 5   /* seconds */
 
 struct _AtomixApplication
 {
@@ -42,10 +38,7 @@ struct _AtomixApplication
   Theme *theme;
   GSettings *settings;
 
-  GamesScoresContext *high_scores;
-  GamesScoresCategory *current_category;
-  guint pending_scores;         /* scores being written */
-  guint score_timeout_id;
+  AtomixScores *scores;
 };
 
 G_DEFINE_FINAL_TYPE (AtomixApplication, atomix_application, ADW_TYPE_APPLICATION)
@@ -77,95 +70,29 @@ GSettings *atomix_application_get_settings (AtomixApplication *app)
 
 -------------------------------------------------------------- */
 
-/* the scores library takes the category it is given: it gets a
- * reference of its own */
-static GamesScoresCategory *get_scores_category (const gchar *category_key, void *user_data)
-{
-  AtomixApplication *app = user_data;
-
-  return g_object_ref (app->current_category);
-}
-
-/* The application keeps running, even without a window, while a score is
- * written: otherwise closing it right after a game would lose the score. */
-static void hold_for_score (AtomixApplication *app)
-{
-  app->pending_scores++;
-  g_application_hold (G_APPLICATION (app));
-}
-
-static void release_for_scores (AtomixApplication *app, guint n_scores)
-{
-  n_scores = MIN (n_scores, app->pending_scores);
-  app->pending_scores -= n_scores;
-
-  for (; n_scores > 0; n_scores--)
-    g_application_release (G_APPLICATION (app));
-
-  if (app->pending_scores == 0 && app->score_timeout_id != 0)
-    {
-      g_source_remove (app->score_timeout_id);
-      app->score_timeout_id = 0;
-    }
-}
-
-static gboolean on_score_write_timeout (gpointer data)
-{
-  AtomixApplication *app = data;
-
-  app->score_timeout_id = 0;
-
-  g_warning ("Writing the scores did not finish in %d seconds; quitting without them",
-             SCORE_WRITE_TIMEOUT);
-  release_for_scores (app, app->pending_scores);
-
-  return G_SOURCE_REMOVE;
-}
-
-/* called when the window closes: from now on, the scores have a limited
- * time to be written */
-static void wait_for_scores (AtomixApplication *app)
-{
-  if (app->pending_scores > 0 && app->score_timeout_id == 0)
-    app->score_timeout_id = g_timeout_add_seconds (SCORE_WRITE_TIMEOUT,
-                                                   on_score_write_timeout, app);
-}
-
-static void add_score_cb (GObject *source_object, GAsyncResult *res, gpointer user_data)
-{
-  AtomixApplication *app = user_data;
-  GamesScoresContext *context = GAMES_SCORES_CONTEXT (source_object);
-  GError *error = NULL;
-
-  games_scores_context_add_score_finish (context, res, &error);
-  if (error != NULL)
-    {
-      g_warning ("Failed to add score: %s", error->message);
-      g_error_free (error);
-    }
-
-  release_for_scores (app, 1);
-  g_object_unref (app);
-}
-
+/* Adds the score of a game that ended, and shows it with the best ones
+ * if it is one of them, so that the player can give it a name. */
 void atomix_application_add_score (AtomixApplication *app, guint score)
 {
+  g_autoptr (GError) error = NULL;
+  AtomixScore *added;
+
   g_return_if_fail (ATOMIX_IS_APPLICATION (app));
 
-  if (app->high_scores == NULL)
-    return;
+  added = atomix_scores_add (app->scores, score, &error);
+  if (error != NULL)
+    g_warning ("Couldn’t write the score: %s", error->message);
 
-  hold_for_score (app);
-  games_scores_context_add_score (app->high_scores, score, app->current_category,
-                                  NULL, add_score_cb, g_object_ref (app));
+  if (app->mainwin != NULL && atomix_scores_is_best (app->scores, added, ATOMIX_SCORES_SHOWN))
+    adw_dialog_present (atomix_scores_dialog_new (app->scores, added), app->mainwin);
 }
 
 void atomix_application_show_scores (AtomixApplication *app)
 {
   g_return_if_fail (ATOMIX_IS_APPLICATION (app));
 
-  if (app->high_scores != NULL)
-    games_scores_context_present_dialog (app->high_scores);
+  if (app->mainwin != NULL)
+    adw_dialog_present (atomix_scores_dialog_new (app->scores, NULL), app->mainwin);
 }
 
 /* ===============================================================
@@ -271,7 +198,6 @@ static gboolean on_close_request (GtkWindow *window, AtomixApplication *app)
 {
   /* make sure the saved game is written before the application exits */
   g_settings_sync ();
-  wait_for_scores (app);
   app->mainwin = NULL;
 
   return FALSE;
@@ -284,6 +210,7 @@ static void atomix_application_startup (GApplication *application)
   AdwStyleManager *style_manager;
   g_autoptr (GAction) style_action = NULL;
   g_autoptr (GAction) contrast_action = NULL;
+  g_autofree gchar *scores_path = NULL;
   const char *new_game_accels[] = { "<Control>n", NULL };
   const char *pause_game_accels[] = { "<Control>p", NULL };
   const char *select_level_accels[] = { "<Control>l", NULL };
@@ -299,6 +226,9 @@ static void atomix_application_startup (GApplication *application)
 
   app->settings = g_settings_new (APP_ID);
   apply_style (app);
+
+  scores_path = atomix_scores_get_user_path ();
+  app->scores = atomix_scores_new (scores_path);
 
   app->tm = theme_manager_new ();
   theme_manager_init_themes (app->tm);
@@ -349,16 +279,6 @@ static void atomix_application_activate (GApplication *application)
       app->mainwin = GTK_WIDGET (atomix_window_new (app));
       g_signal_connect_after (app->mainwin, "close-request",
                               G_CALLBACK (on_close_request), app);
-
-      g_clear_object (&app->high_scores);
-      g_clear_object (&app->current_category);
-      app->current_category = games_scores_category_new ("atomix", "");
-      /* Translators: shown with the score of a new best score */
-      app->high_scores = games_scores_context_new ("sancar", _("Best scores"),
-                                                   GTK_WINDOW (app->mainwin),
-                                                   get_scores_category, app,
-                                                   GAMES_SCORES_STYLE_POINTS_GREATER_IS_BETTER,
-                                                   APP_ID);
     }
 
   gtk_window_present (GTK_WINDOW (app->mainwin));
@@ -368,9 +288,7 @@ static void atomix_application_shutdown (GApplication *application)
 {
   AtomixApplication *app = ATOMIX_APPLICATION (application);
 
-  g_clear_handle_id (&app->score_timeout_id, g_source_remove);
-  g_clear_object (&app->high_scores);
-  g_clear_object (&app->current_category);
+  g_clear_object (&app->scores);
   g_clear_object (&app->lm);
   g_clear_object (&app->theme);
   g_clear_object (&app->tm);

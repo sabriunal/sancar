@@ -23,6 +23,8 @@ ui_sources = [
     'scale-bin.h',
     'scaled-paintable.c',
     'scaled-paintable.h',
+    'scores-dialog.c',
+    'scores-dialog.h',
     'theme-gtk.c',
     'theme-gtk.h',
     'tile-picture.c',
@@ -60,6 +62,8 @@ library_sources = [
     'level-manager.h',
     'playfield.c',
     'playfield.h',
+    'scores.c',
+    'scores.h',
     'rules.h',
     'game.c',
     'game.h',
@@ -75,9 +79,7 @@ app_dependencies = [
     gtk_dep,
     adw_dep,
     glib_dep,
-    gee_dep,
     rsvg_dep,
-    libgnome_games_support_dep,
     libm_dep,
 ]
 
