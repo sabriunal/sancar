@@ -13,6 +13,13 @@ jobs:
       # the image follows the runtime-version of the manifest
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
+      # The runtimes come in a layer of the image. Updating one renames its
+      # directory, which Docker's overlay refuses on some hosts ("Invalid
+      # cross-device link"), and flatpak-builder then crashes. A volume is
+      # not an overlay: Docker copies the runtimes into it when the
+      # container starts.
+      volumes:
+        - /var/lib/flatpak
     steps:
       - uses: actions/checkout@v7
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
@@ -30,6 +37,8 @@ jobs:
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
+      volumes:
+        - /var/lib/flatpak
     steps:
       - uses: actions/checkout@v7
       - name: Install the SDK
@@ -39,6 +48,8 @@ jobs:
       - name: Build and test
         run: |
           # --devel lets the leak sanitizer trace the tests; the tests use
-          # local files only, without the GVfs daemon
+          # local files only, without the GVfs daemon. The checkout belongs
+          # to the user of the runner, not to root, who has none of its
+          # rights in the sandbox: the build directory is in /tmp.
           flatpak run --devel --env=GIO_USE_VFS=local --filesystem="$PWD" --command=sh org.gnome.Sdk//51 -c \
-            "meson setup _build -Db_sanitize=address,undefined -Db_lundef=false && meson test -C _build --print-errorlogs"
+            "meson setup /tmp/_build -Db_sanitize=address,undefined -Db_lundef=false && meson test -C /tmp/_build --print-errorlogs"
