@@ -486,20 +486,22 @@ void atomix_game_resume (AtomixGame *self)
 
 /* Starts a practice game at the given position of the level sequence.
  * A practice game earns no points, so that choosing levels cannot be used
- * to collect a high score. A scored game being played ends first, as with
- * End Game, and its score is kept. */
+ * to collect a high score. A scored game being played does not end: it is
+ * saved, as when the application closes, and can be continued once the
+ * practice ends. A level is not chosen while the game is paused, nor while
+ * a built molecule is celebrated, as its moves would be saved built. */
 void atomix_game_practice (AtomixGame *self, guint index)
 {
   g_return_if_fail (ATOMIX_IS_GAME (self));
 
-  if (self->state == GAME_STATE_PAUSED)
+  if (self->state == GAME_STATE_PAUSED || self->celebrating)
     return;
 
   if (self->state != GAME_STATE_NOT_RUNNING)
     {
-      level_cleanup_view (self);
       if (!self->practice)
-        set_game_not_running_state (self);
+        save_progress (self);
+      level_cleanup_view (self);
     }
 
   if (!load_level_at (self, index))

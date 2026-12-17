@@ -184,7 +184,7 @@ AdwDialog *atomix_level_dialog_new (AtomixGame *game, LevelManager *lm)
       !atomix_game_is_practice (game))
     description = g_strconcat (count, " ",
                                _("A level chosen here is played for practice and earns no points. "
-                                 "The current game ends, and its score is kept."), NULL);
+                                 "The current game is saved, and can be continued later."), NULL);
   else
     description = g_strconcat (count, " ",
                                _("A level chosen here is played for practice and earns no points."), NULL);

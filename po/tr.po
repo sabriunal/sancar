@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 21:28+0300\n"
+"POT-Creation-Date: 2026-12-17 21:41+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -426,7 +426,7 @@ msgstr "Ana Menü"
 msgid "Statistics"
 msgstr "İstatistikler"
 
-#: data/ui/window.ui:185 qt/qml/GamePage.qml:290
+#: data/ui/window.ui:185 qt/qml/GamePage.qml:313
 msgid "Paused"
 msgstr "Duraklatıldı"
 
@@ -465,7 +465,7 @@ msgstr "Skor:"
 msgid "Time:"
 msgstr "Zaman:"
 
-#: data/ui/window.ui:352 qt/qml/GamePage.qml:292 qt/qml/StartCard.qml:67
+#: data/ui/window.ui:352 qt/qml/GamePage.qml:315 qt/qml/StartCard.qml:67
 msgid "Continue"
 msgstr "Devam Et"
 
@@ -579,14 +579,14 @@ msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:394 qt/sancar-game.cpp:1057
+#: src/atomix-window.c:394 qt/sancar-game.cpp:1084
 #, c-format
 msgid "%s built in %s"
 msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:398 qt/sancar-game.cpp:1059
+#: src/atomix-window.c:398 qt/sancar-game.cpp:1086
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -594,17 +594,17 @@ msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:406 qt/sancar-game.cpp:1065
+#: src/atomix-window.c:406 qt/sancar-game.cpp:1092
 #, c-format
 msgid "%s, a new best time"
 msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
-#: src/atomix-window.c:422 qt/sancar-game.cpp:1078
+#: src/atomix-window.c:422 qt/sancar-game.cpp:1105
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/atomix-window.c:423 qt/sancar-game.cpp:1076
+#: src/atomix-window.c:423 qt/sancar-game.cpp:1103
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
@@ -613,7 +613,7 @@ msgstr "Skorunuz: %u."
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/atomix-window.c:441 qt/sancar-game.cpp:1105
+#: src/atomix-window.c:441 qt/sancar-game.cpp:1132
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 
@@ -630,21 +630,21 @@ msgid "Being played"
 msgstr "Oynanıyor"
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/level-dialog.c:181
+#: src/level-dialog.c:181 qt/sancar-game.cpp:576
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] "%u / %u seviye bitirildi."
 
-#: src/level-dialog.c:186
+#: src/level-dialog.c:186 qt/sancar-game.cpp:580
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
-"game ends, and its score is kept."
+"game is saved, and can be continued later."
 msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
-"oyun sona erer ve skoru saklanır."
+"oyun kaydedilir ve daha sonra sürdürülebilir."
 
-#: src/level-dialog.c:190 qt/qml/LevelsPage.qml:25
+#: src/level-dialog.c:190 qt/sancar-game.cpp:584
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 

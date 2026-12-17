@@ -81,7 +81,7 @@ Kirigami.Page {
             icon.name: "view-list-details"
             shortcut: "Ctrl+L"
             displayHint: Kirigami.DisplayHint.AlwaysHide
-            enabled: !Game.paused
+            enabled: !Game.paused && !Game.celebrating
             onTriggered: applicationWindow().showLevels()
         },
         Kirigami.Action {

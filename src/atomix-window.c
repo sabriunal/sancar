@@ -231,7 +231,7 @@ static void update_actions (AtomixWindow *self)
 
   enable_action (self, "GameNew", !running);
   enable_action (self, "GameEnd", running);
-  enable_action (self, "LevelSelect", state != GAME_STATE_PAUSED);
+  enable_action (self, "LevelSelect", state != GAME_STATE_PAUSED && !celebrating);
   enable_action (self, "LevelReset", state == GAME_STATE_RUNNING && !celebrating);
   enable_action (self, "GameUndo", atomix_game_can_undo (self->game));
   enable_action (self, "GameRedo", atomix_game_can_redo (self->game));

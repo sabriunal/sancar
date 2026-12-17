@@ -437,19 +437,52 @@ static void test_practice_last_level (Fixture *f, gconstpointer data)
 }
 
 /* practicing ends the scored game being played, and keeps its score */
-static void test_practice_ends_game (Fixture *f, gconstpointer data)
+/* a scored game being played is saved when a level is chosen, and
+ * continues once the practice ends */
+static void test_practice_saves_game (Fixture *f, gconstpointer data)
 {
+  g_autoptr (GVariant) moves = g_variant_ref_sink (g_variant_new_parsed ("[(uint32 2, uint32 3, uint32 2, uint32 8)]"));
   guint score;
 
   atomix_game_start (f->game);
   view_build_molecule (f->view, 0);
+  view_move (f->view);
+  f->view->moves = g_variant_ref (moves);
+  f->view->elapsed = 45;
   atomix_game_practice (f->game, 2);
 
-  g_assert_cmpint (f->ended_score, ==, 300);
-  g_assert_true (atomix_game_get_last_score (f->game, &score));
-  g_assert_cmpuint (score, ==, 300);
+  /* the game did not end: its score is not counted yet */
+  g_assert_cmpint (f->ended_score, ==, -1);
+  g_assert_false (atomix_game_get_last_score (f->game, &score));
   g_assert_true (atomix_game_is_practice (f->game));
-  g_assert_cmpint (atomix_game_get_saved_level (f->game), ==, -1);
+  g_assert_cmpint (atomix_game_get_level_number (f->game), ==, 3);
+  g_assert_cmpint (atomix_game_get_saved_level (f->game), ==, 1);
+  g_assert_cmpuint (atomix_game_get_saved_score (f->game), ==, 300);
+  g_assert_cmpint (g_settings_get_int (f->settings, "saved-time"), ==, 45);
+
+  /* the practice ends, and the game is kept */
+  atomix_game_end (f->game);
+  g_assert_cmpint (f->ended_score, ==, -1);
+  g_assert_cmpint (atomix_game_get_saved_level (f->game), ==, 1);
+
+  atomix_game_resume (f->game);
+  g_assert_false (atomix_game_is_practice (f->game));
+  g_assert_cmpint (atomix_game_get_level_number (f->game), ==, 2);
+  g_assert_cmpuint (atomix_game_get_score (f->game), ==, 300);
+  g_assert_true (g_variant_equal (f->view->restored, moves));
+  g_assert_cmpint (atomix_game_get_state (f->game), ==, GAME_STATE_RUNNING);
+}
+
+/* a level is not chosen while a built molecule is celebrated */
+static void test_practice_not_while_celebrating (Fixture *f, gconstpointer data)
+{
+  atomix_game_start (f->game);
+  g_signal_emit_by_name (f->view, "molecule-built");
+  g_assert_true (atomix_game_is_celebrating (f->game));
+
+  atomix_game_practice (f->game, 3);
+  g_assert_false (atomix_game_is_practice (f->game));
+  g_assert_cmpint (atomix_game_get_level_number (f->game), ==, 1);
 }
 
 static void test_all_levels (Fixture *f, gconstpointer data)
@@ -617,7 +650,8 @@ int main (int argc, char *argv[])
   ADD ("/game/best-time", test_best_time);
   ADD ("/game/practice", test_practice);
   ADD ("/game/practice-last-level", test_practice_last_level);
-  ADD ("/game/practice-ends-game", test_practice_ends_game);
+  ADD ("/game/practice-saves-game", test_practice_saves_game);
+  ADD ("/game/practice-not-while-celebrating", test_practice_not_while_celebrating);
   ADD ("/game/all-levels", test_all_levels);
   ADD ("/game/pause", test_pause);
   ADD ("/game/celebrating", test_celebrating);

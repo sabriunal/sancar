@@ -91,6 +91,9 @@ class SancarGame : public QObject
   /* what is told while no game is played */
   Q_PROPERTY (QString idleText READ idleText NOTIFY changed)
   Q_PROPERTY (QVariantList levels READ levels NOTIFY changed)
+  /* what the list of levels tells: how many are finished, and what
+   * choosing one does */
+  Q_PROPERTY (QString levelsDescription READ levelsDescription NOTIFY changed)
 
   Q_PROPERTY (int elapsed READ elapsed NOTIFY elapsedChanged)
   Q_PROPERTY (int timeLimit READ timeLimit NOTIFY levelChanged)
@@ -155,6 +158,7 @@ public:
   QVariantMap savedGame () const;
   QString idleText () const;
   QVariantList levels () const;
+  QString levelsDescription () const;
 
   int elapsed () const;
   int timeLimit () const { return m_timeLimit; }
