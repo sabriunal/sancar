@@ -43,8 +43,13 @@ static void on_row_activated (AdwActionRow *row, AtomixLevelDialog *self)
 {
   guint index = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (row), "level-index"));
 
+  /* without the animation, for example when the system reduces them,
+   * the dialog is finalized as soon as it is closed: it is kept until
+   * the chosen level is told */
+  g_object_ref (self);
   adw_dialog_close (ADW_DIALOG (self));
   g_signal_emit (self, signals[LEVEL_CHOSEN], 0, index);
+  g_object_unref (self);
 }
 
 static void add_row_icon (GtkWidget *row, const gchar *icon_name, const gchar *label,

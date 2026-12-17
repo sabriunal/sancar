@@ -17,6 +17,8 @@ Playing
   how it is played and what it offers
 
 Under the hood
+- Choosing a level no longer uses the level list after it is freed, which
+  could happen when the system reduces animations
 - The Flatpak is built for release; a debug build tells the size of the
   window and the layout chosen for it, to tune the layout
 - The notes for developers moved from the README to AGENTS.md
