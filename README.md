@@ -5,9 +5,7 @@ maintained by Sabri Ünal.
 
 ![Sancar with the light style](Screenshots/desktop-light.png)
 
-![Sancar with the dark style](Screenshots/desktop-dark.png)
-
-![Sancar on a phone](Screenshots/mobile-light.png)
+![Sancar made with Qt, with the light style](Screenshots/qt/desktop-light.png)
 
 ---
 
