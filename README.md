@@ -30,6 +30,20 @@ scientist who spent his life on them.
 Sancar is not affiliated with the GNOME project and is maintained
 separately from the upstream repository.
 
+## Installing
+
+Each release is published in a Flatpak repository of its own, from which
+either application is installed, with its runtime from Flathub:
+
+```
+flatpak install --user https://sabriunal.github.io/sancar/io.github.sabriunal.Sancar.flatpakref
+flatpak install --user https://sabriunal.github.io/sancar/io.github.sabriunal.Sancar-qt.flatpakref
+```
+
+The first is the GTK application, the second the Qt one; both are
+updated with `flatpak update`. Their bundles are among the files of each
+release on GitHub.
+
 ## Building
 
 The GTK application:

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sancar – Flatpak</title>
+<style>
+  body { font-family: sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+  code, pre { background: #8881; border-radius: 4px; }
+  pre { padding: 0.5em 0.8em; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Sancar</h1>
+<p>A puzzle game in which molecules are built out of single atoms. It is
+installed with Flatpak, from this repository; its runtime comes from
+<a href="https://flathub.org">Flathub</a>.</p>
+
+<h2>The GTK application</h2>
+<p>Made with GTK and libadwaita, for the GNOME desktop:
+<a href="io.github.sabriunal.Sancar.flatpakref">io.github.sabriunal.Sancar.flatpakref</a></p>
+<pre>flatpak install --user @URL@/io.github.sabriunal.Sancar.flatpakref</pre>
+
+<h2>The Qt application</h2>
+<p>Made with Qt and Kirigami, for the KDE desktop:
+<a href="io.github.sabriunal.Sancar-qt.flatpakref">io.github.sabriunal.Sancar-qt.flatpakref</a></p>
+<pre>flatpak install --user @URL@/io.github.sabriunal.Sancar-qt.flatpakref</pre>
+
+<h2>The repository</h2>
+<p>Either is updated with <code>flatpak update</code>. The repository can
+also be added alone, with
+<a href="sancar.flatpakrepo">sancar.flatpakrepo</a>:</p>
+<pre>flatpak remote-add --user --if-not-exists sancar @URL@/sancar.flatpakrepo</pre>
+
+<p><a href="https://github.com/sabriunal/sancar">The sources and the releases on GitHub</a></p>
+</body>
+</html>

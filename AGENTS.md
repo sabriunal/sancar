@@ -310,6 +310,17 @@ its main changes and a link to `NEWS`, all with the same date, as
 commit is tagged with the version alone, as `1.2.1`, with a tag that
 has a short message.
 
+Once the release is published on GitHub, from its tag, the workflow
+`.github/workflows/release.yml` builds the Flatpaks of both
+applications with their tests, and publishes on GitHub Pages a Flatpak
+repository signed with the key of GPG in the secret
+`FLATPAK_GPG_PRIVATE_KEY`, with a `.flatpakref` for each application
+and a page that tells how to install them; it adds their bundles and
+`.flatpakref` files to the release. `tools/flatpak-release.sh` does the
+work, from the templates in `data/flatpak/`, and can be run here with a
+key of one's own and a `file://` URL, to try the repository it makes.
+The repository is made anew for each release.
+
 ## Working with coding agents
 
 What the people who develop Sancar have settled, for the agents that

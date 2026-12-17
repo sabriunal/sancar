@@ -27,4 +27,6 @@ modules:
           - _build-qt
           - _build-release
           - _build-sanitize
+          # the site of tools/flatpak-release.sh
+          - _site
           - .flatpak-builder

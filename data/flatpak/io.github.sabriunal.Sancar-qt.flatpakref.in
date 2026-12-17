@@ -1,0 +1,12 @@
+[Flatpak Ref]
+Name=io.github.sabriunal.Sancar-qt
+Branch=@BRANCH@
+Title=Sancar (Qt)
+Comment=Sancar, made with Qt and Kirigami
+Url=@URL@/repo/
+SuggestRemoteName=sancar
+Homepage=https://github.com/sabriunal/sancar
+Icon=https://raw.githubusercontent.com/sabriunal/sancar/master/data/icons/io.github.sabriunal.Sancar.svg
+IsRuntime=false
+RuntimeRepo=@FLATHUB@
+GPGKey=@GPGKEY@
