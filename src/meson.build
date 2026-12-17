@@ -31,15 +31,6 @@ ui_sources = [
     'tile-picture.h',
 ]
 
-# the resources register themselves when the program starts, so they are
-# built into each program rather than into a library, where the linker
-# would leave them out
-app_resources = [
-    resources,
-    theme_resources,
-    level_resources,
-]
-
 app_c_flags = [
   '-DGNOMELOCALEDIR="@0@"'.format(localedir),
   '-DGETTEXT_PACKAGE="@0@"'.format(meson.project_name()),
@@ -75,14 +66,6 @@ library_sources = [
     'undo.h',
 ]
 
-app_dependencies = [
-    gtk_dep,
-    adw_dep,
-    glib_dep,
-    rsvg_dep,
-    libm_dep,
-]
-
 # the core of the game needs no user interface: it is built without GTK,
 # so that it can be used by another one
 core_dependencies = [
@@ -98,6 +81,28 @@ atomix_lib = static_library('atomix', library_sources,
     include_directories: config_h_inc,
     c_args: app_c_flags,
 )
+
+# the GTK application
+if not build_gtk
+  subdir_done()
+endif
+
+# the resources register themselves when the program starts, so they are
+# built into each program rather than into a library, where the linker
+# would leave them out
+app_resources = [
+    resources,
+    theme_resources,
+    level_resources,
+]
+
+app_dependencies = [
+    gtk_dep,
+    adw_dep,
+    glib_dep,
+    rsvg_dep,
+    libm_dep,
+]
 
 atomix_ui_lib = static_library('atomix-ui', ui_sources,
     install: false,

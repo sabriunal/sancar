@@ -48,7 +48,7 @@ endforeach
 # the board and the scores dialog need a display: their tests run on one
 # of their own, without a screen, when the Broadway backend of GTK is there
 broadwayd = find_program('gtk4-broadwayd', required: false)
-if broadwayd.found()
+if build_gtk and broadwayd.found()
   foreach name : ['board', 'scores-dialog']
     gtk_test = executable('test-' + name, ['test-' + name + '.c'] + app_resources,
       dependencies: app_dependencies,

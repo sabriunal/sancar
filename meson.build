@@ -19,10 +19,19 @@ itsdir = meson.project_source_root() / 'data'
 
 # Dependencies
 
-gtk_dep = dependency('gtk4', version: '>= 4.18')
-adw_dep = dependency('libadwaita-1', version: '>= 1.8')
-rsvg_dep = dependency('librsvg-2.0', version: '>= 2.52')
+# The core of the game needs GLib only. Over it, the application is built
+# with GTK and libadwaita, with Qt and Kirigami, or with both.
 glib_dep = dependency('glib-2.0', version: '>= 2.80')
+
+gtk_dep = dependency('gtk4', version: '>= 4.18', required: get_option('gtk'))
+adw_dep = dependency('libadwaita-1', version: '>= 1.8', required: get_option('gtk'))
+rsvg_dep = dependency('librsvg-2.0', version: '>= 2.52', required: get_option('gtk'))
+build_gtk = gtk_dep.found() and adw_dep.found() and rsvg_dep.found()
+build_qt = get_option('qt').allowed()
+
+if not build_gtk and not build_qt
+  error('Nothing to build: enable the gtk or the qt option')
+endif
 cc = meson.get_compiler('c')
 libm_dep = cc.find_library('m', required: false)
 
@@ -41,11 +50,12 @@ config_h_inc = include_directories('.')
 # Subdirs
 subdir('data')
 subdir('src')
+subdir('qt')
 subdir('tests')
 subdir('po')
 
 gnome.post_install(
   glib_compile_schemas: true,
-  gtk_update_icon_cache: true,
-  update_desktop_database: true,
+  gtk_update_icon_cache: build_gtk,
+  update_desktop_database: build_gtk,
 )

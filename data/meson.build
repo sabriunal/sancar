@@ -1,11 +1,3 @@
-# Icons
-install_data('icons' / app_id + '.svg',
-  install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
-)
-install_data('icons' / app_id + '-symbolic.svg',
-  install_dir: datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps',
-)
-
 # Themes, built into the application; the list of their files is
 # written by tools/generate-theme.py
 theme_resources = gnome.compile_resources('atomix-theme-resources',
@@ -26,6 +18,22 @@ if glib_compile_schemas.found()
     args: ['--strict', '--dry-run', meson.current_source_dir()],
   )
 endif
+
+subdir('level')
+
+# the rest is the GTK application's: its resources, its icons, how it is
+# started, and how it is shown in the list of applications
+if not build_gtk
+  subdir_done()
+endif
+
+# Icons
+install_data('icons' / app_id + '.svg',
+  install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',
+)
+install_data('icons' / app_id + '-symbolic.svg',
+  install_dir: datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps',
+)
 
 # Resources
 resources = gnome.compile_resources('atomix-resources',
@@ -79,4 +87,3 @@ if appstreamcli.found()
   )
 endif
 
-subdir('level')

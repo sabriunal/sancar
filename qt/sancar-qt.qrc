@@ -1,0 +1,12 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/qml">
+    <file alias="Main.qml">qml/Main.qml</file>
+    <file alias="GamePage.qml">qml/GamePage.qml</file>
+    <file alias="StartCard.qml">qml/StartCard.qml</file>
+    <file alias="SidePanel.qml">qml/SidePanel.qml</file>
+    <file alias="GoalView.qml">qml/GoalView.qml</file>
+    <file alias="Board.qml">qml/Board.qml</file>
+    <file alias="LevelsPage.qml">qml/LevelsPage.qml</file>
+  </qresource>
+</RCC>

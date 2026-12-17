@@ -40,6 +40,27 @@ With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
 the tests run with the address and undefined behaviour sanitizers, as the
 second job on GitHub does (`.github/workflows/ci.yml`).
 
+### The Qt prototype
+
+A second application, `sancar-qt`, plays the same game with Qt Quick and
+Kirigami. It is a prototype: the board, the molecule, the clock, the
+level list, undo and pause, but not yet the statistics, the scores
+dialog, the dark and high contrast themes chosen by hand, or a desktop
+file. The Meson options `gtk` and `qt` choose the applications to build;
+the GTK one is built by default, the Qt one only on request. In the KDE
+SDK, which has no GTK:
+
+```
+flatpak run --devel --filesystem="$PWD" --command=sh org.kde.Sdk//6.11
+meson setup _build-qt -Dgtk=disabled -Dqt=enabled
+meson compile -C _build-qt
+meson test -C _build-qt
+```
+
+It needs Qt ≥ 6.8 (Core, Gui, Qml, Quick, QuickControls2 and Svg) and
+KI18n from KDE Frameworks ≥ 6.8, which has its QML context. Without GTK the tests of the core are
+built, those of the GTK board and dialogs are not.
+
 ## Source layout
 
 The code is in `src/`, in two parts:
@@ -53,6 +74,12 @@ The code is in `src/`, in two parts:
 - The GTK application: its window and dialogs, the board, the molecule
   and the clock that make the view (`play-area.c`, `board-*.c`), and the
   drawing of the themes (`theme-gtk.c`)
+
+The Qt prototype is in `qt/`: `SancarGame` (`sancar-game.cpp`) holds the
+game and is the view of it, through `SancarViewBridge`
+(`view-bridge.c`), a GObject that passes the calls of the game to C++.
+`tile-image-provider.cpp` draws the images of a theme with QtSvg, and
+`qt/qml` has the pages, the board and the molecule in QML.
 
 The types keep the `Atomix` prefix of the original game (`AtomixGame`,
 `AtomixWindow`, `AtomixBoard`, ...), and so do many of the file names.
