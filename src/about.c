@@ -60,6 +60,7 @@ void atomix_about_present (GtkWidget *parent)
     {
       N_("Made with the Claude Opus 5.5 model"),
       N_("Port to GTK 4 and libadwaita"),
+      N_("A second interface made with Qt and Kirigami"),
       N_("A layout for phones, with atoms pushed by a swipe"),
       N_("Light, dark and high contrast styles"),
       N_("Sharp SVG tiles, and a board that grows with the window"),
@@ -73,7 +74,7 @@ void atomix_about_present (GtkWidget *parent)
   AdwDialog *about = adw_about_dialog_new ();
   g_autofree gchar *comments = g_strdup_printf ("%s\n\n%s\n\n%s",
                                                 _("Slide atoms into place to build molecules"),
-                                                _("Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not an official GNOME application."),
+                                                _("Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It can be played with an interface made with Qt and Kirigami as well. It is not an official GNOME application."),
                                                 _("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair."));
   const char *translated[G_N_ELEMENTS (improvements)];
   guint i;
@@ -102,6 +103,8 @@ void atomix_about_present (GtkWidget *parent)
   adw_about_dialog_add_credit_section (ADW_ABOUT_DIALOG (about), _("GNOME Atomix by"),
                                        atomix_authors);
   adw_about_dialog_add_credit_section (ADW_ABOUT_DIALOG (about), _("Ported to GTK 4 by"),
+                                       porters);
+  adw_about_dialog_add_credit_section (ADW_ABOUT_DIALOG (about), _("Ported to Qt and Kirigami by"),
                                        porters);
   adw_about_dialog_add_acknowledgement_section (ADW_ABOUT_DIALOG (about),
                                                 _("Improvements with Claude Code"),

@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 21:07+0300\n"
+"POT-Creation-Date: 2026-12-17 21:14+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -27,8 +27,8 @@ msgstr ""
 # editor/interface.c:225
 #. the size of the window, under the title
 #: data/io.github.sabriunal.Sancar.desktop.in:2 data/ui/window.ui:90
-#: src/about.c:84 src/atomix-window.c:718 src/main.c:34
-#: qt/io.github.sabriunal.Sancar-qt.desktop.in:2 qt/main.cpp:43
+#: src/about.c:85 src/atomix-window.c:718 src/main.c:34
+#: qt/io.github.sabriunal.Sancar-qt.desktop.in:2 qt/main.cpp:74
 #: qt/qml/GamePage.qml:16 qt/qml/Main.qml:15
 msgid "Sancar"
 msgstr "Sancar"
@@ -40,9 +40,9 @@ msgid "Molecule Puzzle"
 msgstr "Molekül Bulmacası"
 
 #: data/io.github.sabriunal.Sancar.desktop.in:4
-#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8 src/about.c:75
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:8 src/about.c:76
 #: qt/io.github.sabriunal.Sancar-qt.desktop.in:4
-#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:8 qt/main.cpp:44
+#: qt/io.github.sabriunal.Sancar-qt.metainfo.xml.in:8 qt/main.cpp:75
 msgid "Slide atoms into place to build molecules"
 msgstr "Molekül oluşturmak için atomları yerlerine kaydırın"
 
@@ -471,51 +471,57 @@ msgstr "Devam Et"
 msgid "Formula:"
 msgstr "Formül:"
 
-#: src/about.c:61 qt/main.cpp:73
+#: src/about.c:61 qt/main.cpp:43
 msgid "Made with the Claude Opus 5.5 model"
 msgstr "Claude Opus 5.5 modeliyle yapıldı"
 
-#: src/about.c:62
+#: src/about.c:62 qt/main.cpp:44
 msgid "Port to GTK 4 and libadwaita"
 msgstr "GTK 4 ve libadwaita'ya geçiş"
 
-#: src/about.c:63
+#: src/about.c:63 qt/main.cpp:45
+msgid "A second interface made with Qt and Kirigami"
+msgstr "Qt ve Kirigami ile yapılmış ikinci bir arayüz"
+
+#: src/about.c:64 qt/main.cpp:46
 msgid "A layout for phones, with atoms pushed by a swipe"
 msgstr "Telefonlar için, atomların kaydırarak itildiği bir yerleşim"
 
-#: src/about.c:64
+#: src/about.c:65 qt/main.cpp:47
 msgid "Light, dark and high contrast styles"
 msgstr "Açık, koyu ve yüksek karşıtlık görünümleri"
 
-#: src/about.c:65
+#: src/about.c:66 qt/main.cpp:48
 msgid "Sharp SVG tiles, and a board that grows with the window"
 msgstr "Keskin SVG karolar ve pencereyle büyüyen bir oyun alanı"
 
-#: src/about.c:66
+#: src/about.c:67 qt/main.cpp:49
 msgid "Practice of any level"
 msgstr "İstenen seviyede alıştırma"
 
-#: src/about.c:67
+#: src/about.c:68 qt/main.cpp:50
 msgid "Saved games that can be continued"
 msgstr "Kaldığı yerden sürdürülebilen kayıtlı oyunlar"
 
-#: src/about.c:68
+#: src/about.c:69 qt/main.cpp:51
 msgid "Statistics in a side panel"
 msgstr "Yan panelde istatistikler"
 
-#: src/about.c:69
+#: src/about.c:70 qt/main.cpp:52
 msgid "A new icon and logo"
 msgstr "Yeni simge ve logo"
 
-#: src/about.c:76 qt/main.cpp:48
+#: src/about.c:77
 msgid ""
-"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not "
-"an official GNOME application."
+"Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It can be "
+"played with an interface made with Qt and Kirigami as well. It is not an "
+"official GNOME application."
 msgstr ""
-"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Resmi "
-"bir GNOME uygulaması değildir."
+"Sancar, GTK 4 ve libadwaita'ya taşınmış bir GNOME Atomix çatalıdır. Qt ve "
+"Kirigami ile yapılmış bir arayüzle de oynanabilir. Resmi bir GNOME "
+"uygulaması değildir."
 
-#: src/about.c:77 qt/main.cpp:50
+#: src/about.c:78 qt/main.cpp:61
 msgid ""
 "Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry "
 "for his studies of DNA repair."
@@ -523,26 +529,30 @@ msgstr ""
 "DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya Ödülü'nü paylaşan Aziz "
 "Sancar'ın onuruna adlandırılmıştır."
 
-#: src/about.c:97 qt/main.cpp:53
+#: src/about.c:98 qt/main.cpp:82
 msgid "translator-credits"
 msgstr ""
 "Muhammet Kara <muhammetk@gmail.com>\n"
 "Kaan Özdinçer <kaanozdincer@gmail.com>"
 
 #. where the game comes from
-#: src/about.c:100 src/about.c:110 qt/main.cpp:62 qt/main.cpp:64 qt/main.cpp:66
+#: src/about.c:101 src/about.c:113 qt/main.cpp:91 qt/main.cpp:93 qt/main.cpp:95
 msgid "GNOME Atomix"
 msgstr "GNOME Atomix"
 
-#: src/about.c:102
+#: src/about.c:103
 msgid "GNOME Atomix by"
 msgstr "GNOME Atomix'i Yapanlar"
 
-#: src/about.c:104
+#: src/about.c:105
 msgid "Ported to GTK 4 by"
 msgstr "GTK 4'e Taşıyanlar"
 
 #: src/about.c:107
+msgid "Ported to Qt and Kirigami by"
+msgstr "Qt ve Kirigami'ye Taşıyanlar"
+
+#: src/about.c:110 qt/main.cpp:63
 msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
@@ -682,17 +692,33 @@ msgstr ""
 "uygulamanın yanında bir ön sürümdür. Sancar, GNOME Atomix’in bir çatalıdır; "
 "GNOME projesiyle bağlantılı değildir."
 
+#: qt/main.cpp:59
+msgid ""
+"Sancar is a fork of GNOME Atomix. This is its interface made with Qt and "
+"Kirigami; it can be played with an interface made with GTK 4 and libadwaita "
+"as well. It is not an official GNOME application."
+msgstr ""
+"Sancar, bir GNOME Atomix çatalıdır. Bu, onun Qt ve Kirigami ile yapılmış "
+"arayüzüdür; GTK 4 ve libadwaita ile yapılmış bir arayüzle de oynanabilir. "
+"Resmi bir GNOME uygulaması değildir."
+
 #. Translators: what a person did, in the About page of the Qt
 #. * application
-#: qt/main.cpp:61
+#: qt/main.cpp:90
 msgid "Maintainer"
 msgstr "Bakımcı"
 
 #. Translators: what a person did, in the About page of the Qt
 #. * application
-#: qt/main.cpp:70
+#: qt/main.cpp:99
 msgid "Artwork"
 msgstr "Görseller"
+
+#. Translators: what a person did, in the About page of the Qt
+#. * application
+#: qt/main.cpp:103 qt/main.cpp:105
+msgid "Port to GTK 4 and to Qt and Kirigami"
+msgstr "GTK 4'e ve Qt ile Kirigami'ye geçiş"
 
 #~ msgid "A puzzle game about atoms and molecules"
 #~ msgstr "Atomlar ve moleküller hakkında bir yapboz oyunu"

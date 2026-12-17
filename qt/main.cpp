@@ -37,7 +37,38 @@ static QString qs (const char *text)
   return QString::fromUtf8 (text);
 }
 
-/* what the About page tells, as the About dialog of the GTK application */
+/* the improvements made with Claude Code, as in the About dialog of the
+ * GTK application */
+static const char *const improvements[] = {
+  N_("Made with the Claude Opus 5.5 model"),
+  N_("Port to GTK 4 and libadwaita"),
+  N_("A second interface made with Qt and Kirigami"),
+  N_("A layout for phones, with atoms pushed by a swipe"),
+  N_("Light, dark and high contrast styles"),
+  N_("Sharp SVG tiles, and a board that grows with the window"),
+  N_("Practice of any level"),
+  N_("Saved games that can be continued"),
+  N_("Statistics in a side panel"),
+  N_("A new icon and logo"),
+};
+
+/* what the About page tells, as the About dialog of the GTK application:
+ * where the game comes from, and that it has another interface */
+static QString aboutText ()
+{
+  QString text = qs (_("Sancar is a fork of GNOME Atomix. This is its interface made with Qt and Kirigami; it can be played with an interface made with GTK 4 and libadwaita as well. It is not an official GNOME application."))
+                 + QStringLiteral ("\n\n")
+                 + qs (_("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair."))
+                 + QStringLiteral ("\n\n")
+                 + qs (_("Improvements with Claude Code"))
+                 + QLatin1Char (':');
+
+  for (const char *improvement : improvements)
+    text += QStringLiteral ("\n• ") + qs (_(improvement));
+
+  return text;
+}
+
 static KAboutData aboutData ()
 {
   KAboutData about (QStringLiteral ("sancar-qt"), qs (_("Sancar")), QStringLiteral (VERSION),
@@ -45,9 +76,7 @@ static KAboutData aboutData ()
                     KAboutLicense::GPL_V2,
                     QStringLiteral ("© 1999–2005 Jens Finke, Guilherme de S. Pastore\n"
                                     "© 2026 Sabri Ünal"),
-                    qs (_("Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita. It is not an official GNOME application."))
-                    + QStringLiteral ("\n\n")
-                    + qs (_("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair.")),
+                    aboutText (),
                     QStringLiteral (PACKAGE_URL),
                     QStringLiteral (PACKAGE_URL "/issues"));
   QString translators = qs (_("translator-credits"));
@@ -69,8 +98,11 @@ static KAboutData aboutData ()
    * application */
   about.addCredit (QStringLiteral ("Jakub Steiner"), qs (_("Artwork")),
                    QStringLiteral ("jimmac@ximian.com"));
+  /* Translators: what a person did, in the About page of the Qt
+   * application */
+  about.addCredit (QStringLiteral ("Sabri Ünal"), qs (_("Port to GTK 4 and to Qt and Kirigami")));
   about.addCredit (QStringLiteral ("Claude Code (Claude Opus 5.5)"),
-                   qs (_("Made with the Claude Opus 5.5 model")), QString (),
+                   qs (_("Port to GTK 4 and to Qt and Kirigami")), QString (),
                    QStringLiteral ("https://claude.com/claude-code"));
   if (translators != QLatin1String ("translator-credits"))
     about.setTranslator (translators, QString ());
