@@ -19,6 +19,8 @@
 
 #include "config.h"
 
+#include <glib/gi18n.h>
+
 #include "game.h"
 #include "goal.h"
 #include "level.h"
@@ -784,4 +786,57 @@ AtomixGame *atomix_game_new (LevelManager *lm, GSettings *settings, AtomixGameVi
   changed (self);
 
   return self;
+}
+
+/* the time a level took, in words: "14 seconds", "2 minutes",
+ * "1 minute 5 seconds" */
+static gchar *duration_text (gint seconds)
+{
+  gint minutes = seconds / 60;
+  g_autofree gchar *min_text = NULL;
+  g_autofree gchar *sec_text = NULL;
+
+  seconds %= 60;
+  /* Translators: a part of the time a level took */
+  sec_text = g_strdup_printf (ngettext ("%d second", "%d seconds", seconds), seconds);
+  if (minutes == 0)
+    return g_steal_pointer (&sec_text);
+
+  /* Translators: a part of the time a level took */
+  min_text = g_strdup_printf (ngettext ("%d minute", "%d minutes", minutes), minutes);
+  if (seconds == 0)
+    return g_steal_pointer (&min_text);
+
+  /* Translators: the time a level took, with its minutes and its seconds,
+   * as "1 minute 5 seconds" */
+  return g_strdup_printf (C_("duration", "%s %s"), min_text, sec_text);
+}
+
+/* What is told when a level is finished, as both applications tell it:
+ * the molecule, the time it took in words, the points it earned in a
+ * scored game, and whether it was its best time. */
+gchar *atomix_game_level_finished_text (const gchar *name, gint seconds, guint points,
+                                        gboolean practice, gboolean new_best)
+{
+  g_autofree gchar *time = duration_text (MAX (seconds, 0));
+  g_autofree gchar *text = NULL;
+
+  if (practice)
+    /* Translators: shown when a practice level is finished: the molecule's
+     * name and the time it took, as "14 seconds" or "1 minute 5 seconds" */
+    text = g_strdup_printf (_("%s built in %s"), _(name), time);
+  else
+    /* Translators: shown when a level is finished: the molecule's name, the
+     * time it took, as "14 seconds" or "1 minute 5 seconds", and the points
+     * earned */
+    text = g_strdup_printf (ngettext ("%s built in %s: %u point earned",
+                                      "%s built in %s: %u points earned", points),
+                            _(name), time, points);
+
+  if (new_best)
+    /* Translators: added to the message shown when a level is finished
+     * faster than ever before; %s is that message */
+    return g_strdup_printf (_("%s. A new best time!"), text);
+
+  return g_steal_pointer (&text);
 }

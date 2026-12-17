@@ -540,6 +540,32 @@ static void test_end_without_points (Fixture *f, gconstpointer data)
   g_assert_false (atomix_game_get_last_score (f->game, NULL));
 }
 
+/* the message of a finished level tells the time in words */
+static void test_level_finished_text (void)
+{
+  struct {
+    gint seconds;
+    guint points;
+    gboolean practice, new_best;
+    const gchar *text;
+  } cases[] = {
+    { 14, 286, FALSE, FALSE, "Water built in 14 seconds: 286 points earned" },
+    { 1, 1, FALSE, FALSE, "Water built in 1 second: 1 point earned" },
+    { 120, 180, FALSE, TRUE, "Water built in 2 minutes: 180 points earned. A new best time!" },
+    { 65, 0, TRUE, FALSE, "Water built in 1 minute 5 seconds" },
+    { 61, 0, TRUE, TRUE, "Water built in 1 minute 1 second. A new best time!" },
+  };
+
+  for (guint i = 0; i < G_N_ELEMENTS (cases); i++)
+    {
+      g_autofree gchar *text = atomix_game_level_finished_text ("Water", cases[i].seconds,
+                                                                cases[i].points, cases[i].practice,
+                                                                cases[i].new_best);
+
+      g_assert_cmpstr (text, ==, cases[i].text);
+    }
+}
+
 static void test_end (Fixture *f, gconstpointer data)
 {
   guint score;
@@ -638,6 +664,7 @@ int main (int argc, char *argv[])
   ADD ("/game/celebrating", test_celebrating);
   ADD ("/game/restart", test_restart);
   ADD ("/game/end", test_end);
+  g_test_add_func ("/game/level-finished-text", test_level_finished_text);
   ADD ("/game/end-without-points", test_end_without_points);
   ADD ("/game/save-resume", test_save_resume);
   ADD ("/game/new-game-replaces-saved", test_new_game_replaces_saved);

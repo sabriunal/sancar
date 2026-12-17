@@ -56,6 +56,9 @@ guint atomix_game_get_score (AtomixGame * game);
 
 gboolean atomix_game_get_last_score (AtomixGame * game, guint * score);
 
+gchar *atomix_game_level_finished_text (const gchar * name, gint seconds, guint points,
+                                        gboolean practice, gboolean new_best);
+
 gint atomix_game_get_saved_level (AtomixGame * game);
 
 guint atomix_game_get_saved_score (AtomixGame * game);

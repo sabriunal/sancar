@@ -388,30 +388,9 @@ static void on_level_finished (AtomixGame *game, const gchar *name, gint seconds
                                guint points, gboolean practice, gboolean new_best,
                                AtomixWindow *self)
 {
-  g_autofree gchar *time = g_strdup_printf ("%d:%02d", seconds / 60, seconds % 60);
-  g_autofree gchar *title = NULL;
+  g_autofree gchar *title = atomix_game_level_finished_text (name, seconds, points,
+                                                             practice, new_best);
   AdwToast *toast;
-
-  if (practice)
-    /* Translators: shown when a practice level is finished: the molecule's
-     * name and the time it took (minutes:seconds) */
-    title = g_strdup_printf (_("%s built in %s"), _(name), time);
-  else
-    /* Translators: shown when a level is finished: the molecule's name, the
-     * time it took (minutes:seconds) and the points earned */
-    title = g_strdup_printf (ngettext ("%s built in %s: %u point",
-                                       "%s built in %s: %u points", points),
-                             _(name), time, points);
-
-  if (new_best)
-    {
-      /* Translators: added to the message shown when a level is finished
-       * faster than ever before; %s is that message */
-      gchar *text = g_strdup_printf (_("%s, a new best time"), title);
-
-      g_free (title);
-      title = text;
-    }
 
   toast = adw_toast_new (title);
   adw_toast_set_timeout (toast, 3);

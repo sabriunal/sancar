@@ -1077,23 +1077,8 @@ void SancarGame::onChanged (AtomixGame *, SancarGame *self)
 void SancarGame::onLevelFinished (AtomixGame *, const gchar *name, gint seconds, guint points,
                                   gboolean practice, gboolean newBest, SancarGame *self)
 {
-  g_autofree gchar *time = g_strdup_printf ("%d:%02d", seconds / 60, seconds % 60);
-  g_autofree gchar *title = nullptr;
-
-  if (practice)
-    title = g_strdup_printf (_("%s built in %s"), _(name), time);
-  else
-    title = g_strdup_printf (ngettext ("%s built in %s: %u point",
-                                       "%s built in %s: %u points", points),
-                             _(name), time, points);
-
-  if (newBest)
-    {
-      gchar *text = g_strdup_printf (_("%s, a new best time"), title);
-
-      g_free (title);
-      title = text;
-    }
+  g_autofree gchar *title = atomix_game_level_finished_text (name, seconds, points,
+                                                             practice, newBest);
 
   Q_EMIT self->message (fromUtf8 (title));
 }
