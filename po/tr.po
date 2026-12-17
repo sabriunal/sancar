@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-17 22:25+0300\n"
+"POT-Creation-Date: 2026-12-17 22:27+0300\n"
 "PO-Revision-Date: 2026-12-17 19:30+0300\n"
 "Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -27,7 +27,7 @@ msgstr ""
 # editor/interface.c:225
 #. the size of the window, under the title
 #: data/io.github.sabriunal.Sancar.desktop.in:2 data/ui/window.ui:90
-#: src/about.c:85 src/atomix-window.c:718 src/main.c:34
+#: src/about.c:85 src/atomix-window.c:743 src/main.c:34
 #: qt/io.github.sabriunal.Sancar-qt.desktop.in:2 qt/main.cpp:74
 #: qt/qml/GamePage.qml:29 qt/qml/Main.qml:15
 msgid "Sancar"
@@ -405,7 +405,8 @@ msgstr "Yüksek _Karşıtlık"
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: data/ui/window.ui:76 qt/qml/GamePage.qml:156 qt/qml/Main.qml:105
+#: data/ui/window.ui:76 src/atomix-window.c:453 qt/qml/GamePage.qml:156
+#: qt/qml/Main.qml:105
 msgid "_Scores"
 msgstr "_Skorlar"
 
@@ -551,34 +552,35 @@ msgid "Improvements with Claude Code"
 msgstr "Claude Code ile İyileştirmeler"
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:288 qt/sancar-game.cpp:547 qt/sancar-game.cpp:1129
+#: src/atomix-window.c:292 src/atomix-window.c:446 qt/sancar-game.cpp:547
+#: qt/sancar-game.cpp:1129
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] "Son oyun %u puanla bitti."
 
 #. Translators: shown while no game is played
-#: src/atomix-window.c:294 qt/sancar-game.cpp:555
+#: src/atomix-window.c:298 qt/sancar-game.cpp:555
 msgid "Start a new game, or choose a level to practice."
 msgstr "Yeni bir oyun başlatın ya da alıştırma için bir seviye seçin."
 
 #. Translators: shown as the score of a practice game, which earns
 #. * no points
 #. a practice game earns no points
-#: src/atomix-window.c:355 qt/qml/StatsCard.qml:67
+#: src/atomix-window.c:359 qt/qml/StatsCard.qml:67
 msgid "Practice"
 msgstr "Alıştırma"
 
 #. Translators: shown when a practice level is finished: the molecule's
 #. * name and the time it took (minutes:seconds)
-#: src/atomix-window.c:394 qt/sancar-game.cpp:1084
+#: src/atomix-window.c:398 qt/sancar-game.cpp:1084
 #, c-format
 msgid "%s built in %s"
 msgstr "%s, %s sürede oluşturuldu"
 
 #. Translators: shown when a level is finished: the molecule's name, the
 #. * time it took (minutes:seconds) and the points earned
-#: src/atomix-window.c:398 qt/sancar-game.cpp:1086
+#: src/atomix-window.c:402 qt/sancar-game.cpp:1086
 #, c-format
 msgid "%s built in %s: %u point"
 msgid_plural "%s built in %s: %u points"
@@ -586,26 +588,26 @@ msgstr[0] "%s, %s sürede oluşturuldu: %u puan"
 
 #. Translators: added to the message shown when a level is finished
 #. * faster than ever before; %s is that message
-#: src/atomix-window.c:406 qt/sancar-game.cpp:1092
+#: src/atomix-window.c:410 qt/sancar-game.cpp:1092
 #, c-format
 msgid "%s, a new best time"
 msgstr "%s; yeni en iyi süre"
 
 # src/interface.c:616
-#: src/atomix-window.c:422 qt/sancar-game.cpp:1105
+#: src/atomix-window.c:426 qt/sancar-game.cpp:1105
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Tüm Sancar seviyelerini başarıyla bitirdiniz."
 
-#: src/atomix-window.c:423 qt/sancar-game.cpp:1103
+#: src/atomix-window.c:427 qt/sancar-game.cpp:1103
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
 
-#: src/atomix-window.c:425
+#: src/atomix-window.c:429
 msgid "_Close"
 msgstr "_Kapat"
 
-#: src/atomix-window.c:441 qt/sancar-game.cpp:1148
+#: src/atomix-window.c:466 qt/sancar-game.cpp:1148
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviye puan kazandırmaz"
 

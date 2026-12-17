@@ -38,6 +38,7 @@ struct _AtomixWindow
   AtomixGame *game;
   AtomixPlayArea *play_area;    /* the board, the goal and the clock */
   GSettings *settings;
+  gboolean practice_chosen;     /* while a level is chosen to practice */
 
   /* from the template */
   AdwToolbarView *toolbar_view;
@@ -185,7 +186,10 @@ static void fullscreen_cb (GSimpleAction *action, GVariant *state, gpointer data
 
 static void on_level_chosen (AtomixLevelDialog *dialog, guint index, AtomixWindow *self)
 {
+  /* a scored game being played ends first */
+  self->practice_chosen = TRUE;
   atomix_game_practice (self->game, index);
+  self->practice_chosen = FALSE;
   focus_board (self);
 }
 
@@ -431,8 +435,29 @@ static void on_game_ended (AtomixGame *game, guint score, AtomixWindow *self)
   AtomixApplication *app = get_application (self);
 
   /* the window may have left the application when it closes */
-  if (score > 0 && app != NULL)
-    atomix_application_add_score (app, score);
+  if (score == 0 || app == NULL)
+    return;
+
+  /* The game ended because a level was chosen to practice, which the
+   * level list told: the score is told, and the best scores are shown
+   * only if asked for, not over the level chosen. */
+  if (self->practice_chosen)
+    {
+      g_autofree gchar *title = g_strdup_printf (ngettext ("The last game ended with %u point.",
+                                                           "The last game ended with %u points.",
+                                                           score),
+                                                 score);
+      AdwToast *toast = adw_toast_new (title);
+
+      atomix_application_add_score (app, score, FALSE);
+      adw_toast_set_button_label (toast, _("_Scores"));
+      adw_toast_set_action_name (toast, "win.GameScores");
+      adw_toast_set_timeout (toast, 5);
+      adw_toast_overlay_add_toast (self->toast_overlay, toast);
+      return;
+    }
+
+  atomix_application_add_score (app, score, TRUE);
 }
 
 static void on_time_up (AtomixGame *game, AtomixWindow *self)

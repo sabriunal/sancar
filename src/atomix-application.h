@@ -40,7 +40,7 @@ Theme *atomix_application_get_theme (AtomixApplication * app);
 
 GSettings *atomix_application_get_settings (AtomixApplication * app);
 
-void atomix_application_add_score (AtomixApplication * app, guint score);
+void atomix_application_add_score (AtomixApplication * app, guint score, gboolean show_best);
 
 void atomix_application_show_scores (AtomixApplication * app);
 

@@ -70,9 +70,10 @@ GSettings *atomix_application_get_settings (AtomixApplication *app)
 
 -------------------------------------------------------------- */
 
-/* Adds the score of a game that ended, and shows it with the best ones
- * if it is one of them, so that the player can give it a name. */
-void atomix_application_add_score (AtomixApplication *app, guint score)
+/* Adds the score of a game that ended, and, if show_best, shows it with
+ * the best ones if it is one of them, so that the player can give it a
+ * name. */
+void atomix_application_add_score (AtomixApplication *app, guint score, gboolean show_best)
 {
   g_autoptr (GError) error = NULL;
   AtomixScore *added;
@@ -83,7 +84,8 @@ void atomix_application_add_score (AtomixApplication *app, guint score)
   if (error != NULL)
     g_warning ("Couldn’t write the score: %s", error->message);
 
-  if (app->mainwin != NULL && atomix_scores_is_best (app->scores, added, ATOMIX_SCORES_SHOWN))
+  if (show_best && app->mainwin != NULL &&
+      atomix_scores_is_best (app->scores, added, ATOMIX_SCORES_SHOWN))
     adw_dialog_present (atomix_scores_dialog_new (app->scores, added), app->mainwin);
 }
 
