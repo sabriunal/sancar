@@ -1,0 +1,134 @@
+# Developing Sancar
+
+Sancar is a puzzle game in which molecules are built out of single atoms.
+An atom that is pushed slides until it hits a wall or another atom. It is
+a fork of GNOME Atomix 44.0, ported to GTK 4 and libadwaita, written in C.
+This file is for the people and the coding agents that work on it.
+
+- Application ID: `io.github.sabriunal.Sancar`
+- Branch: `master`
+- License: GPL-2.0-or-later
+
+## Building and testing
+
+With Flatpak, which runs the tests too:
+
+```
+flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.sabriunal.Sancar.yaml
+flatpak run io.github.sabriunal.Sancar
+```
+
+With Meson, in the GNOME SDK as GitHub does:
+
+```
+flatpak run --devel --filesystem="$PWD" --command=sh org.gnome.Sdk//51
+meson setup _build
+meson compile -C _build
+meson test -C _build
+```
+
+Meson needs GTK ≥ 4.18, libadwaita ≥ 1.8, librsvg ≥ 2.52, GLib ≥ 2.80
+and libgee ≥ 0.14. libgnome-games-support 3 is bundled as a subproject in
+`subprojects/`. Sancar does not use libgee itself, but the header of
+libgnome-games-support includes it, and its dependency does not carry it.
+
+With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
+the tests run with the address and undefined behaviour sanitizers, as the
+second job on GitHub does (`.github/workflows/ci.yml`).
+
+## Source layout
+
+The code is in `src/`, in two parts:
+
+- A library without windows: the play field and the rules of moving and
+  scoring, the levels and the themes, and the game itself (`game.c`),
+  which is played on a view (`game-view.h`)
+- The application: its window and dialogs, and the board, the molecule
+  and the clock that make the view (`play-area.c`, `board-*.c`)
+
+The types keep the `Atomix` prefix of the original game (`AtomixGame`,
+`AtomixWindow`, `AtomixBoard`, ...), and so do many of the file names.
+
+| File | Contents |
+| --- | --- |
+| `src/main.c` | Starts the application |
+| `src/atomix-application.c` | `AtomixApplication`: levels, themes, settings, scores and the application actions and their shortcuts |
+| `src/atomix-window.c` | `AtomixWindow`: the window built from `data/ui/window.ui`, its actions and the statistics |
+| `src/level-dialog.c`, `src/about.c` | The level list (`data/ui/level-dialog.ui`) and the About dialog |
+| `src/game.c`, `src/game-view.h` | `AtomixGame`: the game state, scoring, best times and the saved game, played on an `AtomixGameView` |
+| `src/rules.h` | The time limit of a level and the points for the seconds left |
+| `src/play-area.c` | `AtomixPlayArea`: the view of the game in the window, made of the board, the molecule and the clock |
+| `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
+| `src/goal-view.c`, `src/clock.c`, `src/undo.c` | The molecule preview, the level clock and the move history |
+| `src/tile-picture.c`, `src/scale-bin.c`, `src/scaled-paintable.c` | Widgets that show theme images, scale the board with the window, and show a texture at a smaller size |
+| `src/level*.c`, `src/goal.c`, `src/theme*.c`, `src/playfield.c`, `src/tile.c`, `src/xml-util.c` | Loading levels and themes, the molecule to build, and the board model |
+
+The UI files are in `data/ui`, the settings schema in
+`data/io.github.sabriunal.Sancar.gschema.xml`.
+
+## Tests
+
+The tests are in `tests/`. They test the play field, the rules, the undo
+history, all the levels, the game on a view made for the tests, and the
+board, played with the keys on a display of its own (GTK's Broadway
+backend, through `tests/broadway-run.sh`).
+
+## Levels
+
+The levels are in `data/level`, one file for each molecule, and are built
+into the application. `data/level/sequence` gives their order.
+
+## Themes
+
+The tiles in `data/themes` are generated: the default theme, and its dark
+and high contrast variants (`default-dark`, `default-hc` and
+`default-hc-dark`), which have their own floor. Do not edit the SVG files
+by hand: change `tools/generate-theme.py` and run it, then commit the
+script and the files it wrote:
+
+```
+tools/generate-theme.py
+```
+
+The script also writes `data/themes/themes.gresource.xml`, which builds the
+themes into the application, as the levels are. The theme renders the SVG
+tiles with librsvg at four times their size, so they stay sharp on a
+larger board.
+
+## Levels and themes of your own
+
+Levels and themes in `~/.local/share/sancar/level` and
+`~/.local/share/sancar/themes` take the place of those of Sancar with the
+same name. The Flatpak keeps its own data directory, so there they are in
+`~/.var/app/io.github.sabriunal.Sancar/data/sancar/level` and
+`~/.var/app/io.github.sabriunal.Sancar/data/sancar/themes`. A file that
+cannot be read is left out, with a warning that tells what is wrong in it.
+
+## Translations
+
+Turkish is the only translation (`po/tr.po`). The translations of the
+upstream project were removed out of respect for their translators.
+
+After a change of the texts, the template and the translations are made
+again from the sources listed in `po/POTFILES.in`:
+
+```
+meson compile -C _build sancar-pot sancar-update-po
+```
+
+The description in the metainfo and its release notes are marked
+`translate="no"`; leave those marks as they are.
+
+## Style
+
+- The style of the code is written in `.editorconfig`: two spaces in C,
+  four in Python, no tabs.
+- C follows the GNU brace style.
+- Commit messages have a short subject in the imperative, and a body that
+  tells why the change is made.
+
+## Releases
+
+A release changes the version in `meson.build`, adds its changes to
+`NEWS`, and adds a release to the metainfo with its main changes and a
+link to `NEWS`.
