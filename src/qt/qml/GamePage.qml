@@ -102,7 +102,8 @@ Kirigami.Page {
         Kirigami.Action {
             text: i18n("Redo Move")
             icon.name: "edit-redo"
-            shortcut: StandardKey.Redo
+            // as the GTK application, whatever the platform takes for redo
+            shortcut: "Ctrl+Shift+Z"
             displayHint: Kirigami.DisplayHint.IconOnly
             enabled: Game.running && Game.canRedo && !Game.paused
             onTriggered: Game.redo()

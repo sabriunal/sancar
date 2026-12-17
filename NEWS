@@ -14,6 +14,9 @@ Playing
 - The metainfo tells the right number of levels, 19 rather than 21
 - The About dialogs and the metainfo tell of both interfaces, and the
   screenshots show both
+- Ctrl+Shift+Z makes an undone move again in the Qt application on any
+  desktop, as the shortcuts dialog tells, not only where the platform
+  takes it for redo
 
 Under the hood
 - The scores are kept by the core of the game, without
