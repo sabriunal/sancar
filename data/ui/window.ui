@@ -535,12 +535,15 @@
         </property>
       </object>
     </property>
-    <!-- a narrow window: the moves are controlled from the bottom bar,
-         and the statistics are in a panel shown with a button; the
-         molecule stays in sight, beside the board -->
+    <!-- a narrow window, such as a phone, or half of a screen 1920
+         pixels wide: the moves are controlled from the bottom bar, and the
+         statistics are in a panel shown with a button; the molecule stays
+         in sight, beside the board. Below 980sp the sidebar would take
+         more from the board than the bottom bar does, and the default
+         width, 1000, keeps the sidebar -->
     <child>
       <object class="AdwBreakpoint">
-        <condition>max-width: 600sp</condition>
+        <condition>max-width: 980sp</condition>
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="content_box" property="spacing">6</setter>
@@ -555,10 +558,11 @@
          takes from its width; below, from its height. With the header
          bar and the bottom bar taking some of the height, the board is
          larger with the molecule below once the window is a little
-         taller than wide, at about 5/6 -->
+         taller than wide: at about 5/6 on a small window, and at about
+         19/20 on a larger one, where these bars take less of the height -->
     <child>
       <object class="AdwBreakpoint">
-        <condition>max-width: 600sp and max-aspect-ratio: 5/6</condition>
+        <condition>(max-width: 600sp and max-aspect-ratio: 5/6) or (max-width: 980sp and max-aspect-ratio: 19/20)</condition>
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="content_box" property="orientation">vertical</setter>
