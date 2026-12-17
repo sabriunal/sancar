@@ -86,6 +86,19 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.0" date="2026-12-17" type="development">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Plays the same game as the GTK application, with the same levels, themes, settings, saved game and scores</li>
+          <li>The time of a finished level is told in words, with the points earned</li>
+          <li>Choosing a level to practice tells of the score kept with a notification</li>
+          <li>After a game without points, the start screen suggests a new game</li>
+          <li>The shortcuts of the GTK application, Ctrl+Shift+Z for redo on any desktop, and F9, F10, Ctrl+W and the Pause key</li>
+          <li>The Turkish translation is made anew</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-17" type="development">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

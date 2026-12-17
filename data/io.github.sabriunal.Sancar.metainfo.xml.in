@@ -83,6 +83,20 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.0" date="2026-12-17" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Sancar can be played with a second interface too, made with Qt and Kirigami</li>
+          <li>The time of a finished level is told in words, with the points earned</li>
+          <li>Choosing a level to practice tells of the score kept with a notification</li>
+          <li>After a game without points, the start screen suggests a new game</li>
+          <li>New shortcuts: Ctrl+W closes the window, F9 shows the statistics on a narrow window, and the Pause key pauses the game</li>
+          <li>The Turkish translation is made anew</li>
+          <li>The scores are kept without libgnome-games-support, in the same file</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.2" date="2026-12-17" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">
