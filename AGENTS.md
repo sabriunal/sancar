@@ -70,13 +70,6 @@ meson test -C _build
 
 It needs GTK ≥ 4.18, libadwaita ≥ 1.8, librsvg ≥ 2.52 and GLib ≥ 2.80.
 
-A debug build, the default of Meson, tells the size of the window, its
-ratio of width to height and the layout chosen for it under the title,
-and on the standard error when it changes, to tune the breakpoints of
-the layout in `data/ui/window.ui`. The code is in `SANCAR_DEBUG` blocks
-of `src/gtk/atomix-window.c`. The Flatpak is built with
-`--buildtype=release`, without it.
-
 With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
 the tests run with the address and undefined behaviour sanitizers, as the
 second job on GitHub does (`.github/workflows/ci.yml`). GitHub builds

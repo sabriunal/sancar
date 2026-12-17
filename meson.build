@@ -42,9 +42,6 @@ conf.set_quoted('APP_ID', app_id)
 conf.set_quoted('RESOURCE_PATH', resource_path)
 conf.set_quoted('PACKAGE_URL', 'https://github.com/sabriunal/Sancar')
 conf.set_quoted('VERSION', meson.project_version())
-# a debug build tells the size of the window in the header bar, to tune
-# the breakpoints of the layout; the Flatpak is built for release
-conf.set('SANCAR_DEBUG', get_option('debug'))
 configure_file(output: 'config.h', configuration: conf)
 
 config_h_inc = include_directories('.')
