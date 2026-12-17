@@ -26,6 +26,10 @@ if broadwayd.found()
         'GIO_USE_VFS=local',
         'GSETTINGS_SCHEMA_DIR=' + test_schemas_dir,
         'GSETTINGS_BACKEND=memory',
+        # Text is typed with the input method of GTK itself, not with
+        # that of the desktop: IBus reads the ID of the machine, which a
+        # container may not have, and warns, which fails the test.
+        'GTK_IM_MODULE=gtk-im-context-simple',
       ],
     )
   endforeach
