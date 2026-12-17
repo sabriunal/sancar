@@ -22,7 +22,7 @@ should be made in the other as well when it has a counterpart there.
 | --- | --- | --- |
 | Application ID | `io.github.sabriunal.Sancar` | `io.github.sabriunal.Sancar-qt` |
 | Program | `sancar` | `sancar-qt` |
-| Code | `src/` | `qt/`, with the core in `src/` |
+| Code | `src/gtk/`, with the core in `src/core/` | `qt/`, with the core in `src/core/` |
 | Flatpak manifest | `io.github.sabriunal.Sancar.yaml` | `io.github.sabriunal.Sancar-qt.yaml` |
 | SDK | `org.gnome.Sdk//51` | `org.kde.Sdk//6.11` |
 
@@ -61,7 +61,7 @@ A debug build, the default of Meson, tells the size of the window, its
 ratio of width to height and the layout chosen for it under the title,
 and on the standard error when it changes, to tune the breakpoints of
 the layout in `data/ui/window.ui`. The code is in `SANCAR_DEBUG` blocks
-of `src/atomix-window.c`. The Flatpak is built with
+of `src/gtk/atomix-window.c`. The Flatpak is built with
 `--buildtype=release`, without it.
 
 With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
@@ -98,13 +98,13 @@ with the style of the KDE desktop (`org.kde.desktop`), unless
 
 The code is in three parts:
 
-- The core of the game, in `src/`, a library without a user interface:
-  the play field and the rules of moving and scoring, the levels, the
-  themes and the scores, and the game itself (`game.c`), which is played
-  on a view (`game-view.h`). It is built with GLib, GObject and GIO
-  only, not with GTK, cairo, librsvg or Qt, so that both applications
-  can use it; its tests are built the same way
-- The GTK application, in `src/` too: its window and dialogs, the board,
+- The core of the game, in `src/core/`, a library without a user
+  interface: the play field and the rules of moving and scoring, the
+  levels, the themes and the scores, and the game itself (`game.c`),
+  which is played on a view (`game-view.h`). It is built with GLib,
+  GObject and GIO only, not with GTK, cairo, librsvg or Qt, so that both
+  applications can use it; its tests are built the same way
+- The GTK application, in `src/gtk/`: its window and dialogs, the board,
   the molecule and the clock that make the view (`play-area.c`,
   `board-*.c`), and the drawing of the themes (`theme-gtk.c`)
 - The Qt application, in `qt/`: an object that holds the game and is
@@ -120,26 +120,26 @@ application have the prefix `Sancar`.
 
 | File | Contents |
 | --- | --- |
-| `src/game.c`, `src/game-view.h` | `AtomixGame`: the game state, scoring, best times and the saved game, played on an `AtomixGameView` |
-| `src/scores.c` | The scores of the games, in the file `~/.local/share/sancar/scores/atomix`, which libgnome-games-support wrote for the earlier versions |
-| `src/rules.h` | The time limit of a level and the points for the seconds left |
-| `src/undo.c` | The move history |
-| `src/level*.c`, `src/goal.c`, `src/playfield.c`, `src/tile.c`, `src/xml-util.c` | Loading levels, the molecule to build, and the board model |
-| `src/theme.c`, `src/theme-manager.c` | Loading themes: the size of their tiles, and which image files make a tile and with which opacity, without drawing them |
+| `src/core/game.c`, `src/core/game-view.h` | `AtomixGame`: the game state, scoring, best times and the saved game, played on an `AtomixGameView` |
+| `src/core/scores.c` | The scores of the games, in the file `~/.local/share/sancar/scores/atomix`, which libgnome-games-support wrote for the earlier versions |
+| `src/core/rules.h` | The time limit of a level and the points for the seconds left |
+| `src/core/undo.c` | The move history |
+| `src/core/level*.c`, `src/core/goal.c`, `src/core/playfield.c`, `src/core/tile.c`, `src/core/xml-util.c` | Loading levels, the molecule to build, and the board model |
+| `src/core/theme.c`, `src/core/theme-manager.c` | Loading themes: the size of their tiles, and which image files make a tile and with which opacity, without drawing them |
 
 ### The GTK application
 
 | File | Contents |
 | --- | --- |
-| `src/main.c` | Starts the application |
-| `src/atomix-application.c` | `AtomixApplication`: levels, themes, settings, scores and the application actions and their shortcuts |
-| `src/atomix-window.c` | `AtomixWindow`: the window built from `data/ui/window.ui`, its actions and the statistics |
-| `src/level-dialog.c`, `src/scores-dialog.c`, `src/about.c` | The level list (`data/ui/level-dialog.ui`), the best scores and the About dialog |
-| `src/play-area.c` | `AtomixPlayArea`: the view of the game in the window, made of the board, the molecule and the clock |
-| `src/board-gtk.c`, `src/board-animation.c`, `src/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
-| `src/goal-view.c`, `src/clock.c` | The molecule preview and the level clock |
-| `src/theme-gtk.c` | Draws the images of a theme for GTK, with librsvg and cairo, into textures |
-| `src/tile-picture.c`, `src/scale-bin.c`, `src/scaled-paintable.c` | Widgets that show theme images, scale the board with the window, and show a texture at a smaller size |
+| `src/gtk/main.c` | Starts the application |
+| `src/gtk/atomix-application.c` | `AtomixApplication`: levels, themes, settings, scores and the application actions and their shortcuts |
+| `src/gtk/atomix-window.c` | `AtomixWindow`: the window built from `data/ui/window.ui`, its actions and the statistics |
+| `src/gtk/level-dialog.c`, `src/gtk/scores-dialog.c`, `src/gtk/about.c` | The level list (`data/ui/level-dialog.ui`), the best scores and the About dialog |
+| `src/gtk/play-area.c` | `AtomixPlayArea`: the view of the game in the window, made of the board, the molecule and the clock |
+| `src/gtk/board-gtk.c`, `src/gtk/board-animation.c`, `src/gtk/board-selector.c` | `AtomixBoard`: drawing the level and its moves; sliding atoms and the celebration; the selector and the controls |
+| `src/gtk/goal-view.c`, `src/gtk/clock.c` | The molecule preview and the level clock |
+| `src/gtk/theme-gtk.c` | Draws the images of a theme for GTK, with librsvg and cairo, into textures |
+| `src/gtk/tile-picture.c`, `src/gtk/scale-bin.c`, `src/gtk/scaled-paintable.c` | Widgets that show theme images, scale the board with the window, and show a texture at a smaller size |
 
 Its UI files are in `data/ui`; its icons, desktop file, D-Bus service
 and metainfo in `data/`.

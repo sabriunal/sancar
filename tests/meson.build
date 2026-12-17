@@ -29,7 +29,7 @@ foreach name, extra_sources : tests
   test_exe = executable('test-' + name, ['test-' + name + '.c'] + extra_sources,
     dependencies: core_dependencies,
     link_with: atomix_lib,
-    include_directories: [config_h_inc, include_directories('../src')],
+    include_directories: [config_h_inc, core_inc],
     c_args: test_c_args,
     install: false,
   )
@@ -53,7 +53,7 @@ if build_gtk and broadwayd.found()
     gtk_test = executable('test-' + name, ['test-' + name + '.c'] + app_resources,
       dependencies: app_dependencies,
       link_with: [atomix_ui_lib, atomix_lib],
-      include_directories: [config_h_inc, include_directories('../src')],
+      include_directories: [config_h_inc, core_inc, gtk_inc],
       c_args: test_c_args,
       install: false,
     )

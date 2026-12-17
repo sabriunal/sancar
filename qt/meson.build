@@ -21,7 +21,7 @@ qt_app_id = app_id + '-qt'
 
 qt_moc = qt.compile_moc(
   headers: ['sancar-game.h'],
-  include_directories: [config_h_inc, include_directories('../src')],
+  include_directories: [config_h_inc, core_inc],
   dependencies: qt_dep,
 )
 
@@ -53,7 +53,7 @@ executable('sancar-qt',
   ],
   dependencies: core_dependencies + [qt_dep] + kf_deps,
   link_with: atomix_lib,
-  include_directories: [config_h_inc, include_directories('../src')],
+  include_directories: [config_h_inc, core_inc],
   c_args: qt_c_args,
   cpp_args: qt_c_args,
   override_options: ['cpp_std=c++17'],
