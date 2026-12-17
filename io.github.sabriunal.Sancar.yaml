@@ -23,4 +23,8 @@ modules:
           - build-dir
           - repo
           - _build
+          # the build folders of tools/dev.sh and tools/screenshots.sh
+          - _build-qt
+          - _build-release
+          - _build-sanitize
           - .flatpak-builder
