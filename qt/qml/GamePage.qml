@@ -283,15 +283,40 @@ Kirigami.Page {
         }
     }
 
-    Kirigami.PlaceholderMessage {
-        anchors.centerIn: parent
-        width: parent.width - Kirigami.Units.gridUnit * 4
+    // While the game is paused, the board is dimmed, and what says so is
+    // on a card over it, to be seen with any style
+    Rectangle {
+        anchors.fill: parent
         visible: Game.paused
-        text: i18n("Paused")
-        helpfulAction: Kirigami.Action {
-            text: i18n("Continue")
-            icon.name: "media-playback-start"
-            onTriggered: Game.togglePause()
+        color: Qt.rgba(0, 0, 0, 0.45)
+
+        // the board under it is not played
+        MouseArea {
+            anchors.fill: parent
+        }
+
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 18)
+            height: pausedMessage.implicitHeight + Kirigami.Units.gridUnit * 2
+            radius: Kirigami.Units.cornerRadius * 2
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            Kirigami.Theme.inherit: false
+            color: Kirigami.Theme.backgroundColor
+
+            Kirigami.PlaceholderMessage {
+                id: pausedMessage
+
+                anchors.centerIn: parent
+                width: parent.width - Kirigami.Units.gridUnit * 2
+                icon.name: "media-playback-pause"
+                text: i18n("Paused")
+                helpfulAction: Kirigami.Action {
+                    text: i18n("Continue")
+                    icon.name: "media-playback-start"
+                    onTriggered: Game.togglePause()
+                }
+            }
         }
     }
 
