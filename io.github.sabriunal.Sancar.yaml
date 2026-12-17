@@ -8,18 +8,14 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
-cleanup:
-  - /include
-  - /lib/pkgconfig
-  - /share/man
-  - /share/vala
-  - '*.la'
-  - '*.a'
 modules:
   - name: sancar
     buildsystem: meson
     config-opts:
-      - --buildtype=release
+      # - -Dbuildtype=debug To test screen sizes
+      - -Dbuildtype=release
+      - -Dgtk=enabled
+      - -Dqt=disabled
     run-tests: true
     sources:
       - type: dir

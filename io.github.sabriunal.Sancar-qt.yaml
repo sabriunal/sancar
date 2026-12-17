@@ -8,18 +8,11 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
-cleanup:
-  - /include
-  - /lib/pkgconfig
-  - /share/man
-  - /share/vala
-  - '*.la'
-  - '*.a'
 modules:
   - name: sancar-qt
     buildsystem: meson
     config-opts:
-      - --buildtype=release
+      - -Dbuildtype=release
       - -Dgtk=disabled
       - -Dqt=enabled
     run-tests: true
