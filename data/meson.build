@@ -11,14 +11,6 @@ install_data(app_id + '.gschema.xml',
   install_dir: datadir / 'glib-2.0' / 'schemas',
 )
 
-glib_compile_schemas = find_program('glib-compile-schemas', required: false)
-if glib_compile_schemas.found()
-  test('validate-schema',
-    glib_compile_schemas,
-    args: ['--strict', '--dry-run', meson.current_source_dir()],
-  )
-endif
-
 subdir('level')
 
 # the Qt application: its icon, that of the GTK application under its own
@@ -45,19 +37,6 @@ if build_qt
         install: true,
     install_dir: datadir / 'metainfo'
   )
-
-  qt_desktop_file_validate = find_program('desktop-file-validate', required: false)
-  if qt_desktop_file_validate.found()
-    test('validate-qt-desktop', qt_desktop_file_validate, args: [qt_desktop_file])
-  endif
-
-  qt_appstreamcli = find_program('appstreamcli', required: false)
-  if qt_appstreamcli.found()
-    test('validate-qt-metainfo',
-      qt_appstreamcli,
-      args: ['validate', '--no-net', '--explain', qt_appstream_file],
-    )
-  endif
 endif
 
 # the rest is the GTK application's: its resources, its icons, how it is
@@ -104,11 +83,6 @@ desktop_file = i18n.merge_file(
   install_dir: datadir / 'applications'
 )
 
-desktop_file_validate = find_program('desktop-file-validate', required: false)
-if desktop_file_validate.found()
-  test('validate-desktop', desktop_file_validate, args: [desktop_file])
-endif
-
 # Metainfo
 appstream_file = i18n.merge_file(
           input: app_id + '.metainfo.xml.in',
@@ -117,12 +91,4 @@ appstream_file = i18n.merge_file(
         install: true,
     install_dir: datadir / 'metainfo'
 )
-
-appstreamcli = find_program('appstreamcli', required: false)
-if appstreamcli.found()
-  test('validate-metainfo',
-    appstreamcli,
-    args: ['validate', '--no-net', '--explain', appstream_file],
-  )
-endif
 

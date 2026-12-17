@@ -177,13 +177,18 @@ keep their data and settings apart, each in its own directory.
 
 ## Tests
 
-The tests are in `tests/`. They test the play field, the rules, the undo
-history, the themes, the scores, all the levels and the game on a view
-made for the tests, and are built for both applications. With the GTK
-application they also test its board, played with the keys, and its
-scores dialog, on a display of their own (GTK's Broadway backend,
-through `tests/broadway-run.sh`). The Qt application has no tests of its
-interface; its desktop file and metainfo are validated.
+The tests are in `tests/`, in three parts, as the sources are:
+
+- `tests/core/`: the play field, the rules, the undo history, the
+  themes, the scores, all the levels and the game on a view made for
+  the tests, and the settings schema; they are built for both
+  applications
+- `tests/gtk/`: the board of the GTK application, played with the keys,
+  and its scores dialog, on a display of their own (GTK's Broadway
+  backend, through `tests/gtk/broadway-run.sh`), and the validation of
+  its desktop file and metainfo
+- `tests/qt/`: the validation of the desktop file and the metainfo of
+  the Qt application, which has no tests of its interface
 
 ## Levels
 
