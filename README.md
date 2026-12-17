@@ -1,7 +1,8 @@
 # Sancar
 
-> Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, and is
-maintained by Sabri Ünal.
+> Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, with a
+second interface made with Qt and Kirigami, and is maintained by Sabri
+Ünal.
 
 ![Sancar with the light style](Screenshots/desktop-light.png)
 
@@ -14,6 +15,14 @@ Once you push an atom in a direction, it keeps moving until it hits a wall
 or another atom. It is a fork of GNOME Atomix, ported to GTK 4 and
 libadwaita.
 
+The game can be played with two interfaces, built on the same core:
+
+- **GTK**, made with GTK 4 and libadwaita for the GNOME desktop: the
+  main application
+- **Qt**, made with Qt Quick and Kirigami for the KDE desktop: a
+  prototype that plays the same game, with the same levels, settings,
+  saved game and scores
+
 The game is named in honor of [Aziz Sancar](https://en.wikipedia.org/wiki/Aziz_Sancar),
 the Turkish biochemist who shared the 2015 Nobel Prize in Chemistry for his
 studies of DNA repair: a game about building molecules is dedicated to a
@@ -24,12 +33,22 @@ separately from the upstream repository.
 
 ## Building
 
+The GTK application:
+
 ```
 flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.sabriunal.Sancar.yaml
 flatpak run io.github.sabriunal.Sancar
 ```
 
-Building the Flatpak runs the tests too.
+The Qt application:
+
+```
+flatpak run org.flatpak.Builder --user --install --force-clean build-dir io.github.sabriunal.Sancar-qt.yaml
+flatpak run io.github.sabriunal.Sancar-qt
+```
+
+Building a Flatpak runs the tests too. The two can be installed side by
+side.
 
 ## Development
 

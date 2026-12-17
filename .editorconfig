@@ -9,10 +9,10 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-[*.{c,h}]
+[*.{c,h,cpp}]
 tab_width = 8
 
-[*.py]
+[*.{py,qml}]
 indent_size = 4
 
 [*.po]

@@ -1,5 +1,5 @@
-Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, and is
-maintained by:
+Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita, with a
+second interface made with Qt and Kirigami, and is maintained by:
 
 Sabri Ünal
 https://github.com/sabriunal/Sancar
