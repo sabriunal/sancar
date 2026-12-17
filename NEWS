@@ -1,3 +1,34 @@
+1.0.2 - December 17, 2026
+=========================
+
+Playing
+- While no game is played, the saved game takes the place of the logo in
+  the middle of the window, with the button to continue it and, below
+  it, the one to start a new game
+- The text of the start screen is larger, and its tips are shorter
+- The buttons for a new game, ending the game, undoing and redoing a
+  move, and pausing moved from the header bar to the main menu; their
+  shortcuts stay as they were
+- The mobile layout is used on windows up to 980sp wide, such as half of
+  a screen 1920 pixels wide
+- On a narrow window taller than wide, the molecule is below the board
+  rather than beside it, which leaves more room for the board
+- The description of the game, its summary and its search terms tell
+  how it is played and what it offers
+
+Under the hood
+- The Flatpak is built for release; a debug build tells the size of the
+  window and the layout chosen for it, to tune the layout
+- The notes for developers moved from the README to AGENTS.md
+
+
+1.0.1 - December 17, 2026
+=========================
+
+- The shadow at the outer corners of the walls fades out again, as in
+  GNOME Atomix, rather than ending in a hard square
+
+
 1.0.0 - December 17, 2026
 =========================
 

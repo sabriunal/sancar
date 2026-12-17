@@ -82,6 +82,26 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.0.2" date="2026-12-17" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>The saved game, with the buttons to continue it or to start a new game, is shown in the middle of the window</li>
+          <li>Larger text and shorter tips on the start screen</li>
+          <li>The game and move buttons moved from the header bar to the main menu, with the same shortcuts</li>
+          <li>The mobile layout is used on windows up to half of a large screen</li>
+          <li>On a narrow window taller than wide, the molecule is below the board</li>
+        </ul>
+      </description>
+    </release>
+    <release version="1.0.1" date="2026-12-17" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>The shadow at the outer corners of the walls fades out again, as in GNOME Atomix</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-17" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">
