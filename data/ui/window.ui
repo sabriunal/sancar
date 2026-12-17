@@ -550,10 +550,15 @@
         <setter object="content_box" property="margin-end">6</setter>
       </object>
     </child>
-    <!-- a phone held upright: the molecule goes below the board -->
+    <!-- a phone held upright, or a narrow window taller than wide: the
+         molecule goes below the board. Beside the board, the molecule
+         takes from its width; below, from its height. With the header
+         bar and the bottom bar taking some of the height, the board is
+         larger with the molecule below once the window is a little
+         taller than wide, at about 5/6 -->
     <child>
       <object class="AdwBreakpoint">
-        <condition>max-width: 600sp and max-aspect-ratio: 3/5</condition>
+        <condition>max-width: 600sp and max-aspect-ratio: 5/6</condition>
         <setter object="bottom_bar" property="visible">True</setter>
         <setter object="split_view" property="collapsed">True</setter>
         <setter object="content_box" property="orientation">vertical</setter>
