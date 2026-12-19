@@ -132,6 +132,7 @@ application have the prefix `Sancar`.
 | `src/core/undo.c` | The move history |
 | `src/core/level*.c`, `src/core/goal.c`, `src/core/playfield.c`, `src/core/tile.c`, `src/core/xml-util.c` | Loading levels, the molecule to build, and the board model |
 | `src/core/theme.c`, `src/core/theme-manager.c` | Loading themes: the size of their tiles, and which image files make a tile and with which opacity, without drawing them |
+| `src/core/file-util.c` | Reading the files of the user, which may be anything: only regular ones, up to a size |
 
 ### The GTK application
 
@@ -241,6 +242,19 @@ directory, so there they are in
 `themes`. A file that cannot be read is left out, with a warning that
 tells what is wrong in it.
 
+They may have been made by anyone, so nothing in them is trusted: the
+core reads them with `load_file` of `src/core/file-util.c`, not with the
+functions of GLib, and checks what both applications then use:
+
+- A level has at most 15 rows and columns, those of the floor, and atoms
+  in its goal. Its formula has no other markup than `<sub>` and `<sup>`;
+  one with other markup is shown as it is written
+- The images of a theme are SVG or PNG, in the directory of the themes,
+  and refer to no other files. Its tiles have at most 128 pixels on a
+  side, and its PNG images 1024
+- A text from a file is shown as plain text, not as markup: in QML with
+  `textFormat: Text.PlainText`
+
 ## Translations
 
 Turkish is the only translation (`po/tr.po`). The translations of the
@@ -308,7 +322,9 @@ A release changes the version in `meson.build`, adds its changes to
 its main changes and a link to `NEWS`, all with the same date, as
 `tests/check-release.py` checks. Its
 commit is tagged with the version alone, as `1.2.1`, with a tag that
-has a short message.
+has a short message and is signed (`git tag -s`), if the maintainer has
+a key for it, so that distributions can check where the sources come
+from.
 
 Once the release is published on GitHub, from its tag, the workflow
 `.github/workflows/release.yml` builds the Flatpaks of both
@@ -316,10 +332,32 @@ applications with their tests, and publishes on GitHub Pages a Flatpak
 repository signed with the key of GPG in the secret
 `FLATPAK_GPG_PRIVATE_KEY`, with a `.flatpakref` for each application
 and a page that tells how to install them; it adds their bundles and
-`.flatpakref` files to the release. `tools/flatpak-release.sh` does the
-work, from the templates in `data/flatpak/`, and can be run here with a
-key of one's own and a `file://` URL, to try the repository it makes.
-The repository is made anew for each release.
+`.flatpakref` files to the release. The key is only given to a job that
+signs what another one built, and that builds nothing itself.
+`tools/flatpak-release.sh` does the work, from the templates in
+`data/flatpak/`, and can be run here, as
+`tools/flatpak-release.sh all KEY-ID file:///some/folder`, with a key of
+one's own, to try the repository it makes. The repository is made anew
+for each release.
+
+The actions of the workflows are given by their commit, with their
+version in a comment; Dependabot asks for the new ones
+(`.github/dependabot.yml`).
+
+## Packaging for a distribution
+
+Both applications are built at once with
+`meson setup _build -Dgtk=enabled -Dqt=enabled`, where the development
+files of both toolkits are there. They share two files, which two
+packages cannot both have: the settings schema
+(`io.github.sabriunal.Sancar.gschema.xml`) and the Turkish translation
+(`sancar.mo`). These go into a package of their own, say `sancar-common`,
+that those of `sancar` and `sancar-qt` depend on.
+
+Outside of Flatpak, both applications use the same directory of the
+user, `~/.local/share/sancar`, and no sandbox holds them: what is said
+in [Levels and themes of your own](#levels-and-themes-of-your-own) is
+what keeps a file in it from doing harm.
 
 ## Working with coding agents
 

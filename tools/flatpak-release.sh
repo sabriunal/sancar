@@ -11,8 +11,15 @@
 # GitHub (.github/workflows/release.yml) runs it, and publishes the site
 # on GitHub Pages; it can be run here too, to look at what it makes.
 #
-# Usage: tools/flatpak-release.sh KEY-ID [URL]
+# Usage: tools/flatpak-release.sh build
+#        tools/flatpak-release.sh site KEY-ID [URL]
+#        tools/flatpak-release.sh all KEY-ID [URL]
 #
+#   build   builds the applications into repo/, without the key
+#   site    signs what is in repo/, and makes the site of it: the release
+#           workflow does it in a job of its own, so that nothing that is
+#           built or run for a build is near the key
+#   all     does both
 #   KEY-ID  the key of GPG the repository is signed with, from the
 #           keyring of GNUPGHOME, or of ~/.gnupg
 #   URL     where the site is published (by default that of GitHub
@@ -26,9 +33,20 @@
 
 set -e
 
-key=$1
-url=${2:-https://sabriunal.github.io/sancar}
-[ -n "$key" ] || { sed -n '/^# Usage/,/^# It writes/s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+usage ()
+{
+  sed -n '/^# Usage/,/^# It writes/s/^# \{0,1\}//p' "$0" >&2
+  exit 2
+}
+
+command=$1
+key=$2
+url=${3:-https://sabriunal.github.io/sancar}
+case "$command" in
+  build) ;;
+  site|all) [ -n "$key" ] || usage ;;
+  *) usage ;;
+esac
 
 APPS="io.github.sabriunal.Sancar io.github.sabriunal.Sancar-qt"
 BRANCH=stable
@@ -39,11 +57,15 @@ homedir=${GNUPGHOME:+--gpg-homedir=$GNUPGHOME}
 top=$(cd "$(dirname "$0")/.." && pwd)
 cd "$top"
 
-rm -rf repo _site
-for app in $APPS; do
-  # shellcheck disable=SC2086
-  $builder $BUILDER_ARGS --default-branch=$BRANCH --force-clean --repo=repo build-dir "$app.yaml"
-done
+if [ "$command" != site ]; then
+  rm -rf repo
+  for app in $APPS; do
+    # shellcheck disable=SC2086
+    $builder $BUILDER_ARGS --default-branch=$BRANCH --force-clean --repo=repo build-dir "$app.yaml"
+  done
+fi
+[ "$command" != build ] || exit 0
+rm -rf _site
 
 # The commits are signed here, not by flatpak-builder, so that the key is
 # used outside of its sandbox: those of the applications, and of their

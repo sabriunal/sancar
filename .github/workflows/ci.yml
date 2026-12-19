@@ -6,6 +6,11 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+# The actions are given by their commit, which a tag moved to another one
+# does not change; .github/dependabot.yml asks for their new versions.
 jobs:
   flatpak:
     name: Flatpak
@@ -22,8 +27,10 @@ jobs:
       volumes:
         - /var/lib/flatpak
     steps:
-      - uses: actions/checkout@v7
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
           manifest-path: io.github.sabriunal.Sancar.yaml
           bundle: sancar.flatpak
@@ -43,8 +50,10 @@ jobs:
       volumes:
         - /var/lib/flatpak
     steps:
-      - uses: actions/checkout@v7
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
           manifest-path: io.github.sabriunal.Sancar-qt.yaml
           bundle: sancar-qt.flatpak
@@ -62,7 +71,9 @@ jobs:
       volumes:
         - /var/lib/flatpak
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install the SDK
         run: |
           flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
