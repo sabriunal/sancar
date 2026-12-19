@@ -218,6 +218,25 @@ class Player:
         b.click('#resume')
         assert not b.shown('#resume')
 
+        # How far the atoms are from their places while they bounce, which is
+        # only for a moment: the page looks at them itself, in each frame
+        # after the last of them has slid to its place.
+        b.js('''window.bounces = [];
+            (function look() {
+              const atoms = [...document.querySelectorAll(".atom")];
+              const sliding = atoms.some(e => e.getAnimations().some(a => a instanceof CSSTransition));
+              if (document.querySelector(".bounce") && !sliding) {
+                const b = document.getElementById("board").getBoundingClientRect(), t = b.width / 15;
+                const off = (place, from, size, start) => Math.abs(place + size / 2 - start - (+from + 0.5) * t);
+                bounces.push(Math.max(...atoms.map(e => {
+                  const r = e.firstChild.getBoundingClientRect(), s = e.style;
+                  return Math.max(off(r.x, s.getPropertyValue("--c"), r.width, b.x),
+                                  off(r.y, s.getPropertyValue("--r"), r.height, b.y));
+                })));
+              }
+              requestAnimationFrame(look);
+            })();''')
+
         # the rest: the first with an arrow, the others with the keys
         for number, (atom, direction) in enumerate(moves[1:]):
             before = self.place(atom)
@@ -232,16 +251,10 @@ class Player:
                 self.settled(atom, self.place(atom))
                 b.until('!!document.querySelector(".arrow:not([hidden])")')
 
-        # the atoms bounce where they are
-        b.until('!!document.querySelector(".bounce")')
-        assert b.js('''const b = document.getElementById("board").getBoundingClientRect(), t = b.width / 15;
-            const off = (place, from, size, start) => Math.abs(place + size / 2 - start - (+from + 0.5) * t);
-            return [...document.querySelectorAll(".atom")].every(e => {
-              const r = e.firstChild.getBoundingClientRect(), s = e.style;
-              return off(r.x, s.getPropertyValue("--c"), r.width, b.x) < 2
-                && off(r.y, s.getPropertyValue("--r"), r.height, b.y) < 2; })''')
+        b.until('bounces.length > 0')
         self.shot('celebration')
         b.until('document.getElementById("title").textContent === "Methane"')
+        assert b.js('return Math.max(...bounces)') < 2, b.js('return bounces')
         score = int(b.text('#score'))
         assert 0 < score <= 300 and f'{score} points earned' in b.text('#toast'), b.text('#toast')
 
