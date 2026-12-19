@@ -86,6 +86,14 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.6" date="2026-12-19" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Sancar has a homepage of its own, which tells its version</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.5" date="2026-12-19" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

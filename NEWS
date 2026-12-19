@@ -1,3 +1,12 @@
+1.2.6 - December 19, 2026
+=========================
+
+Under the hood
+- The page of Sancar, https://sabriunal.github.io/sancar/, tells its
+  version, with its date and a link to what is new in it
+- That page is the homepage of both applications, in their metainfo and
+  their About dialogs, and that of the Flatpak repository
+
 1.2.5 - December 19, 2026
 =========================
 
