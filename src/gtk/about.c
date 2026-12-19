@@ -88,7 +88,7 @@ void atomix_about_present (GtkWidget *parent)
   adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about), VERSION);
   adw_about_dialog_set_comments (ADW_ABOUT_DIALOG (about), comments);
   adw_about_dialog_set_website (ADW_ABOUT_DIALOG (about), PACKAGE_URL);
-  adw_about_dialog_set_issue_url (ADW_ABOUT_DIALOG (about), PACKAGE_URL "/issues");
+  adw_about_dialog_set_issue_url (ADW_ABOUT_DIALOG (about), PACKAGE_BUG_URL);
   adw_about_dialog_set_license_type (ADW_ABOUT_DIALOG (about), GTK_LICENSE_GPL_2_0);
   adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (about),
                                   "© 1999–2005 Jens Finke, Guilherme de S. Pastore\n"

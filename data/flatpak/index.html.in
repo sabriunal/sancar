@@ -60,6 +60,8 @@
   .button.light { background: #fbf3ee; color: var(--wall-deep); }
   .button.ghost { color: #fbf3ee; box-shadow: inset 0 0 0 2px #fbf3ee99; }
   .button.solid { background: var(--accent); color: var(--accent-ink); }
+  .version { margin: 1.1rem 0 0; color: #f1dfd8; font-size: 0.95rem; }
+  .version a { color: inherit; }
   .molecule { width: 100%; max-width: 26rem; justify-self: center; filter: drop-shadow(0 16px 24px #0006); }
 
   /* the facts under the hero */
@@ -142,6 +144,8 @@
         <a class="button light" href="io.github.sabriunal.Sancar.flatpakref">Install for GNOME</a>
         <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref">Install for KDE</a>
       </div>
+      <p class="version">Version @VERSION@ · @DATE@ ·
+      <a href="https://github.com/sabriunal/sancar/releases/tag/@VERSION@">What’s new</a></p>
     </div>
     <!-- methanol, the molecule of the screenshots -->
     <svg class="molecule" viewBox="0 0 400 300" role="img" aria-label="A molecule of methanol, built of its atoms">

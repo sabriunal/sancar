@@ -2,7 +2,7 @@
 Title=Sancar
 Comment=Sancar, a puzzle game about atoms and molecules, made with GTK or with Qt
 Url=@URL@/repo/
-Homepage=https://github.com/sabriunal/sancar
+Homepage=@URL@/
 Icon=https://raw.githubusercontent.com/sabriunal/sancar/master/data/icons/io.github.sabriunal.Sancar.svg
 DefaultBranch=@BRANCH@
 GPGKey=@GPGKEY@

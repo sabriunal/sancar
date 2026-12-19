@@ -76,7 +76,7 @@ static KAboutData aboutData ()
                                     "© 2026 Sabri Ünal"),
                     aboutText (),
                     QStringLiteral (PACKAGE_URL),
-                    QStringLiteral (PACKAGE_URL "/issues"));
+                    QStringLiteral (PACKAGE_BUG_URL));
   QString translators = qs (_("translator-credits"));
 
   about.setLicense (KAboutLicense::GPL_V2, KAboutLicense::OrLaterVersions);

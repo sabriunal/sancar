@@ -89,9 +89,13 @@ cp data/icons/io.github.sabriunal.Sancar.svg \
    data/screenshots/gtk_desktop-light.png data/screenshots/gtk_desktop-dark.png \
    data/screenshots/qt_desktop-light.png data/screenshots/qt_desktop-dark.png _site/images/
 gpg_key=$(gpg ${GNUPGHOME:+--homedir "$GNUPGHOME"} --export "$key" | base64 -w0)
+# the version and its date, from the first line of NEWS: "1.2.5 - December 19, 2026"
+version=$(sed -n '1s/ - .*//p' NEWS)
+date=$(sed -n '1s/.* - //p' NEWS)
 for template in data/flatpak/*.in; do
   name=$(basename "$template" .in)
   sed -e "s|@URL@|$url|g" -e "s|@BRANCH@|$BRANCH|g" -e "s|@FLATHUB@|$FLATHUB|g" \
+      -e "s|@VERSION@|$version|g" -e "s|@DATE@|$date|g" \
       -e "s|@GPGKEY@|$gpg_key|g" "$template" > "_site/$name"
 done
 for app in $APPS; do
