@@ -1,3 +1,21 @@
+1.3.0 - December 19, 2026
+=========================
+
+New features
+- Sancar can be played in the browser, at
+  https://sabriunal.github.io/sancar/play/, on a computer or on a phone:
+  with the same levels, themes and points, in English and in Turkish,
+  with the mouse, by touch or with the keys. The best scores, the best
+  times and the game in progress are kept in the browser, and the page
+  can be installed and played without a network
+
+Under the hood
+- The rules of the game in the browser are compared with those of the
+  applications on every level, and its page is played in Firefox, by the
+  tests
+- The page of Sancar has a button to play in the browser, and the game
+  there is published with each release
+
 1.2.6 - December 19, 2026
 =========================
 
