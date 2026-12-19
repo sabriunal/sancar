@@ -120,8 +120,9 @@ PlayField *level_get_scenario (Level *level)
 
   ---------------------------------------------------------------*/
 
-/* the most rows and columns of a play field */
-#define LEVEL_MAX_SIDE 100
+/* the most rows and columns of a play field: those of the floor of the
+ * board, which a larger level would not fit on */
+#define LEVEL_MAX_SIDE 15
 
 /* What is read of the level so far. All of it belongs to the level or to
  * this, so that nothing is lost when the file is wrong half way. */
@@ -184,6 +185,108 @@ static void set_misplaced_error (GMarkupParseContext  *context,
                "line %d: <%s> is out of place", line, element_name);
 }
 
+/* The formula is markup, which both interfaces show as such: its
+ * subscripts and superscripts, and nothing else. A level may come from
+ * anywhere, and other markup could have an image loaded from the network,
+ * or links in it. */
+typedef struct
+{
+  GString *markup;
+  gboolean in_formula;
+  gboolean in_script;
+} FormulaParser;
+
+static void formula_start_element (GMarkupParseContext  *context,
+                                   const gchar          *element_name,
+                                   const gchar         **attribute_names,
+                                   const gchar         **attribute_values,
+                                   gpointer              user_data,
+                                   GError              **error)
+{
+  FormulaParser *parser = user_data;
+
+  if (!parser->in_formula && g_str_equal (element_name, "formula"))
+    parser->in_formula = TRUE;
+  else if (parser->in_formula && !parser->in_script && attribute_names[0] == NULL &&
+           (g_str_equal (element_name, "sub") || g_str_equal (element_name, "sup")))
+    {
+      parser->in_script = TRUE;
+      g_string_append_printf (parser->markup, "<%s>", element_name);
+    }
+  else
+    g_set_error (error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
+                 "<%s> is out of place", element_name);
+}
+
+static void formula_end_element (GMarkupParseContext  *context,
+                                 const gchar          *element_name,
+                                 gpointer              user_data,
+                                 GError              **error)
+{
+  FormulaParser *parser = user_data;
+
+  if (parser->in_script)
+    {
+      parser->in_script = FALSE;
+      g_string_append_printf (parser->markup, "</%s>", element_name);
+    }
+  else
+    parser->in_formula = FALSE;
+}
+
+static void formula_text (GMarkupParseContext  *context,
+                          const gchar          *text,
+                          gsize                 text_len,
+                          gpointer              user_data,
+                          GError              **error)
+{
+  FormulaParser *parser = user_data;
+  g_autofree gchar *escaped = g_markup_escape_text (text, text_len);
+
+  g_string_append (parser->markup, escaped);
+}
+
+/* the formula with no other markup than <sub> and <sup>; one that has
+ * other markup, or that is not markup at all, is shown as it is written */
+static gchar *clean_formula (const gchar *formula)
+{
+  static const GMarkupParser formula_parser = {
+    formula_start_element, formula_end_element, formula_text, NULL, NULL
+  };
+  g_autoptr (GString) markup = g_string_new (NULL);
+  g_autofree gchar *document = NULL;
+  FormulaParser parser = { markup, FALSE, FALSE };
+  GMarkupParseContext *context;
+  gboolean parsed;
+
+  if (formula == NULL)
+    return g_strdup ("");
+
+  document = g_strconcat ("<formula>", formula, "</formula>", NULL);
+  context = g_markup_parse_context_new (&formula_parser, 0, &parser, NULL);
+  parsed = g_markup_parse_context_parse (context, document, -1, NULL) &&
+           g_markup_parse_context_end_parse (context, NULL);
+  g_markup_parse_context_free (context);
+
+  return parsed ? g_strdup (markup->str) : g_markup_escape_text (formula, -1);
+}
+
+static gboolean has_atoms (PlayField *pf)
+{
+  guint row, col;
+
+  for (row = 0; row < playfield_get_n_rows (pf); row++)
+    for (col = 0; col < playfield_get_n_cols (pf); col++)
+      {
+        g_autoptr (Tile) tile = playfield_get_tile (pf, row, col);
+
+        if (tile != NULL && tile_get_tile_type (tile) == TILE_TYPE_ATOM)
+          return TRUE;
+      }
+
+  return FALSE;
+}
+
 static PlayField **level_playfield (Level *level, const gchar *element_name)
 {
   if (!g_strcmp0 (element_name, "environment"))
@@ -224,8 +327,8 @@ static void level_parser_start_element (GMarkupParseContext  *context,
           return;
         }
       parser->level->name = g_strdup (name);
-      parser->level->formula = g_strdup (get_attribute_value ("formula", attribute_names,
-                                                              attribute_values));
+      parser->level->formula = clean_formula (get_attribute_value ("formula", attribute_names,
+                                                                   attribute_values));
     }
   else if (field != NULL)
     {
@@ -386,6 +489,13 @@ Level *level_new_from_data (const gchar *data, gsize length, GError **error)
     {
       g_set_error (error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
                    "the scenario is not as large as the environment");
+      return NULL;
+    }
+
+  if (!has_atoms (level->goal))
+    {
+      g_set_error (error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
+                   "the goal has no atoms");
       return NULL;
     }
 

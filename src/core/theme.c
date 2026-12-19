@@ -18,6 +18,7 @@
  */
 
 #include <gio/gio.h>
+#include "file-util.h"
 #include "theme.h"
 #include "theme-private.h"
 
@@ -144,7 +145,8 @@ static gboolean parse_svg_length (const gchar *text, gdouble *pixels)
     return FALSE;
 
   value = g_ascii_strtod (text, &end);
-  if (end == text || value <= 0)
+  /* not a number is not larger than 0 either */
+  if (end == text || !(value > 0))
     return FALSE;
 
   g_strstrip (end);
@@ -223,7 +225,8 @@ static gboolean read_svg_size (const gchar *data, gsize length, gint *width, gin
   g_markup_parse_context_parse (context, data, length, NULL);
   g_markup_parse_context_free (context);
 
-  if (!size.found)
+  /* before they are made whole numbers, which may not hold them */
+  if (!size.found || !(size.width <= THEME_MAX_TILE_SIZE && size.height <= THEME_MAX_TILE_SIZE))
     return FALSE;
 
   *width = (gint) ceil (size.width);
@@ -247,9 +250,21 @@ static gboolean read_png_size (const guchar *data, gsize length, gint *width, gi
   return *width > 0 && *height > 0;
 }
 
-/* Reads the size of an SVG or PNG image from its file, without drawing
- * it: the size an SVG image gives itself, or else that of its view box,
- * and the size of a PNG image in pixels. */
+/* the largest file of an image, in bytes */
+#define IMAGE_MAX_FILE_SIZE (4 * 1024 * 1024)
+
+/* the largest side of a PNG image, in pixels: it is scaled to the size the
+ * tiles are drawn at, which is not larger */
+#define IMAGE_MAX_SIZE 1024
+
+static gboolean is_svg (const gchar *uri)
+{
+  return g_str_has_suffix (uri, ".svg");
+}
+
+/* Reads the size of the tiles of a theme from the file of an SVG or PNG
+ * image, without drawing it: the size an SVG image gives itself, or else
+ * that of its view box, and the size of a PNG image in pixels. */
 gboolean theme_read_image_size (const gchar *uri, gint *width, gint *height)
 {
   g_autoptr (GFile) file = NULL;
@@ -257,25 +272,71 @@ gboolean theme_read_image_size (const gchar *uri, gint *width, gint *height)
   g_autofree gchar *data = NULL;
   gsize length;
   gboolean read;
+  gint w = 0, h = 0;
 
   g_return_val_if_fail (uri != NULL, FALSE);
 
   file = g_file_new_for_uri (uri);
-  if (!g_file_load_contents (file, NULL, &data, &length, NULL, &error))
+  if (!load_file (file, IMAGE_MAX_FILE_SIZE, &data, &length, &error))
     {
       g_warning ("Couldn’t read image %s: %s", uri, error->message);
       return FALSE;
     }
 
-  if (g_str_has_suffix (uri, ".svg"))
-    read = read_svg_size (data, length, width, height);
+  if (is_svg (uri))
+    read = read_svg_size (data, length, &w, &h);
   else
-    read = read_png_size ((const guchar *) data, length, width, height);
+    read = read_png_size ((const guchar *) data, length, &w, &h);
 
-  if (!read)
-    g_warning ("Couldn’t read the size of image %s: it must be SVG or PNG", uri);
+  if (!read || w > THEME_MAX_TILE_SIZE || h > THEME_MAX_TILE_SIZE)
+    {
+      g_warning ("Couldn’t read the size of image %s: it must be SVG or PNG, of at most %d × %d pixels",
+                 uri, THEME_MAX_TILE_SIZE, THEME_MAX_TILE_SIZE);
+      return FALSE;
+    }
 
-  return read;
+  *width = w;
+  *height = h;
+  return TRUE;
+}
+
+gboolean theme_image_is_svg (Theme *theme, GQuark id)
+{
+  const gchar *uri = theme_get_image_uri (theme, id);
+
+  return uri != NULL && is_svg (uri);
+}
+
+GBytes *theme_load_image (Theme *theme, GQuark id, GError **error)
+{
+  const gchar *uri = theme_get_image_uri (theme, id);
+  g_autoptr (GFile) file = NULL;
+  g_autofree gchar *data = NULL;
+  gsize length;
+  gint width, height;
+
+  if (uri == NULL)
+    {
+      g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND, "the theme has no such image");
+      return NULL;
+    }
+
+  file = g_file_new_for_uri (uri);
+  if (!load_file (file, IMAGE_MAX_FILE_SIZE, &data, &length, error))
+    return NULL;
+
+  /* what is not PNG is not given to the decoders of other images, and a
+   * large one is not decoded: a small file may hold it */
+  if (!is_svg (uri) &&
+      (!read_png_size ((const guchar *) data, length, &width, &height) ||
+       width > IMAGE_MAX_SIZE || height > IMAGE_MAX_SIZE))
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+                   "it must be SVG, or PNG of at most %d × %d pixels", IMAGE_MAX_SIZE, IMAGE_MAX_SIZE);
+      return NULL;
+    }
+
+  return g_bytes_new_take (g_steal_pointer (&data), length);
 }
 
 /*=================================================================
@@ -297,8 +358,9 @@ gboolean theme_apply_decoration (Theme *theme, Tile *tile)
   g_return_val_if_fail (IS_THEME (theme), FALSE);
   g_return_val_if_fail (IS_TILE (tile), FALSE);
 
+  /* a tile of a level may have an image the theme does not have */
   ti = g_datalist_id_get_data (&theme->images, tile_get_base_id (tile));
-  if (ti->decorations == NULL)
+  if (ti == NULL || ti->decorations == NULL)
     return FALSE;
 
   n_decorations = g_slist_length (ti->decorations);

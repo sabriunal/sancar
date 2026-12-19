@@ -119,6 +119,8 @@ Kirigami.Dialog {
                 Controls.Label {
                     Layout.fillWidth: true
                     visible: !row.modelData.isNew
+                    // a name is not markup
+                    textFormat: Text.PlainText
                     text: row.modelData.player
                     elide: Text.ElideRight
                 }

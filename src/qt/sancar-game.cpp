@@ -384,7 +384,7 @@ SancarGame::~SancarGame ()
 Theme *SancarGame::theme (const QString &name) const
 {
   if (name == fromUtf8 (theme_get_name (m_theme)))
-    return m_theme;
+    return THEME (g_object_ref (m_theme));
 
   /* an image of a theme no longer shown */
   return theme_manager_get_theme (m_tm, name.toUtf8 ().constData ());

@@ -34,33 +34,36 @@ TileImageProvider::TileImageProvider (SancarGame *game)
 
 /* The contents of an image file. The URI may be one of GIO: the themes
  * built into the application are in its resources. */
-QByteArray TileImageProvider::fileContents (const QString &uri)
+/* the contents of the file of an image of the theme, empty if it cannot
+ * be read */
+QByteArray TileImageProvider::fileContents (Theme *theme, GQuark id)
 {
-  auto found = m_files.constFind (uri);
+  const gchar *uri = theme_get_image_uri (theme, id);
+  QString key = QString::fromUtf8 (uri);
+  auto found = m_files.constFind (key);
 
   if (found != m_files.constEnd ())
     return *found;
 
-  g_autoptr (GFile) file = g_file_new_for_uri (uri.toUtf8 ().constData ());
   g_autoptr (GError) error = nullptr;
-  g_autofree gchar *data = nullptr;
-  gsize length = 0;
+  g_autoptr (GBytes) bytes = theme_load_image (theme, id, &error);
   QByteArray contents;
 
-  if (g_file_load_contents (file, nullptr, &data, &length, nullptr, &error))
-    contents = QByteArray (data, (qsizetype) length);
+  if (bytes != nullptr)
+    contents = QByteArray (static_cast<const char *> (g_bytes_get_data (bytes, nullptr)),
+                           (qsizetype) g_bytes_get_size (bytes));
   else
-    g_warning ("Couldn’t load image %s: %s", uri.toUtf8 ().constData (), error->message);
+    g_warning ("Couldn’t load image %s: %s", uri, error->message);
 
   /* an image that cannot be read is not tried again */
-  m_files.insert (uri, contents);
+  m_files.insert (key, contents);
   return contents;
 }
 
 QImage TileImageProvider::requestImage (const QString &id, QSize *size, const QSize &requestedSize)
 {
   int slash = id.indexOf (QLatin1Char ('/'));
-  Theme *theme = m_game->theme (id.left (slash));
+  g_autoptr (Theme) theme = m_game->theme (id.left (slash));
   QSize imageSize = requestedSize;
   gint tileWidth = 0, tileHeight = 0;
 
@@ -81,25 +84,30 @@ QImage TileImageProvider::requestImage (const QString &id, QSize *size, const QS
   for (const QString &name : names)
     {
       GQuark quark = g_quark_from_string (name.toUtf8 ().constData ());
-      const gchar *uri = theme_get_image_uri (theme, quark);
       QByteArray contents;
 
-      if (uri == nullptr)
+      if (theme_get_image_uri (theme, quark) == nullptr)
         continue;
 
-      contents = fileContents (QString::fromUtf8 (uri));
+      contents = fileContents (theme, quark);
       if (contents.isEmpty ())
         continue;
 
       painter.setOpacity (theme_get_image_alpha (theme, quark) / 255.0);
-      if (g_str_has_suffix (uri, ".svg"))
+      if (theme_image_is_svg (theme, quark))
         {
-          QSvgRenderer renderer (contents);
+          /* without the filters and what else is not in SVG Tiny: the
+           * themes of Sancar do not need it, and one made by anyone could
+           * misuse it */
+          QSvgRenderer renderer;
 
-          renderer.render (&painter, QRectF (QPointF (0, 0), imageSize));
+          renderer.setOptions (QtSvg::Tiny12FeaturesOnly);
+          if (renderer.load (contents))
+            renderer.render (&painter, QRectF (QPointF (0, 0), imageSize));
         }
       else
-        painter.drawImage (QRectF (QPointF (0, 0), imageSize), QImage::fromData (contents));
+        /* only as PNG, not with the decoders of other images Qt has */
+        painter.drawImage (QRectF (QPointF (0, 0), imageSize), QImage::fromData (contents, "PNG"));
     }
   painter.end ();
 

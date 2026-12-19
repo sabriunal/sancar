@@ -20,10 +20,12 @@
 #include <QHash>
 #include <QQuickImageProvider>
 
+#include "core.h"
+
 class SancarGame;
 
 /* Draws the images of the themes for QML, as theme-gtk.c does for GTK:
- * SVG images with Qt SVG, other images as Qt reads them. The id of an
+ * SVG images with Qt SVG, PNG ones as Qt reads them. The id of an
  * image is the name of a theme and the images to draw, one over the
  * other, separated by commas: "default/floor,wall-horizontal". */
 class TileImageProvider : public QQuickImageProvider
@@ -34,7 +36,7 @@ public:
   QImage requestImage (const QString &id, QSize *size, const QSize &requestedSize) override;
 
 private:
-  QByteArray fileContents (const QString &uri);
+  QByteArray fileContents (Theme *theme, GQuark id);
 
   SancarGame *m_game;
   QHash<QString, QByteArray> m_files;  /* the contents of the image files read */

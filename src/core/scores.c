@@ -15,10 +15,20 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
+#include "file-util.h"
 #include "scores.h"
 
 #include <errno.h>
+#include <fcntl.h>
 #include <string.h>
+#include <sys/file.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include <glib/gstdio.h>
+
+/* the largest file of scores that is read, in bytes: some 400000 games */
+#define SCORES_MAX_FILE_SIZE (16 * 1024 * 1024)
 
 struct _AtomixScores
 {
@@ -33,6 +43,7 @@ G_DEFINE_FINAL_TYPE (AtomixScores, atomix_scores, G_TYPE_OBJECT)
 static void score_free (AtomixScore *score)
 {
   g_free (score->user);
+  g_free (score->line);
   g_free (score);
 }
 
@@ -42,7 +53,9 @@ static AtomixScore *score_new (glong points, gint64 time, const gchar *user)
 
   score->score = points;
   score->time = time;
-  score->user = g_strdup (user);
+  /* a name that is not UTF-8 cannot be shown */
+  score->user = g_utf8_make_valid (user, -1);
+  score->line = NULL;
   return score;
 }
 
@@ -73,6 +86,25 @@ static AtomixScore *parse_line (const gchar *line)
   return score_new ((glong) points, time, tokens[2] != NULL ? tokens[2] : g_get_real_name ());
 }
 
+/* what is in the file, or NULL with an error */
+static gchar *read_contents (AtomixScores *self, GError **error)
+{
+  g_autoptr (GFile) file = g_file_new_for_path (self->path);
+  gchar *contents;
+  gsize length, i;
+
+  if (!load_file (file, SCORES_MAX_FILE_SIZE, &contents, &length, error))
+    return NULL;
+
+  /* zero bytes, which a crash of the system may leave in a file, would
+   * hide the lines after them */
+  for (i = 0; i < length; i++)
+    if (contents[i] == '\0')
+      contents[i] = '\n';
+
+  return contents;
+}
+
 static void load (AtomixScores *self)
 {
   g_autofree gchar *contents = NULL;
@@ -80,9 +112,10 @@ static void load (AtomixScores *self)
   g_auto (GStrv) lines = NULL;
   gint i;
 
-  if (!g_file_get_contents (self->path, &contents, NULL, &error))
+  contents = read_contents (self, &error);
+  if (contents == NULL)
     {
-      if (!g_error_matches (error, G_FILE_ERROR, G_FILE_ERROR_NOENT))
+      if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
         g_warning ("Couldn’t read the scores: %s", error->message);
       return;
     }
@@ -97,7 +130,10 @@ static void load (AtomixScores *self)
 
       score = parse_line (lines[i]);
       if (score != NULL)
-        g_ptr_array_add (self->scores, score);
+        {
+          score->line = g_strconcat (lines[i], "\n", NULL);
+          g_ptr_array_add (self->scores, score);
+        }
       else
         g_warning ("Couldn’t read the score “%s” in %s", lines[i], self->path);
     }
@@ -168,23 +204,94 @@ gboolean atomix_scores_is_best (AtomixScores *self, AtomixScore *score, guint n)
   return g_ptr_array_find (best, score, NULL);
 }
 
+static gboolean set_error_from_errno (GError **error, const gchar *what, const gchar *path)
+{
+  gint errsv = errno;
+
+  g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (errsv),
+               "Couldn’t %s %s: %s", what, path, g_strerror (errsv));
+  return FALSE;
+}
+
+/* The directories that are made are the user's alone, as the base
+ * directories of XDG are to be, and so is the file, with the name of the
+ * user in it. */
 static gboolean make_dir (AtomixScores *self, GError **error)
 {
   g_autofree gchar *dir = g_path_get_dirname (self->path);
 
-  if (g_mkdir_with_parents (dir, 0755) == 0)
+  if (g_mkdir_with_parents (dir, 0700) == 0)
     return TRUE;
 
-  g_set_error (error, G_FILE_ERROR, g_file_error_from_errno (errno),
-               "Couldn’t create %s: %s", dir, g_strerror (errno));
-  return FALSE;
+  return set_error_from_errno (error, "create", dir);
+}
+
+/* Keeps the other application from writing the file meanwhile, until the
+ * descriptor that is returned is closed. It is the directory that is
+ * locked, as the file is replaced when a name is written. The lock is only
+ * waited for shortly: a score is better written without it than not. */
+static gint lock_dir (AtomixScores *self)
+{
+  g_autofree gchar *dir = g_path_get_dirname (self->path);
+  gint fd = g_open (dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC, 0);
+  gint tries;
+
+  for (tries = 0; fd >= 0 && tries < 20; tries++)
+    {
+      if (flock (fd, LOCK_EX | LOCK_NB) == 0 || errno != EWOULDBLOCK)
+        break;
+      g_usleep (5000);
+    }
+
+  return fd;
+}
+
+/* adds a line to the end of the file, which is made if there is none */
+static gboolean append_line (AtomixScores *self, const gchar *line, GError **error)
+{
+  g_autofree gchar *on_new_line = NULL;
+  g_autofd gint fd = -1;
+  struct stat info;
+  gsize left;
+  gchar last;
+
+  fd = g_open (self->path, O_RDWR | O_APPEND | O_CREAT | O_NONBLOCK | O_NOCTTY | O_CLOEXEC, 0600);
+  if (fd < 0 || fstat (fd, &info) != 0)
+    return set_error_from_errno (error, "open", self->path);
+  if (!S_ISREG (info.st_mode))
+    {
+      errno = EINVAL;
+      return set_error_from_errno (error, "write to", self->path);
+    }
+  /* the files of the earlier versions could be read by others */
+  if ((info.st_mode & 077) != 0)
+    fchmod (fd, 0600);
+
+  /* the last line may have been written only in part */
+  if (info.st_size > 0 && pread (fd, &last, 1, info.st_size - 1) == 1 && last != '\n')
+    line = on_new_line = g_strconcat ("\n", line, NULL);
+
+  left = strlen (line);
+  while (left > 0)
+    {
+      gssize n = write (fd, line, left);
+
+      if (n < 0 && errno != EINTR)
+        return set_error_from_errno (error, "write to", self->path);
+      if (n > 0)
+        {
+          line += n;
+          left -= n;
+        }
+    }
+
+  return TRUE;
 }
 
 AtomixScore *atomix_scores_add (AtomixScores *self, glong points, GError **error)
 {
-  g_autoptr (GFile) file = NULL;
-  g_autoptr (GFileOutputStream) stream = NULL;
   g_autofree gchar *line = NULL;
+  g_autofd gint lock = -1;
   AtomixScore *score;
 
   g_return_val_if_fail (ATOMIX_IS_SCORES (self), NULL);
@@ -195,21 +302,37 @@ AtomixScore *atomix_scores_add (AtomixScores *self, glong points, GError **error
   if (!make_dir (self, error))
     return score;
 
-  file = g_file_new_for_path (self->path);
+  lock = lock_dir (self);
   line = score_to_line (score);
-  stream = g_file_append_to (file, G_FILE_CREATE_NONE, NULL, error);
-  if (stream != NULL)
-    g_output_stream_write_all (G_OUTPUT_STREAM (stream), line, strlen (line), NULL, NULL, error);
+  if (append_line (self, line, error))
+    score->line = g_steal_pointer (&line);
 
   return score;
+}
+
+/* where the last of the lines that are equal to the given one starts */
+static gchar *find_line (gchar *contents, const gchar *line)
+{
+  gchar *found = NULL, *at;
+
+  for (at = strstr (contents, line); at != NULL; at = strstr (at + 1, line))
+    if (at == contents || at[-1] == '\n')
+      found = at;
+
+  return found;
 }
 
 gboolean atomix_scores_set_user (AtomixScores *self, AtomixScore *score,
                                  const gchar *user, GError **error)
 {
   g_autoptr (GString) contents = NULL;
+  g_autoptr (GError) read_error = NULL;
   g_autofree gchar *name = NULL;
-  guint i;
+  g_autofree gchar *old_contents = NULL;
+  g_autofree gchar *line = NULL;
+  g_autofd gint lock = -1;
+  gchar *found = NULL;
+  gsize at;
 
   g_return_val_if_fail (ATOMIX_IS_SCORES (self), FALSE);
   g_return_val_if_fail (g_ptr_array_find (self->scores, score, NULL), FALSE);
@@ -223,16 +346,45 @@ gboolean atomix_scores_set_user (AtomixScores *self, AtomixScore *score,
   g_free (score->user);
   score->user = g_steal_pointer (&name);
 
-  contents = g_string_new (NULL);
-  for (i = 0; i < self->scores->len; i++)
-    {
-      g_autofree gchar *line = score_to_line (g_ptr_array_index (self->scores, i));
+  if (!make_dir (self, error))
+    return FALSE;
 
-      g_string_append (contents, line);
+  /* Only the line of this score is changed in the file as it is now: the
+   * other application may have added scores to it since it was read. A
+   * file that cannot be read is left as it is. */
+  lock = lock_dir (self);
+  old_contents = read_contents (self, &read_error);
+  if (old_contents == NULL && !g_error_matches (read_error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
+    {
+      g_propagate_error (error, g_steal_pointer (&read_error));
+      return FALSE;
     }
 
-  return make_dir (self, error)
-    && g_file_set_contents (self->path, contents->str, contents->len, error);
+  contents = g_string_new (old_contents);
+  if (contents->len > 0 && contents->str[contents->len - 1] != '\n')
+    g_string_append_c (contents, '\n');
+  if (score->line != NULL)
+    found = find_line (contents->str, score->line);
+  if (found != NULL)
+    {
+      at = found - contents->str;
+      g_string_erase (contents, at, strlen (score->line));
+    }
+  else
+    at = contents->len;
+
+  line = score_to_line (score);
+  g_string_insert (contents, at, line);
+  /* a file that is there gives its permissions to the new one */
+  if (old_contents != NULL)
+    g_chmod (self->path, 0600);
+  if (!g_file_set_contents_full (self->path, contents->str, contents->len,
+                                 G_FILE_SET_CONTENTS_CONSISTENT, 0600, error))
+    return FALSE;
+
+  g_free (score->line);
+  score->line = g_steal_pointer (&line);
+  return TRUE;
 }
 
 static void atomix_scores_finalize (GObject *object)

@@ -187,12 +187,36 @@ static void test_add_walls (void)
   g_assert_false (playfield_find_slide (sce, 1, 1, 0, 1, &row, &col));
 }
 
+/* a play field given another size keeps the tiles it still has room for
+ * at their place */
+static void test_resize (void)
+{
+  const gchar *map[] = { "H.O", ".#.", "N.C", NULL };
+  g_autoptr (PlayField) pf = field_from_map (map);
+  g_autoptr (Tile) left_out = playfield_get_tile (pf, 2, 2);
+
+  playfield_set_matrix_size (pf, 2, 5);
+  g_assert_cmpuint (playfield_get_n_rows (pf), ==, 2);
+  g_assert_cmpuint (playfield_get_n_cols (pf), ==, 5);
+  g_assert_cmpint (type_at (pf, 0, 0), ==, TILE_TYPE_ATOM);
+  g_assert_cmpint (type_at (pf, 0, 2), ==, TILE_TYPE_ATOM);
+  g_assert_cmpint (type_at (pf, 1, 1), ==, TILE_TYPE_WALL);
+  g_assert_cmpint (type_at (pf, 1, 0), ==, TILE_TYPE_NONE);
+  g_assert_cmpint (type_at (pf, 1, 4), ==, TILE_TYPE_NONE);
+  /* only the test has the tile that was left out */
+  g_assert_cmpuint (G_OBJECT (left_out)->ref_count, ==, 1);
+
+  playfield_set_matrix_size (pf, 1, 1);
+  g_assert_cmpint (type_at (pf, 0, 0), ==, TILE_TYPE_ATOM);
+}
+
 int main (int argc, char *argv[])
 {
   g_test_init (&argc, &argv, NULL);
 
   g_test_add_func ("/playfield/set-get", test_set_get);
   g_test_add_func ("/playfield/copy", test_copy);
+  g_test_add_func ("/playfield/resize", test_resize);
   g_test_add_func ("/playfield/swap", test_swap);
   g_test_add_func ("/playfield/slide", test_slide);
   g_test_add_func ("/playfield/slide-edge", test_slide_edge);

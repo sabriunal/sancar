@@ -284,6 +284,7 @@
                               <object class="GtkLabel" id="resume_molecule">
                                 <property name="xalign">0</property>
                                 <property name="wrap">True</property>
+                                <property name="wrap-mode">word-char</property>
                                 <property name="max-width-chars">14</property>
                                 <layout>
                                   <property name="column">1</property>
@@ -483,6 +484,7 @@
                           <object class="GtkLabel" id="molecule_value">
                             <property name="xalign">0</property>
                             <property name="wrap">True</property>
+                            <property name="wrap-mode">word-char</property>
                             <property name="max-width-chars">14</property>
                             <layout>
                               <property name="column">1</property>
@@ -493,6 +495,9 @@
                         <child>
                           <object class="GtkLabel" id="formula_value">
                             <property name="xalign">0</property>
+                            <property name="wrap">True</property>
+                            <property name="wrap-mode">word-char</property>
+                            <property name="max-width-chars">14</property>
                             <layout>
                               <property name="column">1</property>
                               <property name="row">2</property>

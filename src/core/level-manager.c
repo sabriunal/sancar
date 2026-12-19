@@ -20,12 +20,16 @@
 #include "config.h"
 
 #include <gio/gio.h>
+#include "file-util.h"
 #include "level-manager.h"
 #include "level-private.h"
 #include "xml-util.h"
 
 /* where the levels that come with Sancar are */
 #define LEVEL_RESOURCE_URI "resource://" RESOURCE_PATH "/level"
+
+/* the largest file of a level, in bytes: those of Sancar have some 10 KiB */
+#define LEVEL_MAX_FILE_SIZE (1024 * 1024)
 
 static void search_level_in_dir (LevelManager *lm, GFile *dir);
 static gchar *lookup_level_name (const gchar *uri);
@@ -351,7 +355,7 @@ static Level *load_level (const gchar *uri)
   g_return_val_if_fail (uri != NULL, NULL);
 
   level_file = g_file_new_for_uri (uri);
-  if (!g_file_load_contents (level_file, NULL, &level_contents, &level_length, NULL, &error))
+  if (!load_file (level_file, LEVEL_MAX_FILE_SIZE, &level_contents, &level_length, &error))
     {
       g_warning ("Couldn’t read the level %s: %s", uri, error->message);
       return NULL;

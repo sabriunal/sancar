@@ -53,10 +53,14 @@ ColumnLayout {
             Value { text: Game.levelNumber }
 
             Name { text: i18n("Molecule:") }
-            Value { text: Game.levelName }
+            Value {
+                textFormat: Text.PlainText
+                text: Game.levelName
+            }
 
             Name { text: i18n("Formula:") }
-            // the numbers of the formula are subscripts
+            // the numbers of the formula are subscripts; the core leaves no
+            // other markup in it
             Value {
                 textFormat: Text.RichText
                 text: Game.levelFormula

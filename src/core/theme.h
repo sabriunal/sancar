@@ -47,6 +47,15 @@ GArray *theme_get_tile_layers (Theme * theme, Tile * tile);
 const gchar *theme_get_image_uri (Theme * theme, GQuark id);
 gint theme_get_image_alpha (Theme * theme, GQuark id);
 
+/* Reads the file of an image, to be drawn: a regular file that is an SVG
+ * image, or a PNG one that is not too large; NULL with an error if it is
+ * neither. An SVG image is to be drawn without the files it may refer
+ * to. */
+GBytes *theme_load_image (Theme * theme, GQuark id, GError ** error);
+
+/* if an image is SVG, and not PNG */
+gboolean theme_image_is_svg (Theme * theme, GQuark id);
+
 void theme_get_tile_size (Theme * theme, gint * width, gint * height);
 gchar *theme_get_name (Theme * theme);
 

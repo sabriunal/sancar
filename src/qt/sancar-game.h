@@ -192,6 +192,7 @@ public:
   QStringList arrowSources () const;
 
   /* the theme of the given name, for the images */
+  /* the theme, with a reference for the caller; null if there is none */
   Theme *theme (const QString &name) const;
 
   Q_INVOKABLE void newGame ();

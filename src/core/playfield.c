@@ -20,8 +20,8 @@
 
 #include <string.h>
 
-Tile *get_tile (PlayField *pf, gint row, gint col);
-void set_tile (PlayField *pf, guint row, guint col, Tile *tile);
+static Tile *get_tile (PlayField *pf, guint row, guint col);
+static void set_tile (PlayField *pf, guint row, guint col, Tile *new_tile);
 
 static void playfield_finalize (GObject *object);
 
@@ -72,21 +72,20 @@ PlayField *playfield_new (void)
   return pf;
 }
 
-Tile *get_tile (PlayField *pf, gint row, gint col)
+static Tile *get_tile (PlayField *pf, guint row, guint col)
 {
-
   g_return_val_if_fail (IS_PLAYFIELD (pf), NULL);
+  g_return_val_if_fail (row < pf->n_rows && col < pf->n_cols, NULL);
 
   return pf->matrix[row * pf->n_cols + col];
 }
 
-void set_tile (PlayField *pf, guint row, guint col, Tile *new_tile)
+static void set_tile (PlayField *pf, guint row, guint col, Tile *new_tile)
 {
   Tile *tile;
 
   g_return_if_fail (IS_PLAYFIELD (pf));
-
-  g_return_if_fail (row < pf->n_rows || col < pf->n_cols);
+  g_return_if_fail (row < pf->n_rows && col < pf->n_cols);
 
   tile = get_tile (pf, row, col);
 
@@ -109,46 +108,34 @@ guint playfield_get_n_cols (PlayField *pf)
   return pf->n_cols;
 }
 
+/* Gives the play field another size: the tiles that are in it at that
+ * size too keep their row and column, and the others are left out. */
 void playfield_set_matrix_size (PlayField *pf, guint n_rows, guint n_cols)
 {
-  guint row = 0;
-  guint col = 0;
-  guint old_n_rows;
-  guint old_n_cols;
+  guint row, col;
+  gsize n_tiles;
   Tile **new_matrix;
 
   g_return_if_fail (IS_PLAYFIELD (pf));
-
-  old_n_rows = pf->n_rows;
-  old_n_cols = pf->n_cols;
+  g_return_if_fail (g_size_checked_mul (&n_tiles, n_rows, n_cols) && n_tiles <= G_MAXINT);
 
   if (n_rows == 0 || n_cols == 0)
     return;
 
-  if (old_n_rows == n_rows && old_n_cols == n_cols)
+  if (pf->n_rows == n_rows && pf->n_cols == n_cols)
     return;
 
-  if (old_n_rows > n_rows || old_n_cols > n_cols)
-    {
-      // free the left over tiles;
-      for (row = 0; row < old_n_rows; row++)
-        {
-          for (col = 0; col < old_n_cols; col++)
-            {
-              Tile *tile = get_tile (pf, row, col);
-              if (row >= n_rows && tile)
-                g_object_unref (tile);
-              else if (col >= n_cols && tile)
-                g_object_unref (tile);
-            }
-        }
-    }
+  new_matrix = g_new0 (Tile *, n_tiles);
+  for (row = 0; row < pf->n_rows; row++)
+    for (col = 0; col < pf->n_cols; col++)
+      {
+        Tile *tile = get_tile (pf, row, col);
 
-  new_matrix = g_malloc0 (n_rows * n_cols * sizeof (Tile *));
-  /* a new play field has no matrix yet */
-  if (pf->matrix != NULL)
-    memcpy (new_matrix, pf->matrix,
-            old_n_rows * old_n_cols * sizeof (Tile *));
+        if (row < n_rows && col < n_cols)
+          new_matrix[row * n_cols + col] = tile;
+        else if (tile != NULL)
+          g_object_unref (tile);
+      }
 
   g_free (pf->matrix);
   pf->matrix = new_matrix;
@@ -160,17 +147,13 @@ PlayField *playfield_copy (PlayField *pf)
 {
   PlayField *pf_copy = NULL;
   guint row, col;
-  gint matrix_size;
 
   g_return_val_if_fail (IS_PLAYFIELD (pf), NULL);
 
   pf_copy = playfield_new ();
   g_assert (IS_PLAYFIELD (pf_copy));
 
-  matrix_size = pf->n_rows * pf->n_cols * sizeof (Tile *);
-  pf_copy->matrix = g_malloc0 (matrix_size);
-  pf_copy->n_rows = pf->n_rows;
-  pf_copy->n_cols = pf->n_cols;
+  playfield_set_matrix_size (pf_copy, pf->n_rows, pf->n_cols);
 
   for (row = 0; row < pf->n_rows; row++)
     for (col = 0; col < pf->n_cols; col++)
@@ -460,7 +443,7 @@ PlayField *playfield_generate_environment (PlayField *pf, Theme *theme)
   gint tile_env[8];
   Tile *env_tile;
   Tile *tile = NULL;
-  gint n_decor_tiles;
+  gint n_decor_tiles = 0;
   gint max_try;
   guint min_wall[2];
   guint max_wall[2];
@@ -506,10 +489,12 @@ PlayField *playfield_generate_environment (PlayField *pf, Theme *theme)
         }
     }
 
-  /* apply decoration to some of the tiles */
-  n_decor_tiles =
-    (max_wall[0] - min_wall[0]) * (max_wall[1] - min_wall[1]) * 0.03;
-  while (n_decor_tiles--)
+  /* apply decoration to some of the tiles between the walls; there are
+   * none without walls, or with all of them in one line */
+  if (max_wall[0] > min_wall[0] && max_wall[1] > min_wall[1])
+    n_decor_tiles =
+      (max_wall[0] - min_wall[0]) * (max_wall[1] - min_wall[1]) * 0.03;
+  while (n_decor_tiles-- > 0)
     {
       max_try = 4;              /* maximum number of tries */
 

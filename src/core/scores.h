@@ -36,6 +36,7 @@ typedef struct
   glong score;
   gint64 time;
   gchar *user;
+  gchar *line;                  /* its line in the file, NULL if it is not in it */
 } AtomixScore;
 
 #define ATOMIX_TYPE_SCORES (atomix_scores_get_type ())

@@ -30,6 +30,7 @@ ColumnLayout {
         }
         Controls.Label {
             Kirigami.FormData.label: i18n("Molecule:")
+            textFormat: Text.PlainText
             text: Game.savedGame.molecule ?? ""
         }
         Controls.Label {

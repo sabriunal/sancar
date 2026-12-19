@@ -25,6 +25,10 @@ G_BEGIN_DECLS
 /* the time a level may take to earn points, in seconds */
 #define LEVEL_TIME_LIMIT 300
 
+/* the longest time on a level that is saved, in seconds, as the settings
+ * schema has it: 99 hours, 59 minutes and 59 seconds */
+#define SAVED_TIME_MAX 359999
+
 /* the points a level earns when it is finished in the seconds given: one
  * for each second left of the time limit */
 static inline guint rules_level_points (gint seconds)

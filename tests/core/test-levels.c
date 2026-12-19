@@ -16,6 +16,8 @@
  */
 
 #include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 #include <gio/gio.h>
 
@@ -267,6 +269,9 @@ static const Breakage breakages[] = {
   { "no-goal", "<goal n_rows=\"1\" n_columns=\"1\">"
                "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_ATOM\" base=\"atom-h\"/></position>"
                "</goal>", "" },
+  { "goal-without-atoms", "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_ATOM\" base=\"atom-h\"/></position>"
+                          "</goal>", "</goal>" },
+  { "larger-than-floor", "n_rows=\"2\"", "n_rows=\"16\"" },
   { "two-environments", "</environment>", "</environment><environment n_rows=\"2\" n_columns=\"3\"/>" },
   { "scenario-larger", "<scenario n_rows=\"2\"", "<scenario n_rows=\"3\"" },
   { "tile-outside-position", "<position row=\"0\" col=\"0\"><tile type=\"TILE_TYPE_WALL\" base=\"wall\"/></position>",
@@ -297,6 +302,78 @@ static void test_parse_broken (gconstpointer data)
   g_assert_null (level);
   g_assert_error (error, G_MARKUP_ERROR, error->code);
   g_test_message ("%s", error->message);
+}
+
+/* The formula is shown as markup: only its subscripts and superscripts are
+ * kept as such, so that a level cannot have an image loaded, or put a link
+ * in the window. */
+static void test_formula (void)
+{
+  static const struct
+  {
+    const gchar *formula;       /* NULL for none */
+    const gchar *shown;
+  } formulas[] = {
+    { "H<sub>2</sub>O", "H<sub>2</sub>O" },
+    { "SO<sub>4</sub><sup>2-</sup>", "SO<sub>4</sub><sup>2-</sup>" },
+    { "A &amp; B", "A &amp; B" },
+    { NULL, "" },
+    { "H<img src=\"http://example.com/a.png\"/>", "H&lt;img src=&quot;http://example.com/a.png&quot;/&gt;" },
+    { "H<img src=\"http://example.com/a.png\">", "H&lt;img src=&quot;http://example.com/a.png&quot;&gt;" },
+    { "<a href=\"file:///\">H</a>", "&lt;a href=&quot;file:///&quot;&gt;H&lt;/a&gt;" },
+    { "<sub style=\"x\">2</sub>", "&lt;sub style=&quot;x&quot;&gt;2&lt;/sub&gt;" },
+    { "</formula><b>2</b><formula>", "&lt;/formula&gt;&lt;b&gt;2&lt;/b&gt;&lt;formula&gt;" },
+    { "H<sub>2", "H&lt;sub&gt;2" },
+    { "A & B", "A &amp; B" },
+  };
+  gsize i;
+
+  for (i = 0; i < G_N_ELEMENTS (formulas); i++)
+    {
+      g_autoptr (GString) contents = g_string_new (valid_level);
+      g_autoptr (GError) error = NULL;
+      g_autoptr (Level) level = NULL;
+      g_autofree gchar *attribute = NULL;
+
+      attribute = formulas[i].formula != NULL
+        ? g_markup_printf_escaped ("formula=\"%s\"", formulas[i].formula) : g_strdup ("");
+      g_assert_cmpuint (g_string_replace (contents, "formula=\"H\"", attribute, 1), ==, 1);
+      level = level_new_from_data (contents->str, contents->len, &error);
+      g_assert_no_error (error);
+      g_assert_cmpstr (level_get_formula (level), ==, formulas[i].shown);
+    }
+}
+
+/* what is not a file that can be read whole does not hold the game: a FIFO
+ * nothing is written to, a device that never ends, and a huge file */
+static void test_odd_user_files (void)
+{
+  g_autofree gchar *dir = g_build_filename (g_get_user_data_dir (), "sancar", "level", NULL);
+  g_autofree gchar *fifo = g_build_filename (dir, "fifo.xml", NULL);
+  g_autofree gchar *device = g_build_filename (dir, "device.xml", NULL);
+  g_autofree gchar *huge = g_build_filename (dir, "huge.xml", NULL);
+  g_autofree gchar *contents = g_strnfill (2 * 1024 * 1024, ' ');
+  g_autoptr (LevelManager) user_lm = level_manager_new ();
+  g_autoptr (Level) level = NULL;
+  gint i;
+
+  g_assert_cmpint (g_mkdir_with_parents (dir, 0700), ==, 0);
+  g_assert_cmpint (mkfifo (fifo, 0600), ==, 0);
+  g_assert_cmpint (symlink ("/dev/zero", device), ==, 0);
+  g_assert_true (g_file_set_contents (huge, contents, -1, NULL));
+
+  /* in the order of the directory, which may be any */
+  for (i = 0; i < 3; i++)
+    g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "Couldn’t read the level *: it is *");
+  level_manager_init_levels (user_lm);
+  g_test_assert_expected_messages ();
+
+  level = level_manager_get_level (user_lm, 0);
+  g_assert_nonnull (level);
+
+  unlink (fifo);
+  unlink (device);
+  unlink (huge);
 }
 
 /* a broken level of the user is left out, and the level of Sancar with its
@@ -346,6 +423,8 @@ int main (int argc, char *argv[])
 
       g_test_add_data_func (path, &breakages[i], test_parse_broken);
     }
+  g_test_add_func ("/levels/formula", test_formula);
+  g_test_add_func ("/levels/odd-user-files", test_odd_user_files);
   g_test_add_func ("/levels/broken-user-level", test_broken_user_level);
   for (i = 0; i < N_LEVELS; i++)
     {

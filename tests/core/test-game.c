@@ -638,6 +638,16 @@ static void test_saved_level_out_of_range (Fixture *f, gconstpointer data)
   g_assert_cmpint (atomix_game_get_state (f->game), ==, GAME_STATE_NOT_RUNNING);
 }
 
+/* a game left open for days is saved with the longest time the settings
+ * hold */
+static void test_save_long_time (Fixture *f, gconstpointer data)
+{
+  atomix_game_start (f->game);
+  f->view->elapsed = G_MAXINT;
+  atomix_game_save (f->game);
+  g_assert_cmpint (g_settings_get_int (f->settings, "saved-time"), ==, SAVED_TIME_MAX);
+}
+
 int main (int argc, char *argv[])
 {
   int result;
@@ -667,6 +677,7 @@ int main (int argc, char *argv[])
   g_test_add_func ("/game/level-finished-text", test_level_finished_text);
   ADD ("/game/end-without-points", test_end_without_points);
   ADD ("/game/save-resume", test_save_resume);
+  ADD ("/game/save-long-time", test_save_long_time);
   ADD ("/game/new-game-replaces-saved", test_new_game_replaces_saved);
   ADD ("/game/saved-level-out-of-range", test_saved_level_out_of_range);
 

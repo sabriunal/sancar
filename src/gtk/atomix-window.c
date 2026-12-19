@@ -401,6 +401,7 @@ static void on_level_finished (AtomixGame *game, const gchar *name, gint seconds
   AdwToast *toast;
 
   toast = adw_toast_new (title);
+  adw_toast_set_use_markup (toast, FALSE);
   adw_toast_set_timeout (toast, 3);
   adw_toast_overlay_add_toast (self->toast_overlay, toast);
 }

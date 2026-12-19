@@ -50,6 +50,10 @@ GQuark theme_add_image (Theme * theme, const gchar * src, gint alpha);
 
 void theme_add_image_decoration (Theme * theme, GQuark base, GQuark decor);
 
+/* the largest side of a tile, in pixels: the tiles are drawn at four
+ * times their size, and shown larger than that nowhere */
+#define THEME_MAX_TILE_SIZE 128
+
 gboolean theme_read_image_size (const gchar * uri, gint * width, gint * height);
 
 #endif /* _ATOMIX_THEME_PRIVATE_H_ */

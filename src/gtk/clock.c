@@ -17,6 +17,7 @@
  */
 
 #include "clock.h"
+#include "rules.h"
 
 struct _Clock
 {
@@ -217,6 +218,7 @@ void clock_add_time (Clock *clock, gint seconds)
 {
   g_return_if_fail (clock != NULL);
 
-  clock->offset += MAX (seconds, 0);
+  /* a time that is added may be any number, as it was saved */
+  clock->offset += CLAMP (seconds, 0, SAVED_TIME_MAX - CLAMP (clock->offset, 0, SAVED_TIME_MAX));
   clock_gen_str (clock);
 }

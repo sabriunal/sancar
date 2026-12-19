@@ -20,6 +20,10 @@
 
 #include <gio/gio.h>
 
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include "playfield.h"
 #include "theme-manager.h"
 #include "theme-private.h"
 
@@ -128,6 +132,173 @@ static void test_image_size (void)
   g_test_assert_expected_messages ();
 }
 
+/* an image that gives the tiles no size, or one that is not a size, is not
+ * one to take it from: the sizes are multiplied when the tiles are drawn */
+static void test_odd_image_size (void)
+{
+  static const gchar *svgs[] = {
+    SVG ("width=\"nan\" height=\"nan\""),
+    SVG ("width=\"inf\" height=\"inf\""),
+    SVG ("width=\"1e9\" height=\"1e9\""),
+    SVG ("width=\"-32\" height=\"-32\""),
+    SVG ("width=\"129\" height=\"32\""),
+    SVG ("width=\"2in\" height=\"32\""),
+    SVG ("viewBox=\"0 0 nan nan\""),
+    SVG ("viewBox=\"0 0 1e300 1e300\""),
+  };
+  static const gchar png[24] =
+    {
+      '\x89', 'P', 'N', 'G', '\r', '\n', '\x1a', '\n',
+      0, 0, 0, 13, 'I', 'H', 'D', 'R',
+      0x7f, 0, 0, 0, 0x7f, 0, 0, 0,
+    };
+  g_autofree gchar *large_png = write_file ("large.png", png, sizeof png);
+  gint w = 5, h = 5;
+  gsize i;
+
+  assert_size ("largest.svg", SVG ("width=\"128\" height=\"128\""), -1, 128, 128);
+
+  for (i = 0; i < G_N_ELEMENTS (svgs); i++)
+    {
+      g_autofree gchar *uri = write_file ("odd.svg", svgs[i], -1);
+
+      g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "*of at most 128 × 128 pixels*");
+      g_assert_false (theme_read_image_size (uri, &w, &h));
+      g_test_assert_expected_messages ();
+    }
+  g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "*of at most 128 × 128 pixels*");
+  g_assert_false (theme_read_image_size (large_png, &w, &h));
+  g_test_assert_expected_messages ();
+
+  g_assert_cmpint (w, ==, 5);
+  g_assert_cmpint (h, ==, 5);
+}
+
+/* an image is only loaded if it is SVG or a PNG that is not too large,
+ * from a regular file */
+static void test_load_image (void)
+{
+  static const gchar small[24] = "\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\0\x30\0\0\0";
+  static const gchar large[24] = "\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\x75\x30\0\0\x75";
+  g_autoptr (Theme) theme = theme_new ();
+  g_autofree gchar *svg = write_file ("a.svg", SVG ("width=\"32\" height=\"32\""), -1);
+  g_autofree gchar *png = NULL;
+  g_autofree gchar *png_large = write_file ("c.png", large, sizeof large);
+  g_autofree gchar *jpeg = write_file ("d.png", "\xff\xd8\xff\xe0", 4);
+  g_autofree gchar *fifo_path = g_build_filename (g_get_tmp_dir (), "e.svg", NULL);
+  g_autofree gchar *fifo = g_filename_to_uri (fifo_path, NULL, NULL);
+  g_autoptr (GBytes) svg_bytes = NULL;
+  g_autoptr (GBytes) png_bytes = NULL;
+  gchar png_data[24];
+  const gchar *refused[] = { png_large, jpeg, fifo };
+  gsize i;
+
+  memcpy (png_data, small, sizeof small);
+  png_data[23] = 48;
+  png = write_file ("b.png", png_data, sizeof png_data);
+  g_assert_cmpint (mkfifo (fifo_path, 0600), ==, 0);
+
+  svg_bytes = theme_load_image (theme, theme_add_image (theme, svg, 255), NULL);
+  g_assert_nonnull (svg_bytes);
+  g_assert_true (theme_image_is_svg (theme, g_quark_from_string ("a")));
+  png_bytes = theme_load_image (theme, theme_add_image (theme, png, 255), NULL);
+  g_assert_nonnull (png_bytes);
+  g_assert_false (theme_image_is_svg (theme, g_quark_from_string ("b")));
+
+  for (i = 0; i < G_N_ELEMENTS (refused); i++)
+    {
+      g_autoptr (GError) error = NULL;
+
+      g_assert_null (theme_load_image (theme, theme_add_image (theme, refused[i], 255), &error));
+      g_assert_nonnull (error);
+    }
+  {
+    g_autoptr (GError) error = NULL;
+
+    g_assert_null (theme_load_image (theme, g_quark_from_string ("no-such-image"), &error));
+    g_assert_error (error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND);
+  }
+  unlink (fifo_path);
+}
+
+/* a theme of the user may use the images of another one, but no files
+ * from outside the directory of the themes */
+static void test_user_theme_images (void)
+{
+  static const struct
+  {
+    const gchar *src;
+    gboolean accepted;
+  } images[] = {
+    { "floor.svg", TRUE },
+    { "../other/floor.svg", TRUE },
+    { "../../floor.svg", FALSE },
+    { "/etc/passwd", FALSE },
+    { "..", FALSE },
+    { "", FALSE },
+  };
+  g_autofree gchar *themes = g_build_filename (g_get_user_data_dir (), "sancar", "themes", NULL);
+  g_autofree gchar *own = g_build_filename (themes, "own", NULL);
+  g_autofree gchar *other = g_build_filename (themes, "other", NULL);
+  g_autofree gchar *file = g_build_filename (own, "theme", NULL);
+  g_autofree gchar *floor_own = g_build_filename (own, "floor.svg", NULL);
+  g_autofree gchar *floor_other = g_build_filename (other, "floor.svg", NULL);
+  gsize i;
+
+  g_assert_cmpint (g_mkdir_with_parents (own, 0700), ==, 0);
+  g_assert_cmpint (g_mkdir_with_parents (other, 0700), ==, 0);
+  g_assert_true (g_file_set_contents (floor_own, SVG ("width=\"20\" height=\"20\""), -1, NULL));
+  g_assert_true (g_file_set_contents (floor_other, SVG ("width=\"20\" height=\"20\""), -1, NULL));
+
+  for (i = 0; i < G_N_ELEMENTS (images); i++)
+    {
+      g_autofree gchar *contents = g_strdup_printf ("<theme name=\"own\"><icon src=\"%s\"/></theme>",
+                                                    images[i].src);
+      g_autoptr (ThemeManager) user_tm = theme_manager_new ();
+      g_autoptr (Theme) theme = NULL;
+
+      g_assert_true (g_file_set_contents (file, contents, -1, NULL));
+      if (!images[i].accepted)
+        g_test_expect_message (NULL, G_LOG_LEVEL_WARNING,
+                               "The theme in * is left out: line 1: the src *");
+      theme_manager_init_themes (user_tm);
+      g_test_assert_expected_messages ();
+      theme = theme_manager_get_theme (user_tm, "own");
+      g_assert_true ((theme != NULL) == images[i].accepted);
+    }
+
+  unlink (file);
+}
+
+/* the walls of a level are decorated: a level may have none, and tiles
+ * whose image the theme does not have */
+static void test_decorations (void)
+{
+  g_autoptr (Theme) theme = theme_manager_get_theme (tm, "default");
+  g_autoptr (PlayField) pf = playfield_new ();
+  g_autoptr (PlayField) without_walls = NULL;
+  g_autoptr (PlayField) unknown_floor = NULL;
+  g_autoptr (Tile) wall = tile_new (TILE_TYPE_WALL);
+  g_autoptr (Tile) floor = tile_new (TILE_TYPE_FLOOR);
+  g_autoptr (Tile) unknown = tile_new (TILE_TYPE_FLOOR);
+  guint row, col;
+
+  playfield_set_matrix_size (pf, 15, 15);
+  without_walls = playfield_generate_environment (pf, theme);
+  g_assert_cmpuint (playfield_get_n_rows (without_walls), ==, 15);
+
+  tile_set_base_id (unknown, g_quark_from_string ("no-such-image"));
+  g_assert_false (theme_apply_decoration (theme, unknown));
+  /* without an image at all */
+  g_assert_false (theme_apply_decoration (theme, floor));
+
+  for (row = 0; row < 15; row++)
+    for (col = 0; col < 15; col++)
+      playfield_set_tile (pf, row, col, row % 14 == 0 || col % 14 == 0 ? wall : unknown);
+  unknown_floor = playfield_generate_environment (pf, theme);
+  g_assert_cmpuint (playfield_get_n_rows (unknown_floor), ==, 15);
+}
+
 int main (int argc, char *argv[])
 {
   int result;
@@ -142,6 +313,10 @@ int main (int argc, char *argv[])
   g_test_add_func ("/theme/images", test_images);
   g_test_add_func ("/theme/tile-layers", test_tile_layers);
   g_test_add_func ("/theme/image-size", test_image_size);
+  g_test_add_func ("/theme/odd-image-size", test_odd_image_size);
+  g_test_add_func ("/theme/load-image", test_load_image);
+  g_test_add_func ("/theme/user-theme-images", test_user_theme_images);
+  g_test_add_func ("/theme/decorations", test_decorations);
 
   result = g_test_run ();
   g_object_unref (tm);

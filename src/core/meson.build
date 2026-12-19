@@ -3,6 +3,8 @@
 library_sources = [
     'tile.c',
     'tile.h',
+    'file-util.c',
+    'file-util.h',
     'xml-util.c',
     'xml-util.h',
     'theme.c',

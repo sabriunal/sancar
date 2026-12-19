@@ -18,6 +18,8 @@
 /* The scores, and their file, which libgnome-games-support wrote for the
  * earlier versions of Sancar. */
 
+#include <sys/stat.h>
+
 #include <gio/gio.h>
 #include <glib/gstdio.h>
 
@@ -205,6 +207,120 @@ static void test_set_user (Fixture *fixture, gconstpointer data)
   g_free (expected);
 }
 
+/* a name is written in the file as it is then: the scores the other
+ * application added meanwhile are kept, and so is a line that cannot be
+ * read */
+static void test_set_user_shared (Fixture *fixture, gconstpointer data)
+{
+  g_autoptr (AtomixScores) scores = NULL;
+  g_autoptr (AtomixScores) other = NULL;
+  g_autofree gchar *contents = NULL;
+  g_autofree gchar *expected = NULL;
+  g_autoptr (GError) error = NULL;
+  AtomixScore *score, *added;
+
+  write_scores (fixture, "120 1700000000\nodd\n");
+  g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "*“odd”*");
+  scores = atomix_scores_new (fixture->path);
+  g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "*“odd”*");
+  other = atomix_scores_new (fixture->path);
+  g_test_assert_expected_messages ();
+
+  score = atomix_scores_add (scores, 400, NULL);
+  added = atomix_scores_add (other, 1400, NULL);
+
+  /* typed one letter after the other */
+  g_assert_true (atomix_scores_set_user (scores, score, "A", &error));
+  g_assert_true (atomix_scores_set_user (scores, score, "Ada", &error));
+  g_assert_true (atomix_scores_set_user (other, added, "Marie", &error));
+  g_assert_no_error (error);
+
+  contents = read_scores (fixture);
+  expected = g_strdup_printf ("120 1700000000\nodd\n400 %" G_GINT64_FORMAT " Ada\n1400 %"
+                              G_GINT64_FORMAT " Marie\n", score->time, added->time);
+  g_assert_cmpstr (contents, ==, expected);
+}
+
+/* a file whose last line has no end, as one that was written in part, does
+ * not spoil the score that is added to it, nor a name written in it */
+static void test_unfinished_line (Fixture *fixture, gconstpointer data)
+{
+  g_autoptr (AtomixScores) scores = NULL;
+  g_autoptr (GPtrArray) best = NULL;
+  g_autofree gchar *added = NULL;
+  g_autofree gchar *expected = NULL;
+  g_autofree gchar *named = NULL;
+  AtomixScore *score;
+
+  write_scores (fixture, "120 1700000000 Ada");
+  scores = atomix_scores_new (fixture->path);
+  score = atomix_scores_add (scores, 400, NULL);
+  added = read_scores (fixture);
+  expected = g_strdup_printf ("120 1700000000 Ada\n400 %" G_GINT64_FORMAT " %s\n",
+                              score->time, score->user);
+  g_assert_cmpstr (added, ==, expected);
+
+  write_scores (fixture, "120 1700000000 Ada");
+  g_clear_object (&scores);
+  scores = atomix_scores_new (fixture->path);
+  best = atomix_scores_get_best (scores, 1);
+  g_assert_true (atomix_scores_set_user (scores, g_ptr_array_index (best, 0), "Marie", NULL));
+  named = read_scores (fixture);
+  g_assert_cmpstr (named, ==, "120 1700000000 Marie\n");
+}
+
+/* the file has the name of the user in it: others cannot read it, nor one
+ * an earlier version made */
+static void test_private (Fixture *fixture, gconstpointer data)
+{
+  g_autofree gchar *dir = g_path_get_dirname (fixture->path);
+  g_autoptr (AtomixScores) scores = NULL;
+  AtomixScore *score;
+  GStatBuf info;
+
+  g_rmdir (dir);
+  scores = atomix_scores_new (fixture->path);
+  score = atomix_scores_add (scores, 10, NULL);
+  g_assert_cmpint (g_stat (dir, &info), ==, 0);
+  g_assert_cmpint (info.st_mode & 0777, ==, 0700);
+  g_assert_cmpint (g_stat (fixture->path, &info), ==, 0);
+  g_assert_cmpint (info.st_mode & 0777, ==, 0600);
+
+  g_assert_cmpint (g_chmod (fixture->path, 0644), ==, 0);
+  g_assert_true (atomix_scores_set_user (scores, score, "Ada", NULL));
+  g_assert_cmpint (g_stat (fixture->path, &info), ==, 0);
+  g_assert_cmpint (info.st_mode & 0777, ==, 0600);
+
+  g_assert_cmpint (g_chmod (fixture->path, 0644), ==, 0);
+  atomix_scores_add (scores, 20, NULL);
+  g_assert_cmpint (g_stat (fixture->path, &info), ==, 0);
+  g_assert_cmpint (info.st_mode & 0777, ==, 0600);
+}
+
+/* a file that cannot be read whole is not replaced by the scores that are
+ * known, and a name that is not UTF-8 is made one that can be shown */
+static void test_odd_files (Fixture *fixture, gconstpointer data)
+{
+  g_autoptr (AtomixScores) scores = NULL;
+  g_autoptr (GPtrArray) best = NULL;
+  g_autoptr (GError) error = NULL;
+  AtomixScore *score;
+
+  write_scores (fixture, "120 1700000000 A\xff\n");
+  scores = atomix_scores_new (fixture->path);
+  best = atomix_scores_get_best (scores, 1);
+  score = g_ptr_array_index (best, 0);
+  g_assert_true (g_utf8_validate (score->user, -1, NULL));
+
+  g_remove (fixture->path);
+  g_assert_cmpint (mkfifo (fixture->path, 0600), ==, 0);
+  g_assert_false (atomix_scores_set_user (scores, score, "Ada", &error));
+  g_assert_error (error, G_IO_ERROR, G_IO_ERROR_NOT_REGULAR_FILE);
+  g_clear_error (&error);
+  atomix_scores_add (scores, 20, &error);
+  g_assert_nonnull (error);
+}
+
 int main (int argc, char *argv[])
 {
   g_test_init (&argc, &argv, G_TEST_OPTION_ISOLATE_DIRS, NULL);
@@ -218,6 +334,10 @@ int main (int argc, char *argv[])
   ADD ("/scores/add", test_add);
   ADD ("/scores/is-best", test_is_best);
   ADD ("/scores/set-user", test_set_user);
+  ADD ("/scores/set-user-shared", test_set_user_shared);
+  ADD ("/scores/unfinished-line", test_unfinished_line);
+  ADD ("/scores/private", test_private);
+  ADD ("/scores/odd-files", test_odd_files);
 
   return g_test_run ();
 }

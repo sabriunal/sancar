@@ -55,11 +55,13 @@ Kirigami.ScrollablePage {
 
                     Controls.Label {
                         Layout.fillWidth: true
+                        textFormat: Text.PlainText
                         text: row.modelData.name
                         elide: Text.ElideRight
                     }
                     Controls.Label {
                         Layout.fillWidth: true
+                        // the core leaves only subscripts in it
                         textFormat: Text.RichText
                         text: row.modelData.formula
                         font: Kirigami.Theme.smallFont

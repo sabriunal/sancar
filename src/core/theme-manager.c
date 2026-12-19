@@ -24,12 +24,16 @@
 #include <glib.h>
 #include <stdlib.h>
 
+#include "file-util.h"
 #include "theme-manager.h"
 #include "theme-private.h"
 #include "xml-util.h"
 
 /* where the themes that come with Sancar are */
 #define THEME_RESOURCE_URI "resource://" RESOURCE_PATH "/themes"
+
+/* the largest file of a theme, in bytes */
+#define THEME_MAX_FILE_SIZE (1024 * 1024)
 
 static void search_themes_in_dir (ThemeManager *tm, GFile *dir);
 static void add_theme (ThemeManager *tm, gchar *themename, const gchar *dir_uri);
@@ -46,14 +50,28 @@ struct _ThemeManager
   GHashTable *themes;
 };
 
-/* the URI of an image of the theme, from its path relative to the
- * theme directory, which may lead to another theme like "../default" */
-static gchar *resolve_image (Theme *theme, const gchar *src)
+/* The URI of an image of the theme, from its path relative to the theme
+ * directory, which may lead to another theme like "../default", but not
+ * out of the directory of the themes: a theme has no need to read other
+ * files. NULL with an error if it does. */
+static gchar *resolve_image (GMarkupParseContext *context, Theme *theme,
+                             const gchar *src, GError **error)
 {
   g_autoptr (GFile) dir = g_file_new_for_uri (theme->path);
-  g_autoptr (GFile) file = g_file_resolve_relative_path (dir, src != NULL ? src : "");
+  g_autoptr (GFile) themes_dir = g_file_get_parent (dir);
+  g_autoptr (GFile) file = NULL;
+  gint line, chr;
 
-  return g_file_get_uri (file);
+  if (src != NULL && *src != '\0')
+    file = g_file_resolve_relative_path (dir, src);
+  if (file != NULL && themes_dir != NULL && g_file_has_prefix (file, themes_dir))
+    return g_file_get_uri (file);
+
+  g_markup_parse_context_get_position (context, &line, &chr);
+  g_set_error (error, G_MARKUP_ERROR, G_MARKUP_ERROR_INVALID_CONTENT,
+               "line %d: the src “%s” is not an image in the directory of the themes",
+               line, src != NULL ? src : "");
+  return NULL;
 }
 
 static void
@@ -70,6 +88,7 @@ theme_parser_start_element (GMarkupParseContext  *context,
   if (!g_strcmp0 (element_name, "theme"))
     {
       prop_value = get_attribute_value ("name", attribute_names, attribute_values);
+      g_free (theme->name);
       theme->name = g_strdup (prop_value);
     }
   else if (!g_strcmp0 (element_name, "icon"))
@@ -77,7 +96,10 @@ theme_parser_start_element (GMarkupParseContext  *context,
       gchar *src;
       gint alpha = 255;
 
-      src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
+      src = resolve_image (context, theme,
+                           get_attribute_value ("src", attribute_names, attribute_values), error);
+      if (src == NULL)
+        return;
 
       prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
 
@@ -100,7 +122,10 @@ theme_parser_start_element (GMarkupParseContext  *context,
       GQuark decor_id;
       gint alpha = 255;
 
-      src = resolve_image (theme, get_attribute_value ("src", attribute_names, attribute_values));
+      src = resolve_image (context, theme,
+                           get_attribute_value ("src", attribute_names, attribute_values), error);
+      if (src == NULL)
+        return;
 
       prop_value = get_attribute_value ("alpha", attribute_names, attribute_values);
       if (prop_value != NULL)
@@ -269,7 +294,7 @@ static Theme *load_theme (const gchar *theme_dir)
   dir = g_file_new_for_uri (theme_dir);
   theme_file = g_file_get_child (dir, "theme");
 
-  if (!g_file_load_contents (theme_file, NULL, &theme_contents, &theme_length, NULL, &error))
+  if (!load_file (theme_file, THEME_MAX_FILE_SIZE, &theme_contents, &theme_length, &error))
     {
       if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
         g_warning ("Couldn’t read the theme in %s: %s", theme_dir, error->message);

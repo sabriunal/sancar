@@ -22,26 +22,45 @@
 
 /* The images of a theme are drawn once, at the size the tiles are
  * rendered and with their opacity, and kept with the theme: the id of
- * an image gives its surface, or NULL if it could not be drawn. */
+ * an image gives its surface, or NULL if it could not be drawn. The
+ * textures of the tiles are kept too, so that tiles that look alike share
+ * one: the ids of the images of a tile, one after the other, give its
+ * texture. */
 
-static GQuark images_quark (void)
+static void unref_surface (gpointer surface)
 {
-  return g_quark_from_static_string ("sancar-theme-gtk-images");
+  if (surface != NULL)
+    cairo_surface_destroy (surface);
 }
 
 static GHashTable *get_images (Theme *theme)
 {
-  GHashTable *images = g_object_get_qdata (G_OBJECT (theme), images_quark ());
+  GQuark quark = g_quark_from_static_string ("sancar-theme-gtk-images");
+  GHashTable *images = g_object_get_qdata (G_OBJECT (theme), quark);
 
   if (images == NULL)
     {
-      images = g_hash_table_new_full (NULL, NULL, NULL,
-                                      (GDestroyNotify) cairo_surface_destroy);
-      g_object_set_qdata_full (G_OBJECT (theme), images_quark (), images,
+      images = g_hash_table_new_full (NULL, NULL, NULL, unref_surface);
+      g_object_set_qdata_full (G_OBJECT (theme), quark, images,
                                (GDestroyNotify) g_hash_table_unref);
     }
 
   return images;
+}
+
+static GHashTable *get_textures (Theme *theme)
+{
+  GQuark quark = g_quark_from_static_string ("sancar-theme-gtk-textures");
+  GHashTable *textures = g_object_get_qdata (G_OBJECT (theme), quark);
+
+  if (textures == NULL)
+    {
+      textures = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
+      g_object_set_qdata_full (G_OBJECT (theme), quark, textures,
+                               (GDestroyNotify) g_hash_table_unref);
+    }
+
+  return textures;
 }
 
 /* Makes a texture from a cairo image surface; both keep their pixels
@@ -66,8 +85,32 @@ static cairo_surface_t *create_surface (gint width, gint height)
   return cairo_image_surface_create (CAIRO_FORMAT_ARGB32, width, height);
 }
 
+/* Draws an SVG image at the size of the surface. It is read without the
+ * place it comes from, so that librsvg loads no other file for it. */
+static gboolean draw_svg (GBytes *bytes, cairo_surface_t *surface, GError **error)
+{
+  RsvgHandle *handle;
+  RsvgRectangle viewport = { 0, 0, cairo_image_surface_get_width (surface),
+                             cairo_image_surface_get_height (surface) };
+  gsize length;
+  const guint8 *data = g_bytes_get_data (bytes, &length);
+  cairo_t *cr;
+  gboolean drawn;
+
+  handle = rsvg_handle_new_from_data (data, length, error);
+  if (handle == NULL)
+    return FALSE;
+
+  cr = cairo_create (surface);
+  drawn = rsvg_handle_render_document (handle, cr, &viewport, error);
+  cairo_destroy (cr);
+  g_object_unref (handle);
+
+  return drawn;
+}
+
 /* draws an image that is not SVG, scaled to the size of the surface */
-static gboolean draw_bitmap (GFile *file, cairo_surface_t *surface, GError **error)
+static gboolean draw_bitmap (GBytes *bytes, cairo_surface_t *surface, GError **error)
 {
   g_autoptr (GdkTexture) texture = NULL;
   g_autofree guchar *data = NULL;
@@ -75,7 +118,7 @@ static gboolean draw_bitmap (GFile *file, cairo_surface_t *surface, GError **err
   cairo_t *cr;
   gint width, height, stride;
 
-  texture = gdk_texture_new_from_file (file, error);
+  texture = gdk_texture_new_from_bytes (bytes, error);
   if (texture == NULL)
     return FALSE;
 
@@ -98,39 +141,34 @@ static gboolean draw_bitmap (GFile *file, cairo_surface_t *surface, GError **err
   return TRUE;
 }
 
-/* Draws the image with the given URI at the given size: SVG images are
+/* Draws the image of the theme at the given size: SVG images are
  * rendered at that size, others are scaled. */
-static cairo_surface_t *load_image_file (const gchar *uri, gint width, gint height)
+static cairo_surface_t *load_image (Theme *theme, GQuark id, gint width, gint height)
 {
-  g_autoptr (GFile) file = NULL;
+  g_autoptr (GBytes) bytes = NULL;
   g_autoptr (GError) error = NULL;
   cairo_surface_t *surface;
+  gboolean drawn;
 
-  file = g_file_new_for_uri (uri);
-  surface = create_surface (width, height);
-
-  if (g_str_has_suffix (uri, ".svg"))
+  bytes = theme_load_image (theme, id, &error);
+  if (bytes == NULL)
     {
-      RsvgHandle *handle = rsvg_handle_new_from_gfile_sync (file, RSVG_HANDLE_FLAGS_NONE, NULL, &error);
-      RsvgRectangle viewport = { 0, 0, width, height };
-      cairo_t *cr;
-      gboolean drawn = FALSE;
-
-      if (handle != NULL)
-        {
-          cr = cairo_create (surface);
-          drawn = rsvg_handle_render_document (handle, cr, &viewport, &error);
-          cairo_destroy (cr);
-          g_object_unref (handle);
-        }
-      if (!drawn)
-        g_clear_pointer (&surface, cairo_surface_destroy);
+      g_warning ("Couldn’t load image %s: %s", theme_get_image_uri (theme, id), error->message);
+      return NULL;
     }
-  else if (!draw_bitmap (file, surface, &error))
-    g_clear_pointer (&surface, cairo_surface_destroy);
 
-  if (error != NULL)
-    g_warning ("Couldn’t load image %s: %s", uri, error->message);
+  surface = create_surface (width, height);
+  if (theme_image_is_svg (theme, id))
+    drawn = draw_svg (bytes, surface, &error);
+  else
+    drawn = draw_bitmap (bytes, surface, &error);
+
+  if (!drawn)
+    {
+      g_warning ("Couldn’t draw image %s: %s", theme_get_image_uri (theme, id),
+                 error != NULL ? error->message : "unknown error");
+      g_clear_pointer (&surface, cairo_surface_destroy);
+    }
 
   return surface;
 }
@@ -141,19 +179,17 @@ static cairo_surface_t *get_image (Theme *theme, GQuark id)
 {
   GHashTable *images = get_images (theme);
   cairo_surface_t *image;
-  const gchar *uri;
   gint alpha, tw, th;
 
   if (g_hash_table_lookup_extended (images, GUINT_TO_POINTER (id), NULL, (gpointer *) &image))
     return image;
 
-  uri = theme_get_image_uri (theme, id);
   alpha = theme_get_image_alpha (theme, id);
   theme_get_tile_size (theme, &tw, &th);
 
   image = NULL;
-  if (uri != NULL && tw > 0 && th > 0)
-    image = load_image_file (uri, tw * THEME_RENDER_SCALE, th * THEME_RENDER_SCALE);
+  if (theme_get_image_uri (theme, id) != NULL)
+    image = load_image (theme, id, tw * THEME_RENDER_SCALE, th * THEME_RENDER_SCALE);
 
   if (image != NULL && alpha < 255)
     {
@@ -179,6 +215,8 @@ static cairo_surface_t *get_image (Theme *theme, GQuark id)
 GdkTexture *theme_get_tile_texture (Theme *theme, Tile *tile)
 {
   g_autoptr (GArray) layers = NULL;
+  g_autoptr (GString) key = g_string_new (NULL);
+  GHashTable *textures;
   cairo_surface_t *surface;
   GdkTexture *texture;
   cairo_t *cr;
@@ -188,11 +226,20 @@ GdkTexture *theme_get_tile_texture (Theme *theme, Tile *tile)
   g_return_val_if_fail (IS_THEME (theme), NULL);
   g_return_val_if_fail (IS_TILE (tile), NULL);
 
+  textures = get_textures (theme);
+  layers = theme_get_tile_layers (theme, tile);
+  for (i = 0; i < layers->len; i++)
+    if (get_image (theme, g_array_index (layers, GQuark, i)) != NULL)
+      g_string_append_printf (key, "%u ", g_array_index (layers, GQuark, i));
+
+  texture = g_hash_table_lookup (textures, key->str);
+  if (texture != NULL)
+    return g_object_ref (texture);
+
   theme_get_tile_size (theme, &tw, &th);
   surface = create_surface (tw * THEME_RENDER_SCALE, th * THEME_RENDER_SCALE);
   cr = cairo_create (surface);
 
-  layers = theme_get_tile_layers (theme, tile);
   for (i = 0; i < layers->len; i++)
     {
       cairo_surface_t *image = get_image (theme, g_array_index (layers, GQuark, i));
@@ -207,16 +254,20 @@ GdkTexture *theme_get_tile_texture (Theme *theme, Tile *tile)
   cairo_destroy (cr);
   texture = texture_from_surface (surface);
   cairo_surface_destroy (surface);
+  g_hash_table_insert (textures, g_string_free (g_steal_pointer (&key), FALSE),
+                       g_object_ref (texture));
 
   return texture;
 }
 
-/* the texture of one image of the theme, or NULL */
+/* the texture of one image of the theme; nothing is seen in it if the
+ * theme does not have the image */
 static GdkTexture *get_image_texture (Theme *theme, const gchar *name)
 {
-  cairo_surface_t *image = get_image (theme, g_quark_from_string (name));
+  g_autoptr (Tile) tile = tile_new (TILE_TYPE_NONE);
 
-  return image != NULL ? texture_from_surface (image) : NULL;
+  tile_set_base_id (tile, g_quark_from_string (name));
+  return theme_get_tile_texture (theme, tile);
 }
 
 GdkTexture *theme_get_selector_texture (Theme *theme)
