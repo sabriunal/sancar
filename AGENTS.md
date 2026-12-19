@@ -13,6 +13,11 @@ The game has two user interfaces, two applications on one core:
   and Kirigami, which plays the same game, with the same levels,
   themes, settings, saved game and scores
 
+It can be played in the browser too, with a page written in HTML and
+JavaScript, in `src/web/`, which is published with each release at
+<https://sabriunal.github.io/sancar/play/>. It has the same levels, themes
+and translations, but not the core: its rules are written again.
+
 The core of the game, in C with GLib, holds what they share. A change of
 the rules, the levels, the themes or the scores is made once, in the
 core, and is seen in both applications; a change of one interface
@@ -45,6 +50,7 @@ are kept between runs:
 tools/dev.sh gtk           # build the GTK application and test it, in _build
 tools/dev.sh qt            # the same for the Qt application, in _build-qt
 tools/dev.sh all           # both
+tools/dev.sh web           # the game in the browser, played in Firefox, in _web
 tools/dev.sh sanitize      # the tests of the GTK one with the sanitizers
 tools/dev.sh po            # the translations again, and what is left
 tools/dev.sh flatpak-qt    # its Flatpak with its tests, not installed
@@ -176,6 +182,26 @@ with KColorScheme; on the desktop of KDE, while the style of the system
 is chosen, it is the user's own colour scheme. High contrast changes
 only the board, since Breeze has no colour scheme with high contrast.
 
+### The game in the browser
+
+| File | Contents |
+| --- | --- |
+| `src/web/rules.js` | The rules of the core, written again: where atoms slide to, when the molecule is built, and the points |
+| `src/web/game.js` | The states of the game, the board and its controls, the dialogs, and what is kept in the browser |
+| `src/web/index.html`, `src/web/style.css` | The page and its style, with the colours of the page of the Flatpak repository |
+| `src/web/sw.js`, `src/web/manifest.webmanifest` | Let the page be installed, and played without a network |
+| `tools/build-web.py` | Builds the page, with the levels, the images of the themes and the Turkish texts in it |
+
+`tools/build-web.py` builds it into `_web/`, whose `index.html` can be
+opened as a file. It needs nothing but Python, and the page loads nothing
+from elsewhere. Its texts are those of the applications, with their
+translations in `po/tr.po`: one that is not translated there stops the
+build. A text in `game.js` is found when it is given to `translate`,
+`format`, `plural` or `text` as a string.
+
+A change of the rules in the core is made in `rules.js` as well; the test
+`web-rules` compares the two.
+
 ### What they share
 
 The two applications have the same settings schema,
@@ -185,7 +211,7 @@ keep their data and settings apart, each in its own directory.
 
 ## Tests
 
-The tests are in `tests/`, in three parts, as the sources are, and
+The tests are in `tests/`, in four parts, as the sources are, and
 `tests/check-release.py`, which checks that the version in `meson.build`,
 `NEWS`, the releases of the metainfo of both applications and their
 dates agree, and that the Turkish translation is whole:
@@ -204,6 +230,10 @@ dates agree, and that the Turkish translation is whole:
   statistics, the main menu and the level list, shown without a screen
   (Qt's offscreen platform, with Qt Test), and the validation of its
   desktop file and metainfo
+- `tests/web/`: `check-rules.py`, which makes the same pushes on every
+  level with the core and with `rules.js`, with the gjs of the GNOME SDK,
+  and compares them; and `play.py`, which plays the page in Firefox with
+  `tools/dev.sh web`, as GitHub does, and is not a test of Meson
 
 ## Levels
 
@@ -332,7 +362,8 @@ applications with their tests, and publishes on GitHub Pages a Flatpak
 repository signed with the key of GPG in the secret
 `FLATPAK_GPG_PRIVATE_KEY`, with a `.flatpakref` for each application
 and a page that tells how to install them; it adds their bundles and
-`.flatpakref` files to the release. The key is only given to a job that
+`.flatpakref` files to the release. The game in the browser is put in the
+folder `play/` of the same site. The key is only given to a job that
 signs what another one built, and that builds nothing itself.
 `tools/flatpak-release.sh` does the work, from the templates in
 `data/flatpak/`, and can be run here, as
@@ -379,8 +410,9 @@ work on it with them:
   level would then be practiced, without a clock, before it is played
   for points. Ask before changing this.
 - A change of one interface is made in the other one too, where it has
-  a counterpart there; a change of the rules, the levels or the texts
-  of both is made in the core.
+  a counterpart there, and in the browser; a change of the rules, the
+  levels or the texts of both is made in the core, and one of the rules
+  in `src/web/rules.js` too.
 - A change of the interface is looked at, not only tested: with the
   tests of `tests/gtk` and `tests/qt`, which play the board with the
   keys, and with screenshots, as `tools/screenshots.sh` takes them.

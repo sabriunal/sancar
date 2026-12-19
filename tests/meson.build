@@ -1,6 +1,6 @@
-# The tests are in three parts, as the sources are: those of the core of
-# the game, in core/, and those of the GTK and of the Qt application, in
-# gtk/ and qt/
+# The tests are in four parts, as the sources are: those of the core of
+# the game, in core/, those of the GTK and of the Qt application, in gtk/
+# and qt/, and those of the game in the browser, in web/
 
 test_c_args = [
   '-DG_LOG_DOMAIN="sancar-tests"',
@@ -30,3 +30,4 @@ test('check-release', find_program('python3'),
 subdir('core')
 subdir('gtk')
 subdir('qt')
+subdir('web')

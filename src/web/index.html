@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sancar</title>
+<meta name="description" content="Sancar, a puzzle game in which molecules are built out of single atoms, in the browser.">
+<meta name="theme-color" content="#7b3c39">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@STYLE@
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Sancar</h1>
+  <div id="moves">
+    <button id="show-stats" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 20v-6M12 20V5M18 20v-9" stroke-width="4"/></svg></button>
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M8 5 4 9l4 4"/></svg></button>
+    <button id="redo"><svg viewBox="0 0 24 24"><path d="M20 9H10a6 6 0 0 0 0 12h3M16 5l4 4-4 4"/></svg></button>
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button>
+    <button id="pause"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+  </div>
+  <button id="light-dark">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <button id="select"><svg viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></button>
+  <button id="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<main>
+  <div id="place">
+    <div id="board" tabindex="0" role="application" aria-label="Sancar"></div>
+    <div id="cover">
+      <div id="start" class="card">
+        <p id="last"></p>
+        <p id="tips"></p>
+        <div id="saved">
+          <h2 data-text="Saved Game"></h2>
+          <dl>
+            <dt data-text="Level:"></dt><dd id="saved-level"></dd>
+            <dt data-text="Molecule:"></dt><dd id="saved-molecule"></dd>
+            <dt data-text="Score:"></dt><dd id="saved-score"></dd>
+            <dt data-text="Time:"></dt><dd id="saved-time"></dd>
+          </dl>
+        </div>
+        <button id="continue" class="big main" data-text="Continue"></button>
+        <button id="new" class="big main" data-text="New Game"></button>
+        <button id="practice" class="big" data-text="Select Level…"></button>
+      </div>
+      <button id="resume" class="big main" data-text="Continue"></button>
+    </div>
+  </div>
+  <div id="goal"></div>
+  <div id="veil"></div>
+  <aside id="stats" class="card">
+    <h2 data-text="Statistics"></h2>
+    <dl>
+      <dt data-text="Level:"></dt><dd id="level"></dd>
+      <dt data-text="Molecule:"></dt><dd id="molecule"></dd>
+      <dt data-text="Formula:"></dt><dd id="formula"></dd>
+      <dt data-text="Score:"></dt><dd id="score"></dd>
+      <dt data-text="Time:"></dt><dd id="time"></dd>
+    </dl>
+  </aside>
+</main>
+<dialog id="main-menu" class="card">
+  <h2 data-text="Main Menu"></h2>
+  <div class="list">
+    <button id="end" data-text="End Game"></button>
+    <button id="scores" data-text="Scores"></button>
+    <button id="shortcuts" data-text="Keyboard Shortcuts"></button>
+    <button id="fullscreen" data-text="Fullscreen"></button>
+    <label><span data-text="Appearance"></span>
+      <select id="style">
+        <option value="system" data-text="Follow System"></option>
+        <option value="light" data-text="Light"></option>
+        <option value="dark" data-text="Dark"></option>
+      </select></label>
+    <label><span data-text="High Contrast"></span><input id="contrast" type="checkbox"></label>
+    <button id="language"></button>
+    <a href="https://sabriunal.github.io/sancar/" data-text="About Sancar"></a>
+  </div>
+</dialog>
+<dialog id="scores-dialog" class="card">
+  <h2 id="scores-title"></h2>
+  <p id="scores-text"></p>
+  <form method="dialog">
+    <table id="scores-table">
+      <thead><tr><td></td><th data-text="Player"></th><th data-text="Score"></th></tr></thead>
+      <tbody id="scores-list"></tbody>
+    </table>
+    <button id="scores-done" class="big main"></button>
+  </form>
+</dialog>
+<dialog id="shortcuts-dialog" class="card">
+  <h2 data-text="Keyboard Shortcuts"></h2>
+  <div id="shortcuts-list"></div>
+</dialog>
+<dialog id="dialog" class="card">
+  <h2 data-text="Select Level"></h2>
+  <p data-text="A level chosen here is played for practice and earns no points."></p>
+  <div id="levels" class="list"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module">
+@SCRIPT@
+</script>
+</body>
+</html>

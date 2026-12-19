@@ -30,6 +30,12 @@ scientist who spent his life on them.
 Sancar is not affiliated with the GNOME project and is maintained
 separately from the upstream repository.
 
+## Playing in the browser
+
+Sancar can be played at <https://sabriunal.github.io/sancar/play/>, on a
+computer or on a phone, without installing anything. Its scores and its
+saved game are kept in the browser.
+
 ## Installing
 
 Each release is published in a Flatpak repository of its own, from which

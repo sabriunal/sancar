@@ -1,0 +1,148 @@
+/* The colours are those of the page of Sancar, data/flatpak/index.html.in */
+:root {
+  --page: #f4eee4; --surface: #fffcf7; --line: #e4dacb; --ink: #2b2421;
+  --muted: #6e635b; --accent: #8d3f3a; --accent-ink: #fff; color-scheme: light;
+}
+:root.dark {
+  --page: #1c1817; --surface: #26201e; --line: #3a312d; --ink: #f2ece6;
+    --muted: #b5a99f; --accent: #e7958a; --accent-ink: #2a1513;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink); display: flex; flex-direction: column;
+  height: 100dvh; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Cantarell, "Noto Sans", sans-serif;
+}
+header {
+  display: flex; align-items: center; gap: .35rem; padding: .45rem .75rem;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+header h1 { font-size: 1.05rem; margin: 0 auto 0 .25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, #board:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+header button {
+  border: 0; background: none; border-radius: 8px; min-width: 40px; height: 40px; padding: 0 .5rem;
+  display: inline-grid; place-items: center;
+}
+header button:hover:enabled { background: var(--line); }
+header button:disabled { opacity: .3; cursor: default; }
+header svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the button shows the style it changes to */
+:root:not(.dark) .sun, :root.dark .moon { display: none; }
+#moves { display: flex; align-items: center; gap: .35rem; }
+#show-stats, #veil { display: none; }
+#veil { position: absolute; inset: 0; z-index: 7; background: #0008; }
+main { flex: 1; min-height: 0; display: flex; gap: 1rem; padding: 1rem; position: relative; overflow: hidden; }
+/* the board, and beside it the statistics with the molecule below them */
+.running main { display: grid; grid-template: "place stats" auto "place goal" minmax(0, 1fr) / minmax(0, 1fr) 16rem; }
+#place { grid-area: place; }
+#stats { grid-area: stats; }
+#place { flex: 1; min-width: 0; min-height: 0; container-type: size; display: grid; place-items: center; position: relative; }
+#board {
+  --side: min(100cqw, 100cqh); width: var(--side); height: var(--side); position: relative; overflow: hidden;
+  border-radius: 6px; background-size: calc(100% / 15) calc(100% / 15); outline-offset: 0;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+/* one tile: it is moved by whole tiles, which are its own size */
+.tile { position: absolute; left: 0; top: 0; width: calc(100% / 15); height: calc(100% / 15); transform: translate(calc(var(--c) * 100%), calc(var(--r) * 100%)); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-user-drag: none; }
+.shadow { opacity: .302; }
+.atom { z-index: 1; cursor: pointer; transition: transform var(--ms, 0ms) ease-in-out; }
+.wall { z-index: 2; pointer-events: none; }
+.cursor { z-index: 3; pointer-events: none; transition: transform var(--ms, 0ms) ease-in-out; }
+.arrow { z-index: 4; cursor: pointer; }
+.paused .atom, .paused .cursor, .paused .arrow { visibility: hidden; }
+/* the board is dimmed, and the button is light on it with every style */
+.paused #board::after { content: ""; position: absolute; inset: 0; z-index: 4; background: #0008; }
+@keyframes bounce { 50% { scale: 1.3; } }
+/* the images grow, not the tile: its scale would move it too */
+.bounce img { animation: bounce 420ms ease-in-out var(--delay) both; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.25rem;
+  box-shadow: 0 12px 32px #0003;
+}
+#cover { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; overflow: auto; }
+#start { width: min(24rem, 100%); display: grid; gap: .75rem; }
+#start p { margin: 0; }
+#start h2 { margin: 0; font-size: 1.1rem; }
+.big { border: 0; border-radius: 999px; padding: .6rem 1.2rem; font-weight: 650; background: var(--line); }
+.big.main { background: var(--accent); color: var(--accent-ink); }
+#resume { background: #fffcf7; color: #2b2421; font-size: 1.2rem; padding: .75rem 1.8rem; box-shadow: 0 6px 24px #0008; }
+#resume:focus-visible { outline-color: #fffcf7; }
+aside h2 { font-size: .95rem; margin: 0 0 .5rem; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .75rem; margin: 0; }
+dt { color: var(--muted); text-align: right; }
+dd { margin: 0; }
+.late { color: var(--accent); }
+#goal { position: relative; grid-area: goal; justify-self: center; flex: none; }
+#goal .tile { width: calc(100% / var(--cols)); height: calc(100% / var(--rows)); }
+dialog { width: min(28rem, calc(100vw - 2rem)); max-height: 85dvh; color: var(--ink); overflow: auto; }
+dialog::backdrop { background: #0008; }
+dialog p { color: var(--muted); margin: 0 0 .75rem; font-size: .92rem; }
+dialog h2 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.list { display: grid; }
+.list > * {
+  color: inherit; text-decoration: none; cursor: pointer; min-height: 2.75rem;
+  display: flex; align-items: center; gap: .8rem; text-align: left; border: 0; background: none;
+  border-top: 1px solid var(--line); padding: .5rem .25rem;
+}
+.list > :hover:enabled, a:hover { background: var(--line); }
+.list > :disabled { opacity: .4; cursor: default; }
+.list label { justify-content: space-between; }
+.list select, .list input { font: inherit; accent-color: var(--accent); }
+.list input { width: 1.2rem; height: 1.2rem; }
+#main-menu { width: min(20rem, calc(100vw - 2rem)); }
+#scores-dialog, #shortcuts-dialog { width: min(26rem, calc(100vw - 2rem)); }
+#scores-dialog form { display: grid; gap: 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; color: var(--muted); font-size: .85rem; font-weight: 400; }
+td { padding: .3rem .4rem; overflow-wrap: anywhere; }
+td:first-child { width: 2rem; text-align: right; color: var(--muted); }
+tr > :last-child { text-align: right; }
+.new td { font-weight: 700; color: inherit; }
+td input { font: inherit; width: 100%; color: inherit; background: var(--page); border: 1px solid var(--accent); border-radius: 6px; padding: .2rem .4rem; }
+#shortcuts-list h3 { font-size: .95rem; margin: .9rem 0 .2rem; }
+#shortcuts-list td:first-child { width: auto; text-align: left; color: inherit; padding-left: 0; }
+kbd { font: .82rem ui-monospace, monospace; border: 1px solid var(--line); border-radius: 5px; padding: .1rem .4rem; background: var(--page); white-space: nowrap; }
+#levels button > :first-child { width: 1.5rem; text-align: right; color: var(--muted); }
+#levels button > :nth-child(2) { flex: 1; }
+#levels small { color: var(--muted); display: block; }
+#toast {
+  position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; background: #2b2421; color: #fff; max-width: 90vw;
+  padding: .6rem 1.1rem; border-radius: 999px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 9;
+}
+#toast.shown { opacity: 1; }
+/* a phone held upright: the statistics and the molecule over the board */
+/* On a phone the board comes first, with the molecule beside it, and the
+   statistics are in a panel over it, as in the applications. */
+@media (max-aspect-ratio: 1/1), (max-width: 44rem), (max-height: 36rem) {
+  .running #show-stats { display: inline-grid; }
+  main, .running main { display: flex; padding: .6rem; gap: .6rem; }
+  #goal { align-self: center; }
+  #stats {
+    position: absolute; inset: 0 0 0 auto; z-index: 8; width: min(80%, 280px); overflow: auto;
+    border-width: 0 0 0 1px; border-radius: 0; translate: 100%; visibility: hidden;
+    transition: translate 200ms, visibility 200ms;
+  }
+  .stats #stats { translate: 0; visibility: visible; }
+  .stats #veil { display: block; }
+}
+/* upright, the molecule is below the board, and the moves are controlled
+   from the bottom, where a thumb reaches them */
+@media (max-aspect-ratio: 1/1) {
+  main, .running main { flex-direction: column; }
+  .running { padding-bottom: 3.4rem; }
+  #moves {
+    display: none; position: fixed; inset: auto 0 0; height: 3.4rem; padding: 0 .75rem; z-index: 9;
+    justify-content: center; gap: 1rem; background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .running #moves { display: flex; }
+  #show-stats { margin-right: auto; }
+  #pause { order: 1; }
+  #redo { order: 2; }
+  #reset { order: 3; margin-left: auto; }
+  .running #toast { bottom: 4.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bounce img { animation: none; } }

@@ -83,6 +83,8 @@ flatpak build-update-repo $homedir --gpg-sign="$key" --generate-static-deltas --
   --title=Sancar --default-branch=$BRANCH repo
 
 mkdir -p _site/bundles _site/images
+# the game in the browser
+tools/build-web.py _site/play
 cp -a repo _site/repo
 # the icon and a screenshot of each application, for the page
 cp data/icons/io.github.sabriunal.Sancar.svg \

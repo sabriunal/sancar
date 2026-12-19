@@ -1,0 +1,11 @@
+{
+  "name": "Sancar",
+  "short_name": "Sancar",
+  "description": "Slide atoms into place to build molecules",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4eee4",
+  "theme_color": "#7b3c39",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

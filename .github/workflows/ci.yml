@@ -60,6 +60,16 @@ jobs:
           cache-key: flatpak-builder-qt-${{ github.sha }}
           run-tests: true
 
+  # the game in the browser, played in the Firefox of the runner
+  web:
+    name: Browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/dev.sh web
+
   # the tests again, with the address and undefined behaviour sanitizers,
   # in the SDK the Flatpak is built with
   sanitizers:

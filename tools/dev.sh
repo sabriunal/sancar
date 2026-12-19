@@ -13,6 +13,9 @@
 #   qt              build the Qt application and run its tests, in
 #                   _build-qt, in the KDE SDK
 #   all             both of them
+#   web             build the game for the browser, in _web, and play it in
+#                   Firefox without a screen; with a folder after it, put
+#                   pictures of it there
 #   sanitize        the tests of the GTK application with the address and
 #                   undefined behaviour sanitizers, in _build-sanitize
 #   po              make the template and the Turkish translation again
@@ -72,6 +75,10 @@ case "$1" in
   all)
     "$0" gtk
     "$0" qt
+    ;;
+  web)
+    tools/build-web.py
+    tests/web/play.py ${2:+--shots "$2"}
     ;;
   sanitize)
     in_sdk $GNOME_SDK "$(setup _build-sanitize -Db_sanitize=address,undefined -Db_lundef=false) && meson compile -C _build-sanitize && meson test -C _build-sanitize --print-errorlogs"

@@ -5,3 +5,4 @@ repo/
 .flatpak-builder/
 po/sancar.pot
 _site/
+_web/

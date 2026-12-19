@@ -141,7 +141,8 @@
       atoms. An atom that is pushed slides until it hits a wall or another
       atom.</p>
       <div class="actions">
-        <a class="button light" href="io.github.sabriunal.Sancar.flatpakref">Install for GNOME</a>
+        <a class="button light" href="play/">Play in the browser</a>
+        <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref">Install for GNOME</a>
         <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref">Install for KDE</a>
       </div>
       <p class="version">Version @VERSION@ · @DATE@ ·

@@ -29,4 +29,5 @@ modules:
           - _build-sanitize
           # the site of tools/flatpak-release.sh
           - _site
+          - _web
           - .flatpak-builder
