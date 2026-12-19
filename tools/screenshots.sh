@@ -45,7 +45,7 @@ in_sdk ()
 {
   sdk=$1
   shift
-  flatpak run --user --devel --filesystem="$top" --command=sh "$sdk" -c "cd '$top' && $*"
+  flatpak run --devel --filesystem="$top" --command=sh "$sdk" -c "cd '$top' && $*"
 }
 
 # --- GTK ----------------------------------------------------------------
@@ -104,7 +104,7 @@ qt_shot ()
   # The application runs in the SDK, without the document portal: that
   # of this session of D-Bus would take the place of the one of the
   # desktop, and its folder would be gone when it ends.
-  flatpak run --no-documents-portal --user --devel --filesystem="$top" --socket=wayland \
+  flatpak run --no-documents-portal --devel --filesystem="$top" --socket=wayland \
     --command=sh $KDE_SDK -c "cd '$top' && data=\$(mktemp -d) && config=\$(mktemp -d) && \
       XDG_DATA_HOME=\$data XDG_CONFIG_HOME=\$config GSETTINGS_BACKEND=keyfile \
       GSETTINGS_SCHEMA_DIR=_build-qt/schemas QT_QPA_PLATFORM=wayland LANGUAGE=en LANG=en_US.UTF-8 \

@@ -39,7 +39,7 @@ in_sdk ()
 {
   sdk=$1
   shift
-  flatpak run --user --devel --filesystem="$top" --command=sh "$sdk" -c "cd '$top' && $*"
+  flatpak run --devel --filesystem="$top" --command=sh "$sdk" -c "cd '$top' && $*"
 }
 
 setup ()
@@ -88,10 +88,10 @@ case "$1" in
     flatpak_build io.github.sabriunal.Sancar-qt.yaml "$2"
     ;;
   shell-gtk)
-    flatpak run --user --devel --filesystem="$top" --command=sh "$GNOME_SDK"
+    flatpak run --devel --filesystem="$top" --command=sh "$GNOME_SDK"
     ;;
   shell-qt)
-    flatpak run --user --devel --filesystem="$top" --command=sh "$KDE_SDK"
+    flatpak run --devel --filesystem="$top" --command=sh "$KDE_SDK"
     ;;
   *)
     sed -n '/^# Usage/,/^$/s/^# \{0,1\}//p' "$0" >&2
