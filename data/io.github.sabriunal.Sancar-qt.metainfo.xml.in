@@ -86,6 +86,16 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.2.5" date="2026-12-19" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Levels and themes made by others can no longer make Sancar crash, hang or load other files</li>
+          <li>Both applications can be open at the same time without losing scores</li>
+          <li>The file of the scores can only be read by its user</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.4" date="2026-12-18" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

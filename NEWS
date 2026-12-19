@@ -1,3 +1,42 @@
+1.2.5 - December 19, 2026
+=========================
+
+Security
+- A level or a theme made by someone else can no longer make Sancar
+  crash, hang, or fill the memory or the disk: a level without walls,
+  a tile or a decoration the theme does not have, images of a huge size,
+  and files that are not regular ones are played without, or left out
+  with a warning
+- The formula of a level has no other markup than its subscripts and
+  superscripts: in the Qt application, it could have an image loaded from
+  the network
+- The images of a theme are SVG or PNG, from the directory of the themes,
+  and no other files are read for them
+- The file of the scores, with the name of the player in it, can only be
+  read by its user
+
+Bug fixes
+- The GTK and the Qt application can be open at the same time without
+  losing scores: a name that is typed is written to its own score, and
+  the rest of the file is kept as it is
+- A score is not spoiled by a line before it that was written in part
+- A long formula goes on the next line in the statistics of the GTK
+  application, instead of making them wider
+- The time of a saved game and the size of the window are kept within
+  what they can be
+
+Under the hood
+- A level of one's own has at most 15 rows and columns, those of the
+  floor, and atoms in its molecule; the tiles of a theme have at most 128
+  pixels on a side, and its PNG images 1024
+- Tiles that look alike share a texture in the GTK application
+- The releases are signed in a job of their own on GitHub, which builds
+  nothing, and the actions of the workflows are given by their commit
+- SECURITY.md tells how to report a security problem, and AGENTS.md how
+  to package both applications for a distribution
+- tools/dev.sh and tools/screenshots.sh find the SDKs installed for the
+  whole system too
+
 1.2.4 - December 18, 2026
 =========================
 
