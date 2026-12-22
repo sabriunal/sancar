@@ -1,3 +1,17 @@
+1.3.1 - December 22, 2026
+=========================
+
+New features
+- The page of Sancar, https://sabriunal.github.io/sancar/, is in Turkish
+  too, with a button that changes its language
+- The language of the game in the browser is changed with a button in its
+  header, instead of in its menu. The page and the game have the same
+  language: at first that of the browser, then the one that was chosen
+
+Under the hood
+- The page of Sancar is tested in Firefox, in both languages, with the
+  game in the browser
+
 1.3.0 - December 19, 2026
 =========================
 
