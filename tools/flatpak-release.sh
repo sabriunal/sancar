@@ -79,8 +79,24 @@ for ref in $(cd repo/refs/heads && find app runtime -type f); do
   [ "$kind" = runtime ] && runtime=--runtime
   flatpak build-sign $homedir $runtime --arch="$arch" --gpg-sign="$key" repo "$id" "$branch"
 done
+# flatpak-builder has made the appstream branches without the key, and
+# build-update-repo leaves one whose contents are the same as it is,
+# unsigned: they are removed, to be made again and signed
+rm -rf repo/refs/heads/appstream repo/refs/heads/appstream2
 flatpak build-update-repo $homedir --gpg-sign="$key" --generate-static-deltas --prune \
   --title=Sancar --default-branch=$BRANCH repo
+
+# Flatpak refuses a commit without a signature, so none is published
+unsigned=
+for ref in $(cd repo/refs/heads && find . -type f | sed 's|^\./||'); do
+  commit=$(cat "repo/refs/heads/$ref")
+  object=repo/objects/$(echo "$commit" | cut -c1-2)/$(echo "$commit" | cut -c3-)
+  [ -s "$object.commitmeta" ] || unsigned="$unsigned $ref"
+done
+if [ -n "$unsigned" ]; then
+  echo "$0: not signed:$unsigned" >&2
+  exit 1
+fi
 
 mkdir -p _site/bundles _site/images
 # the game in the browser
