@@ -6,6 +6,13 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Sancar, a puzzle game in which molecules are built out of single atoms, for GNOME and for KDE.">
 <title>Sancar – a puzzle game about atoms and molecules</title>
+<script>
+  // the language chosen here or in the game, which keep it together, or that
+  // of the browser; without scripts the page is in English
+  let language = navigator.language.startsWith("tr") ? "tr" : "en";
+  try { language = JSON.parse(localStorage.getItem("sancar-language")) ?? language; } catch { /* private window */ }
+  document.documentElement.lang = language;
+</script>
 <link rel="icon" href="images/io.github.sabriunal.Sancar.svg">
 <style>
   /* The colours are those of the game: the floor of its board, its
@@ -26,6 +33,8 @@
     }
   }
   * { box-sizing: border-box; }
+  /* each text is there in both languages, and one of them is shown */
+  html[lang="en"] [lang="tr"], html[lang="tr"] [lang="en"], [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--floor); color: var(--ink);
@@ -47,6 +56,13 @@
     display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem;
     padding-top: 4.5rem; padding-bottom: 4.5rem;
   }
+  .hero .wrap { position: relative; }
+  .language {
+    position: absolute; top: 1.25rem; right: 1.5rem; cursor: pointer; font: inherit; font-size: 0.95rem; font-weight: 650;
+    color: #fbf3ee; background: none; border: 0; box-shadow: inset 0 0 0 2px #fbf3ee99; border-radius: 999px;
+    padding: 0.35rem 1rem;
+  }
+  .language:hover { background: #ffffff1f; }
   .hero .icon { width: 80px; height: 80px; filter: drop-shadow(0 6px 14px #0005); }
   .hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1.05; margin: 1rem 0 0.75rem; letter-spacing: -0.02em; }
   .hero p.lead { font-size: 1.2rem; color: #f1dfd8; margin: 0 0 2rem; max-width: 32rem; }
@@ -86,7 +102,7 @@
   .app.flip { grid-template-columns: 1.35fr 1fr; }
   .app.flip .text { order: 2; }
   .eyebrow {
-    display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
     color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.7rem;
   }
   .app h2 { font-size: 2.1rem; line-height: 1.15; margin: 0.8rem 0 0.6rem; letter-spacing: -0.01em; }
@@ -134,19 +150,23 @@
 
 <header class="hero">
   <div class="wrap">
+    <button class="language" type="button" hidden></button>
     <div>
       <img class="icon" src="images/io.github.sabriunal.Sancar.svg" alt="">
       <h1>Sancar</h1>
-      <p class="lead">A puzzle game in which molecules are built out of single
+      <p class="lead" lang="en">A puzzle game in which molecules are built out of single
       atoms. An atom that is pushed slides until it hits a wall or another
       atom.</p>
+      <p class="lead" lang="tr">Moleküllerin tek tek atomlardan kurulduğu bir
+      bulmaca oyunu. İtilen bir atom, bir duvara ya da başka bir atoma
+      çarpana kadar kayar.</p>
       <div class="actions">
-        <a class="button light" href="play/">Play in the browser</a>
-        <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref">Install for GNOME</a>
-        <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref">Install for KDE</a>
+        <a class="button light" href="play/"><span lang="en">Play in the browser</span><span lang="tr">Tarayıcıda oyna</span></a>
+        <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install for GNOME</span><span lang="tr">GNOME için kur</span></a>
+        <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref"><span lang="en">Install for KDE</span><span lang="tr">KDE için kur</span></a>
       </div>
-      <p class="version">Version @VERSION@ · @DATE@ ·
-      <a href="https://github.com/sabriunal/sancar/releases/tag/@VERSION@">What’s new</a></p>
+      <p class="version"><span lang="en">Version @VERSION@ · @DATE@</span><span lang="tr">Sürüm @VERSION@ · @DATE_TR@</span> ·
+      <a href="https://github.com/sabriunal/sancar/releases/tag/@VERSION@"><span lang="en">What’s new</span><span lang="tr">Yenilikler</span></a></p>
     </div>
     <!-- methanol, the molecule of the screenshots -->
     <svg class="molecule" viewBox="0 0 400 300" role="img" aria-label="A molecule of methanol, built of its atoms">
@@ -178,25 +198,39 @@
   <div class="facts">
     <div class="fact">
       <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="8" fill="#3a6cb0"/><circle cx="23" cy="17" r="8" fill="#cf3d2b" opacity="0.9"/></svg>
-      <div><b>One game, two desktops</b><span>The same levels, scores and saved game, for GNOME and for KDE.</span></div>
+      <div>
+        <b lang="en">One game, two desktops</b><b lang="tr">Tek oyun, iki masaüstü</b>
+        <span lang="en">The same levels, scores and saved game, for GNOME and for KDE.</span>
+        <span lang="tr">GNOME ve KDE için aynı seviyeler, skorlar ve kayıtlı oyun.</span>
+      </div>
     </div>
     <div class="fact">
       <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4a13 13 0 1 0 12.5 9.5" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/><path d="M30 5v9h-9" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div><b>Kept up to date</b><span>Each release comes with <code>flatpak update</code>.</span></div>
+      <div>
+        <b lang="en">Kept up to date</b><b lang="tr">Hep güncel</b>
+        <span lang="en">Each release comes with <code>flatpak update</code>.</span>
+        <span lang="tr">Her yeni sürüm <code>flatpak update</code> ile gelir.</span>
+      </div>
     </div>
     <div class="fact">
       <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="15" width="20" height="15" rx="3" fill="var(--accent)"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" fill="none" stroke="var(--accent)" stroke-width="3.5"/></svg>
-      <div><b>Signed</b><span>The repository is signed; the runtime comes from Flathub.</span></div>
+      <div>
+        <b lang="en">Signed</b><b lang="tr">İmzalı</b>
+        <span lang="en">The repository is signed; the runtime comes from Flathub.</span>
+        <span lang="tr">Depo imzalıdır; çalışma ortamı Flathub’dan gelir.</span>
+      </div>
     </div>
   </div>
 
   <section class="app" id="gnome">
     <div class="text">
-      <span class="eyebrow">GTK · libadwaita</span>
-      <h2>For GNOME</h2>
-      <p>Made with GTK and libadwaita, it fits the GNOME desktop, on a
+      <span class="eyebrow">GTK · LIBADWAITA</span>
+      <h2 lang="en">For GNOME</h2><h2 lang="tr">GNOME için</h2>
+      <p lang="en">Made with GTK and libadwaita, it fits the GNOME desktop, on a
       computer as on a phone.</p>
-      <a class="button solid" href="io.github.sabriunal.Sancar.flatpakref">Install</a>
+      <p lang="tr">GTK ve libadwaita ile yapıldı; bilgisayarda da telefonda da
+      GNOME masaüstüne uyar.</p>
+      <a class="button solid" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
       <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar.flatpakref</code><button class="copy" type="button">Copy</button></div>
     </div>
     <figure class="shot">
@@ -210,11 +244,13 @@
 
   <section class="app flip" id="kde">
     <div class="text">
-      <span class="eyebrow">Qt · Kirigami</span>
-      <h2>For KDE</h2>
-      <p>Made with Qt Quick and Kirigami, it takes the colours and the style
+      <span class="eyebrow">QT · KIRIGAMI</span>
+      <h2 lang="en">For KDE</h2><h2 lang="tr">KDE için</h2>
+      <p lang="en">Made with Qt Quick and Kirigami, it takes the colours and the style
       of the KDE desktop.</p>
-      <a class="button solid" href="io.github.sabriunal.Sancar-qt.flatpakref">Install</a>
+      <p lang="tr">Qt Quick ve Kirigami ile yapıldı; KDE masaüstünün renklerini ve
+      görünümünü alır.</p>
+      <a class="button solid" href="io.github.sabriunal.Sancar-qt.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
       <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar-qt.flatpakref</code><button class="copy" type="button">Copy</button></div>
     </div>
     <figure class="shot">
@@ -227,31 +263,76 @@
   </section>
 
   <section class="repo">
-    <h2>The repository</h2>
-    <p>Both applications can be installed side by side. The repository can
+    <h2 lang="en">The repository</h2><h2 lang="tr">Depo</h2>
+    <p lang="en">Both applications can be installed side by side. The repository can
     also be added alone, with <a href="sancar.flatpakrepo">sancar.flatpakrepo</a>,
     and either installed from it:</p>
+    <p lang="tr">İki uygulama yan yana kurulabilir. Depo,
+    <a href="sancar.flatpakrepo">sancar.flatpakrepo</a> ile tek başına da
+    eklenebilir ve uygulamalar oradan kurulabilir:</p>
     <div class="command"><code>flatpak remote-add --user --if-not-exists sancar @URL@/sancar.flatpakrepo</code><button class="copy" type="button">Copy</button></div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Named in honour of Aziz Sancar, who shared the 2015 Nobel Prize in
+  <p lang="en">Named in honour of Aziz Sancar, who shared the 2015 Nobel Prize in
   Chemistry for his studies of DNA repair.</p>
-  <p><a href="https://github.com/sabriunal/sancar">The sources and the releases on GitHub</a> · GPL-2.0-or-later</p>
+  <p lang="tr">Adını, DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya
+  Ödülü’nü paylaşan Aziz Sancar’ın onuruna almıştır.</p>
+  <p><a href="https://github.com/sabriunal/sancar"><span lang="en">The sources and the releases on GitHub</span><span lang="tr">GitHub’da kaynak kodu ve sürümler</span></a> · GPL-2.0-or-later</p>
 </footer>
 
 <script>
-  for (const button of document.querySelectorAll(".copy")) {
+  // the texts that are not in elements of their own, in Turkish
+  const TURKISH = {
+    "Sancar – a puzzle game about atoms and molecules": "Sancar – atomlar ve moleküller üzerine bir bulmaca oyunu",
+    "Sancar, a puzzle game in which molecules are built out of single atoms, for GNOME and for KDE.":
+      "Sancar, moleküllerin tek tek atomlardan kurulduğu bir bulmaca oyunu, GNOME ve KDE için.",
+    "A molecule of methanol, built of its atoms": "Atomlarından kurulmuş bir metanol molekülü",
+    "Sancar on GNOME, with a molecule of methanol being built on its board":
+      "GNOME’da Sancar, tahtasında bir metanol molekülü kurulurken",
+    "Sancar on KDE, with a molecule of methanol being built on its board":
+      "KDE’de Sancar, tahtasında bir metanol molekülü kurulurken",
+    "Copy": "Kopyala", "Copied": "Kopyalandı", "Select it": "Elle seçin",
+  };
+  const translate = text => language === "tr" ? TURKISH[text] : text;
+
+  const title = document.title;
+  const attributes = [["meta[name=description]", "content"], ["svg[aria-label]", "aria-label"], [".shot img", "alt"]]
+    .flatMap(([selector, name]) => [...document.querySelectorAll(selector)]
+      .map(element => [element, name, element.getAttribute(name)]));
+  const copyButtons = document.querySelectorAll(".copy");
+  const languageButton = document.querySelector(".language");
+
+  function showTexts() {
+    document.documentElement.lang = language;
+    document.title = translate(title);
+    for (const [element, name, text] of attributes)
+      element.setAttribute(name, translate(text));
+    for (const button of copyButtons)
+      button.textContent = translate("Copy");
+    // the language it changes to, in that language
+    languageButton.textContent = language === "tr" ? "English" : "Türkçe";
+  }
+
+  languageButton.addEventListener("click", () => {
+    language = language === "tr" ? "en" : "tr";
+    try { localStorage.setItem("sancar-language", JSON.stringify(language)); } catch { /* private window */ }
+    showTexts();
+  });
+  languageButton.hidden = false;
+  showTexts();
+
+  for (const button of copyButtons) {
     button.addEventListener("click", async () => {
       const text = button.previousElementSibling.textContent;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = "Copied";
+        button.textContent = translate("Copied");
       } catch {
-        button.textContent = "Select it";
+        button.textContent = translate("Select it");
       }
-      setTimeout(() => { button.textContent = "Copy"; }, 1800);
+      setTimeout(() => { button.textContent = translate("Copy"); }, 1800);
     });
   }
 </script>

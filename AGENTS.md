@@ -199,6 +199,12 @@ translations in `po/tr.po`: one that is not translated there stops the
 build. A text in `game.js` is found when it is given to `translate`,
 `format`, `plural` or `text` as a string.
 
+The page of the Flatpak repository, `data/flatpak/index.html.in`, has its
+texts in English and in Turkish in itself, side by side in elements with
+`lang="en"` and `lang="tr"`: a change of one is made in the other too. The
+language chosen there or in the game, at first that of the browser, is
+kept in the browser for both.
+
 A change of the rules in the core is made in `rules.js` as well; the test
 `web-rules` compares the two.
 

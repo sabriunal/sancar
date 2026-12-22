@@ -29,6 +29,7 @@ header button {
 header button:hover:enabled { background: var(--line); }
 header button:disabled { opacity: .3; cursor: default; }
 header svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#language { font-size: .9rem; font-weight: 700; }
 /* the button shows the style it changes to */
 :root:not(.dark) .sun, :root.dark .moon { display: none; }
 #moves { display: flex; align-items: center; gap: .35rem; }

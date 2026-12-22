@@ -28,7 +28,18 @@ KEYS = {'Up': '\ue013', 'Right': '\ue014', 'Down': '\ue015', 'Left': '\ue012', '
 ARROWS = ['Up', 'Right', 'Down', 'Left']
 
 
+# the site, and the page of Sancar from its template, as /sancar.html
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != '/sancar.html':
+            return super().do_GET()
+        page = (TOP / 'data/flatpak/index.html.in').read_bytes()
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
+
     def log_message(self, *args):
         pass
 
@@ -173,8 +184,10 @@ class Player:
         assert b.shown('#start') and b.shown('#tips') and not b.shown('#stats')
         self.shot('start')
 
-        # the language
+        # the language, with a button that shows the one it changes to
+        assert b.text('#language') == 'TR' and b.shown('#language')
         b.click('#language')
+        assert b.text('#language') == 'EN' and b.js('return document.documentElement.lang') == 'tr'
         assert b.text('#new') == 'Yeni Oyun', b.text('#new')
         self.shot('start-tr')
         b.click('#language')
@@ -296,8 +309,8 @@ class Player:
         b.until('!document.querySelector("dialog[open]")')
 
         # the button of the header changes between light and dark
-        assert b.js('return [...document.querySelectorAll("header button")].slice(-3).map(e => e.id)') \
-            == ['light-dark', 'select', 'menu']
+        assert b.js('return [...document.querySelectorAll("header button")].slice(-4).map(e => e.id)') \
+            == ['language', 'light-dark', 'select', 'menu']
         dark = 'return document.documentElement.classList.contains("dark")'
         was = b.js(dark)
         for expected in (not was, was):
@@ -386,6 +399,39 @@ class Player:
         b.until('!!JSON.parse(localStorage.getItem("sancar-game"))')
         return score
 
+    # the page of Sancar has each text in both languages, and the choice of
+    # one there is that of the game too
+    def visit_page(self):
+        b = self.browser
+        page = self.url + 'sancar.html'
+        visible = """return [...document.querySelectorAll("body [lang]")]
+                       .filter(e => e.getClientRects().length).map(e => e.lang)"""
+        b.resize(1100, 800)
+        b.command('WebDriver:Navigate', url=page)
+        # beside each text in English is the one in Turkish
+        assert b.js("""return [...document.querySelectorAll("body [lang=en]")].every(e =>
+            e.nextElementSibling?.lang === "tr" && e.nextElementSibling.tagName === e.tagName)""")
+        english = b.js(visible)
+        assert english and set(english) == {'en'}, english
+        self.shot('page')
+        b.click('.language')
+        turkish = b.js(visible)
+        assert len(turkish) == len(english) and set(turkish) == {'tr'}, turkish
+        texts = b.js("""return [document.title, document.querySelector(".copy").textContent,
+            ...[...document.querySelectorAll("meta[name=description], .shot img, svg[aria-label]")]
+              .map(e => e.content ?? e.alt ?? e.getAttribute("aria-label"))]""")
+        assert len(texts) == 6 and 'undefined' not in texts and texts[1] == 'Kopyala', texts
+        self.shot('page-tr')
+        b.resize(500, 860)
+        assert b.js('return document.documentElement.scrollWidth <= innerWidth')
+        self.shot('page-tr-phone')
+        b.resize(1100, 800)
+        self.load()
+        assert b.text('#new') == 'Yeni Oyun'
+        b.click('#language')
+        b.command('WebDriver:Navigate', url=page)
+        assert b.text('.language') == 'Türkçe' and set(b.js(visible)) == {'en'}
+
     # the scores, the name of the player, the best times and the game are
     # still there after the browser was closed
     def play_again(self, score):
@@ -436,6 +482,7 @@ def main():
         browser = Browser(Path(profile))
         try:
             player = Player(browser, f'http://127.0.0.1:{server.server_port}/', args.shots)
+            player.visit_page()
             score = player.play()
             browser.quit()
             player.browser = browser = Browser(Path(profile))

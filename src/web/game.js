@@ -24,6 +24,7 @@ const store = {
 
 // ---- the texts, with the translations of both applications
 
+// the page of Sancar, data/flatpak/index.html.in, keeps the same choice
 let language = store.get("language", null) ?? (navigator.language.startsWith("tr") ? "tr" : "en");
 
 const translate = text => (language === "tr" && DATA.turkish[text]) || text;
@@ -685,7 +686,12 @@ function showTexts() {
     $(id).setAttribute("aria-label", translate(name));
   }
   showLightDark();
-  $("language").textContent = language === "tr" ? "English" : "Türkçe";
+  // the language it changes to, in that language
+  const [code, name] = language === "tr" ? ["en", "English"] : ["tr", "Türkçe"];
+  $("language").textContent = code.toUpperCase();
+  $("language").lang = code;
+  $("language").title = name;
+  $("language").setAttribute("aria-label", name);
   update();
 }
 

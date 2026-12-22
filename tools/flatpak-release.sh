@@ -94,10 +94,17 @@ gpg_key=$(gpg ${GNUPGHOME:+--homedir "$GNUPGHOME"} --export "$key" | base64 -w0)
 # the version and its date, from the first line of NEWS: "1.2.5 - December 19, 2026"
 version=$(sed -n '1s/ - .*//p' NEWS)
 date=$(sed -n '1s/.* - //p' NEWS)
+# the date in Turkish, without the need of its locale: "19 Aralık 2026"
+date_tr=$(LC_ALL=C date -d "$date" '+%-d %-m %Y' | {
+  read -r day month year
+  months="Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık"
+  echo "$day $(echo "$months" | cut -d' ' -f"$month") $year"
+})
 for template in data/flatpak/*.in; do
   name=$(basename "$template" .in)
   sed -e "s|@URL@|$url|g" -e "s|@BRANCH@|$BRANCH|g" -e "s|@FLATHUB@|$FLATHUB|g" \
       -e "s|@VERSION@|$version|g" -e "s|@DATE@|$date|g" \
+      -e "s|@DATE_TR@|$date_tr|g" \
       -e "s|@GPGKEY@|$gpg_key|g" "$template" > "_site/$name"
 done
 for app in $APPS; do
