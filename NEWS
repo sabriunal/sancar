@@ -1,3 +1,14 @@
+1.3.2 - December 22, 2026
+=========================
+
+Bug fixes
+- What the Flatpak repository tells of the applications is signed too, so
+  that Flatpak updates it, instead of failing with "GPG verification
+  enabled, but no signatures found"
+
+Under the hood
+- A Flatpak repository with a branch that is not signed is not published
+
 1.3.1 - December 22, 2026
 =========================
 
